@@ -1,8 +1,22 @@
-<section>
-	<h1>Legal and Policies</h1>
-	<p>Find all policy and legal pages for alecj.com, alecj.tk, 3ln.me, jensenphoto.net, and all other associated web properties in one place.</p>
+<script lang="ts">
+	import Policy from '$lib/components/Policy.svelte';
+</script>
 
-	<ul>
+<svelte:head>
+	<title>Legal and Policies · Alec Jensen</title>
+	<meta name="description" content="Policy and legal pages for Alec Jensen Development" />
+</svelte:head>
+
+<Policy mark="§" shape="drop" tone="cream">
+	<div class="top">
+		<h1>Legal and Policies</h1>
+		<p>
+			Find all policy and legal pages for alecj.com, alecj.tk, 3ln.me, jensenphoto.net, and all
+			other associated web properties in one place.
+		</p>
+	</div>
+
+	<ul class="pair index">
 		<li><a href="/terms">Terms of Service</a> • Contract terms for using this site.</li>
 		<li>
 			<a href="/privacy">Privacy Policy</a> • What we collect, how we use it, and your rights.
@@ -19,25 +33,4 @@
 	</ul>
 
 	<p>For additional questions, please <a href="/contact">contact us</a>.</p>
-</section>
-
-<style>
-	section {
-		max-width: 800px;
-		margin: 0 auto;
-		text-align: left;
-	}
-	h1 {
-		margin-top: 2em;
-	}
-	ul {
-		margin: 1rem 0 0 1.2rem;
-	}
-	li {
-		margin: 0.4rem 0;
-	}
-	a {
-		color: var(--color-theme-1, #9ad);
-		text-decoration: underline;
-	}
-</style>
+</Policy>

@@ -1,0 +1,10 @@
+            |
+       ___[===]___
+      |__|_o_o_|__|
+  \=================/
+~~~\__VVVVVVVVVVVV_/~~~~~~~~~
+
+Made by Alec Jensen. SvelteKit, three.js, no templates.
+
+Some words do things on this site. Type one on any page,
+or tap the copyright line at the bottom and type it there.

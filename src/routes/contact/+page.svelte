@@ -1,256 +1,234 @@
-<script>
-	let copiedSession = false;
-	let copiedBriar = false;
+<script lang="ts">
+	import Change from '$lib/components/Change.svelte';
+	import Panel from '$lib/components/Panel.svelte';
+	import Blob from '$lib/components/Blob.svelte';
+	import { cipher } from '$lib/cipher';
 
-	function handleCopy(text, type) {
-		// Prevent build-time errors in environments without clipboard
-		const doCopy = () =>
-			navigator.clipboard?.writeText(text).catch(() => {
-				// Fallback copy for older browsers
-				const ta = document.createElement('textarea');
-				ta.value = text;
-				ta.style.position = 'fixed';
-				ta.style.opacity = '0';
-				document.body.appendChild(ta);
-				ta.focus();
-				ta.select();
-				try {
-					document.execCommand('copy');
-				} finally {
-					document.body.removeChild(ta);
-				}
-			});
+	const sessionId = '0535c880f853d53e9043ffe3248cc5eec420f81d6c7128c8e58043eb64c538621f';
+	let copied = $state<'yes' | 'no' | null>(null);
 
-		Promise.resolve(doCopy()).then(() => {
-			if (type === 'session') {
-				copiedSession = true;
-				setTimeout(() => (copiedSession = false), 1500);
-			} else if (type === 'briar') {
-				copiedBriar = true;
-				setTimeout(() => (copiedBriar = false), 1500);
-			}
-		});
+	async function copySession() {
+		try {
+			await navigator.clipboard.writeText(sessionId);
+			copied = 'yes';
+		} catch {
+			copied = 'no';
+		}
 	}
+
+	const open = [
+		['Email', 'alec@alecj.com', 'mailto:alec@alecj.com'],
+		['GitHub', 'alec-jensen', 'https://github.com/alec-jensen'],
+		['LinkedIn', 'alecjensen08', 'https://www.linkedin.com/in/alecjensen08/'],
+		['YouTube', '@alec.j', 'https://youtube.com/@alec.j'],
+		['Instagram', 'alec.j.is.a.nerd', 'https://www.instagram.com/alec.j.is.a.nerd/'],
+		['Devpost', 'alec-jensen', 'https://devpost.com/alec-jensen']
+	];
 </script>
 
 <svelte:head>
-	<title>Contact</title>
-	<meta name="description" content="Contact Alec Jensen" />
+	<title>Contact · Alec Jensen</title>
+	<meta name="description" content="How to reach Alec Jensen, in the open or encrypted." />
 </svelte:head>
 
-<div class="text-column">
-	<h1><rainbow>Contact</rainbow> me</h1>
+<div class="head">
+	<h1>Contact</h1>
+	<div class="blob"
+		><Blob
+			shape="drop"
+			tone="sky"
+			big={['Hi']}
+			small="say it back"
+			href="mailto:alec@alecj.com"
+		/></div
+	>
+</div>
 
-	<p>If you have any questions or just want to say hi, feel free to reach out!</p>
-	<div class="links">
-		<a href="mailto:alec@alecj.com" class="link" target="_blank">
-			<svg xmlns="http://www.w3.org/2000/svg" height="50" viewBox="0 -960 960 960" width="50"
-				><path
-					d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
-				/></svg
-			>
-			<p>alec@alecj.com</p>
-		</a>
-		<a href="https://github.com/alec-jensen" class="link" target="_blank">
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				x="0px"
-				y="0px"
-				width="50"
-				height="50"
-				viewBox="0 0 64 64"
-			>
-				<path
-					d="M 32 10 C 19.85 10 10 19.85 10 32 C 10 44.15 19.85 54 32 54 C 44.15 54 54 44.15 54 32 C 54 19.85 44.15 10 32 10 z M 32 14 C 41.941 14 50 22.059 50 32 C 50 40.238706 44.458716 47.16934 36.904297 49.306641 C 36.811496 49.1154 36.747844 48.905917 36.753906 48.667969 C 36.784906 47.458969 36.753906 44.637563 36.753906 43.601562 C 36.753906 41.823563 35.628906 40.5625 35.628906 40.5625 C 35.628906 40.5625 44.453125 40.662094 44.453125 31.246094 C 44.453125 27.613094 42.554688 25.720703 42.554688 25.720703 C 42.554688 25.720703 43.551984 21.842266 42.208984 20.197266 C 40.703984 20.034266 38.008422 21.634812 36.857422 22.382812 C 36.857422 22.382813 35.034 21.634766 32 21.634766 C 28.966 21.634766 27.142578 22.382812 27.142578 22.382812 C 25.991578 21.634813 23.296016 20.035266 21.791016 20.197266 C 20.449016 21.842266 21.445312 25.720703 21.445312 25.720703 C 21.445312 25.720703 19.546875 27.611141 19.546875 31.244141 C 19.546875 40.660141 28.371094 40.5625 28.371094 40.5625 C 28.371094 40.5625 27.366329 41.706312 27.265625 43.345703 C 26.675939 43.553637 25.872132 43.798828 25.105469 43.798828 C 23.255469 43.798828 21.849984 42.001922 21.333984 41.169922 C 20.825984 40.348922 19.7845 39.660156 18.8125 39.660156 C 18.1725 39.660156 17.859375 39.981656 17.859375 40.347656 C 17.859375 40.713656 18.757609 40.968484 19.349609 41.646484 C 20.597609 43.076484 20.574484 46.292969 25.021484 46.292969 C 25.547281 46.292969 26.492043 46.171872 27.246094 46.068359 C 27.241926 47.077908 27.230199 48.046135 27.246094 48.666016 C 27.251958 48.904708 27.187126 49.114952 27.09375 49.306641 C 19.540258 47.168741 14 40.238046 14 32 C 14 22.059 22.059 14 32 14 z"
-				/>
-			</svg>
-			<p>alec-jensen</p>
-		</a>
-		<a href="https://youtube.com/@alec.j" class="link" target="_blank">
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				x="0px"
-				y="0px"
-				width="50"
-				height="50"
-				viewBox="0 0 64 64"
-			>
-				<path
-					d="M 32 15 C 14.938 15 12.659656 15.177734 10.472656 17.427734 C 8.2856563 19.677734 8 23.252 8 32 C 8 40.748 8.2856562 44.323266 10.472656 46.572266 C 12.659656 48.821266 14.938 49 32 49 C 49.062 49 51.340344 48.821266 53.527344 46.572266 C 55.714344 44.322266 56 40.748 56 32 C 56 23.252 55.714344 19.677734 53.527344 17.427734 C 51.340344 15.177734 49.062 15 32 15 z M 32 19 C 45.969 19 49.379156 19.062422 50.535156 20.232422 C 51.691156 21.402422 52 24.538 52 32 C 52 39.462 51.691156 42.597578 50.535156 43.767578 C 49.379156 44.937578 45.969 45 32 45 C 18.031 45 14.620844 44.937578 13.464844 43.767578 C 12.308844 42.597578 12.03125 39.462 12.03125 32 C 12.03125 24.538 12.308844 21.402422 13.464844 20.232422 C 14.620844 19.062422 18.031 19 32 19 z M 27.949219 25.017578 L 27.949219 38.982422 L 40.095703 31.945312 L 27.949219 25.017578 z"
-				/>
-			</svg>
-			<p>@alec.j</p>
-		</a>
-		<a href="https://www.instagram.com/alec.j.is.a.nerd/" class="link" target="_blank">
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				x="0px"
-				y="0px"
-				width="50"
-				height="50"
-				viewBox="0 0 24 24"
-			>
-				<path
-					d="M 8 3 C 5.243 3 3 5.243 3 8 L 3 16 C 3 18.757 5.243 21 8 21 L 16 21 C 18.757 21 21 18.757 21 16 L 21 8 C 21 5.243 18.757 3 16 3 L 8 3 z M 8 5 L 16 5 C 17.654 5 19 6.346 19 8 L 19 16 C 19 17.654 17.654 19 16 19 L 8 19 C 6.346 19 5 17.654 5 16 L 5 8 C 5 6.346 6.346 5 8 5 z M 17 6 A 1 1 0 0 0 16 7 A 1 1 0 0 0 17 8 A 1 1 0 0 0 18 7 A 1 1 0 0 0 17 6 z M 12 7 C 9.243 7 7 9.243 7 12 C 7 14.757 9.243 17 12 17 C 14.757 17 17 14.757 17 12 C 17 9.243 14.757 7 12 7 z M 12 9 C 13.654 9 15 10.346 15 12 C 15 13.654 13.654 15 12 15 C 10.346 15 9 13.654 9 12 C 9 10.346 10.346 9 12 9 z"
-				/>
-			</svg>
-			<p>alec.j.is.a.nerd</p>
-		</a>
-	</div>
-	<p>For secure, encrypted communication, reach out via one of the following methods:</p>
-	<div class="links">
-		<a href="https://matrix.to/#/@alec:matrix.alecj.com" class="link" target="_blank">
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				xmlns:cc="http://creativecommons.org/ns#"
-				xmlns:dc="http://purl.org/dc/elements/1.1/"
-				xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-				version="1.1"
-				viewBox="0 0 27.9 32"
-				width="50"
-				height="50"
-			>
-				<title>Matrix (protocol) logo</title>
-				<g transform="translate(-.095 .005)">
-					<path d="m27.1 31.2v-30.5h-2.19v-0.732h3.04v32h-3.04v-0.732z" />
-					<path
-						d="m8.23 10.4v1.54h0.044c0.385-0.564 0.893-1.03 1.49-1.37 0.58-0.323 1.25-0.485 1.99-0.485 0.72 0 1.38 0.14 1.97 0.42 0.595 0.279 1.05 0.771 1.36 1.48 0.338-0.5 0.796-0.941 1.38-1.32 0.58-0.383 1.27-0.574 2.06-0.574 0.602 0 1.16 0.074 1.67 0.22 0.514 0.148 0.954 0.383 1.32 0.707 0.366 0.323 0.653 0.746 0.859 1.27 0.205 0.522 0.308 1.15 0.308 1.89v7.63h-3.13v-6.46c0-0.383-0.015-0.743-0.044-1.08-0.0209-0.307-0.103-0.607-0.242-0.882-0.133-0.251-0.336-0.458-0.584-0.596-0.257-0.146-0.606-0.22-1.05-0.22-0.44 0-0.796 0.085-1.07 0.253-0.272 0.17-0.485 0.39-0.639 0.662-0.159 0.287-0.264 0.602-0.308 0.927-0.052 0.347-0.078 0.697-0.078 1.05v6.35h-3.13v-6.4c0-0.338-7e-3 -0.673-0.021-1-0.0114-0.314-0.0749-0.623-0.188-0.916-0.108-0.277-0.3-0.512-0.55-0.673-0.258-0.168-0.636-0.253-1.14-0.253-0.198 0.0083-0.394 0.042-0.584 0.1-0.258 0.0745-0.498 0.202-0.705 0.374-0.228 0.184-0.422 0.449-0.584 0.794-0.161 0.346-0.242 0.798-0.242 1.36v6.62h-3.13v-11.4z"
-					/>
-					<path d="m0.936 0.732v30.5h2.19v0.732h-3.04v-32h3.03v0.732z" />
-				</g>
-			</svg>
-			<p>@alec:matrix.alecj.com</p>
-		</a>
-		<a
-			href="https://signal.me/#eu/1m15c0V5RROYN-PoBsOcp41qTWFFuoLM_-RbvgzHpKXrrulmvJtHwpkZlOEUHyWK"
-			class="link"
-			target="_blank"
-		>
-			<svg
-				fill="none"
-				height="50"
-				viewBox="0 0 160 160"
-				width="50"
-				xmlns="http://www.w3.org/2000/svg"
-				><g
-					><path
-						d="m80 0c4.1505 0 8.2271.31607 12.2072.925452l-1.1444 7.413248c-3.6069-.55226-7.3014-.8387-11.0628-.8387-3.7612 0-7.4555.28641-11.0623.83862l-1.1444-7.413245c3.9799-.609332 8.0564-.925375 12.2067-.925375z"
-					/><path
-						d="m98.9849 2.26619-1.7798 7.28755c7.3099 1.77896 14.1849 4.66606 20.4389 8.47306l3.895-6.411c-6.901-4.20091-14.488-7.38658-22.5541-9.34961z"
-					/><path
-						d="m127.279 15.4591-4.432 6.0507c5.977 4.3861 11.257 9.6664 15.643 15.6437l6.051-4.4324c-4.84-6.5957-10.666-12.4222-17.262-17.262z"
-					/><path
-						d="m148.384 38.4618-6.411 3.8942c3.807 6.2541 6.694 13.1299 8.473 20.4395l7.288-1.7798c-1.963-8.0657-5.149-15.6528-9.35-22.5539z"
-					/><path
-						d="m159.075 67.7934-7.414 1.1444c.553 3.6067.839 7.301.839 11.0622 0 3.7614-.286 7.4559-.839 11.0628l7.414 1.1444c.609-3.9801.925-8.0567.925-12.2072 0-4.1503-.316-8.2267-.925-12.2066z"
-					/><path
-						d="m141.973 117.645c3.807-6.255 6.694-13.13 8.473-20.44l7.288 1.7798c-1.963 8.0662-5.149 15.6532-9.35 22.5542z"
-					/><path
-						d="m138.49 122.847 6.051 4.432c-4.84 6.596-10.666 12.422-17.262 17.262l-4.433-6.051c5.978-4.386 11.258-9.666 15.644-15.643z"
-					/><path
-						d="m117.644 141.973 3.894 6.411c-6.901 4.201-14.488 7.387-22.5537 9.35l-1.7798-7.288c7.3095-1.779 14.1855-4.666 20.4395-8.473z"
-					/><path
-						d="m91.0622 151.661 1.1445 7.414c-3.9799.609-8.0564.925-12.2067.925-4.1505 0-8.2272-.316-12.2073-.925l1.1442-7.413c3.6054.552 7.2997.838 11.0631.838 3.7612 0 7.4555-.286 11.0622-.839z"
-					/><path
-						d="m62.7945 150.448-1.7794 7.286c-6.0589-1.475-11.8477-3.639-17.2785-6.406l-7.5927 1.772-1.7042-7.304 10.2604-2.394 2.4408 1.243c4.9187 2.506 10.1623 4.467 15.6536 5.803z"
-					/><path
-						d="m28.1097 147.273 1.7042 7.304-13.0145 3.036c-8.66079 2.021-16.433718-5.752-14.41286-14.412l3.03673-13.015 7.30383 1.704-3.03675 13.015c-.75782 3.248 2.15705 6.162 5.40485 5.405z"
-					/><path
-						d="m14.2041 125.56-7.30383-1.704 1.77163-7.593c-2.76664-5.431-4.93123-11.22-6.40585-17.2787l7.28586-1.7794c1.33599 5.4911 3.29709 10.7351 5.80279 15.6541l1.2435 2.441z"
-					/><path
-						d="m8.33759 91.0624-7.412228 1.1442c-.609324-3.9799-.925362-8.0563-.925362-12.2066 0-4.1505.316067-8.2271.925446-12.2072l7.413244 1.1444c-.55225 3.607-.83869 7.3014-.83869 11.0628 0 3.7631.28613 7.4572.83759 11.0624z"
-					/><path
-						d="m9.55373 62.795-7.28755-1.7798c1.96302-8.0657 5.1487-15.6528 9.34962-22.5539l6.411 3.8942c-3.807 6.2541-6.6941 13.1299-8.47307 20.4395z"
-					/><path
-						d="m21.5098 37.1531-6.0507-4.4324c4.8398-6.5957 10.6663-12.4221 17.262-17.2619l4.4324 6.0507c-5.9773 4.3861-11.2576 9.6663-15.6437 15.6436z"
-					/><path
-						d="m42.356 18.0266-3.8943-6.4111c6.9011-4.20082 14.4882-7.38645 22.554-9.34944l1.7798 7.28755c-7.3096 1.77899-14.1854 4.66589-20.4395 8.47299z"
-					/><path
-						d="m145 80c0 35.899-29.101 65-65 65-11.3866 0-22.0893-2.928-31.3965-8.072-.8961-.495-1.9417-.658-2.9389-.426l-28.9134 6.747 6.7465-28.914c.2326-.997.0692-2.043-.426-2.939-5.1439-9.307-8.0717-20.0095-8.0717-31.396 0-35.8985 29.1015-65 65-65 35.899 0 65 29.1015 65 65z"
-					/></g
-				></svg
-			>
-			<p>Signal</p>
-		</a>
-		<a
-			href="#"
-			class="link"
-			on:click|preventDefault={() =>
-				handleCopy('0535c880f853d53e9043ffe3248cc5eec420f81d6c7128c8e58043eb64c538621f', 'session')}
-			aria-label="Copy Session ID"
-			role="button"
-			title="Click to copy — paste in Session"
-		>
-			<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 192 192"
-				><path d="M0 0h192v192H0z" style="fill:none" /><path
-					d="M67.54 22h67.14c10.86 0 20.97 6.19 25.31 16.14 1.4 3.21 2.2 6.72 2.28 10.37.07 3.76-.63 7.4-1.98 10.74-4.18 10.35-14.52 16.87-25.67 16.87H96l44.55 24.75c7.44 4.13 13.67 10.26 17.49 17.87 5.34 10.64 5.81 22.7.92 32.48-2.66 5.32-6.51 9.18-10.47 11.96-6.49 4.56-14.32 6.81-22.25 6.81H57.07c-1.95 0-3.89-.14-5.8-.55-12.18-2.65-21.28-13.4-21.54-25.95-.26-12.92 8.91-24.25 21.42-27.03 1.95-.44 3.96-.58 5.96-.58h38.88L49.58 90.21c-7.3-4.04-13.29-10.2-16.75-17.8-2.06-4.53-3.47-9.97-3.11-16.17.4-6.92 2.92-13.51 7.04-19.09C43.92 27.46 55.48 22 67.53 22Z"
-					style="stroke-linecap:round;stroke-linejoin:round;stroke:#fff;stroke-width:12px;fill:none"
-				/><path
-					d="M96 76.12v39.76"
-					style="stroke:#fff;stroke-width:12px;stroke-miterlimit:10;fill:none"
-				/></svg
-			>
-			<p>{copiedSession ? 'Copied!' : 'Session'}</p>
-		</a>
-	</div>
-	<p class="copy-note">
-		Note: Session doesn't open chats from links. Click to copy and paste in the app.
-	</p>
+<div class="pair two">
+	<Panel tone="amber">
+		<h2>In the open</h2>
+		<dl>
+			{#each open as [where, who, href] (where)}
+				<div>
+					<dt>{where}</dt>
+					<dd><a {href}>{who}</a></dd>
+				</div>
+			{/each}
+		</dl>
+	</Panel>
+	<Panel tone="wine">
+		<h2 {@attach cipher}>Encrypted</h2>
+		<dl>
+			<div>
+				<dt>Signal</dt>
+				<dd>
+					<a
+						href="https://signal.me/#eu/1m15c0V5RROYN-PoBsOcp41qTWFFuoLM_-RbvgzHpKXrrulmvJtHwpkZlOEUHyWK"
+						{@attach cipher}>Start a chat</a
+					>
+				</dd>
+			</div>
+			<div>
+				<dt>Matrix</dt>
+				<dd
+					><a href="https://matrix.to/#/@alec:matrix.alecj.com" {@attach cipher}
+						>@alec:matrix.alecj.com</a
+					></dd
+				>
+			</div>
+			<div>
+				<dt>Session</dt>
+				<dd>
+					<button onclick={copySession}
+						><Change text={copied === 'yes' ? 'ID copied' : 'Copy my ID'} /></button
+					>
+				</dd>
+			</div>
+			<div>
+				<dt>Email</dt>
+				<dd><a href="/.well-known/pgp-key.txt" {@attach cipher}>PGP key</a></dd>
+			</div>
+		</dl>
+		<p class="note" aria-live="polite">
+			<Change
+				text={copied === 'no'
+					? `Copying was blocked. The ID is ${sessionId}`
+					: 'Session doesn’t open chats from links. Copy the ID and paste it into the app.'}
+				block
+			/>
+		</p>
+	</Panel>
 </div>
 
 <style>
-	.text-column {
+	.head {
 		display: flex;
-		flex-direction: column;
+		justify-content: space-between;
 		align-items: center;
+	}
+
+	.blob {
+		flex: none;
+		width: 17vw;
+		margin-right: clamp(4px, 3.5vw, 60px);
+		--ratio: 1;
 	}
 
 	h1 {
-		margin-top: 2em;
+		font-size: clamp(54px, 15vw, 290px);
+		line-height: 0.82;
+		padding: clamp(30px, 6vw, 90px) clamp(8px, 3vw, 54px) clamp(34px, 5vw, 80px);
 	}
 
-	.text-column svg {
-		fill: white;
-		margin-right: 0.5em;
+	.two {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: var(--gap);
 	}
 
-	.links {
+	h2 {
+		font-size: clamp(40px, 4.9vw, 88px);
+	}
+
+	dl {
+		display: grid;
+		gap: 8px;
+		margin-top: 34px;
+	}
+
+	/* Every way in is one big target. */
+	dl div {
+		position: relative;
 		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		margin: 1em 0;
-		width: 370px;
+		align-items: baseline;
+		gap: 1rem;
+		padding: 17px 28px 19px;
+		border-radius: 40px;
+		background: var(--box);
+		color: var(--box-text);
+		transition:
+			border-radius 0.6s var(--spring),
+			translate 0.6s var(--spring);
 	}
 
-	.copy-note {
-		font-size: 0.95em;
-		color: #ccc;
-		margin-top: -0.5em;
-		margin-bottom: 0.5em;
+	dl div:hover {
+		border-radius: 12px;
+		translate: 10px 0;
 	}
 
-	.link {
-		display: flex;
-		align-items: center;
-		justify-content: left;
+	dl :is(a, button) {
+		text-decoration-color: transparent;
 	}
 
-	a {
-		font-size: 1.2em;
-		text-align: center;
-		color: white;
-		line-height: 175%;
-		background-color: var(--color-bg-2);
-		border-radius: 10px;
-		padding: 0 1em;
-		margin: 0.5em;
-		width: 75%;
-		cursor: pointer;
+	dl :is(a, button)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
 	}
 
-	a:focus-visible {
-		outline: 2px solid var(--color-theme-1, #888);
-		outline-offset: 2px;
+	dt {
+		width: 5.2em;
+		flex: none;
+		opacity: 0.75;
+	}
+
+	dd {
+		font-size: clamp(19px, 1.75vw, 29px);
+		font-weight: 700;
+		line-height: 1.15;
+		overflow-wrap: anywhere;
+	}
+
+	button {
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-thickness: 1.5px;
+		text-underline-offset: 0.2em;
+	}
+
+	.note {
+		margin-top: 28px;
+		font-size: 16px;
+		opacity: 0.8;
+		overflow-wrap: anywhere;
+	}
+
+	@media (max-width: 860px) {
+		dl div {
+			gap: 0.6rem;
+			padding-inline: 20px;
+		}
+
+		dt {
+			width: 4.6em;
+			font-size: 16px;
+		}
+
+		dd {
+			font-size: clamp(16px, 4.9vw, 24px);
+		}
+
+		.two {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	/* No room for the small print in a shape this size. */
+	@media (max-width: 560px) {
+		.blob :global(small) {
+			display: none;
+		}
+	}
+
+	@media (max-width: 460px) {
+		dl div {
+			flex-wrap: wrap;
+			gap: 2px;
+			border-radius: 26px;
+		}
+
+		dt {
+			width: 100%;
+		}
 	}
 </style>

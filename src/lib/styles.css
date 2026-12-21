@@ -1,0 +1,496 @@
+@font-face {
+	font-family: 'Google Sans Flex';
+	src: url('$lib/fonts/google-sans-flex.woff2') format('woff2');
+	font-weight: 400 900;
+	font-stretch: 100% 112%;
+	font-display: swap;
+}
+
+:root {
+	--ink: #1c1310;
+	--ink-2: #2a1e19;
+	--cream: #ffeeda;
+	--cream-dim: #cdb9a6;
+	--sky: #8ecbe0;
+	--sky-ink: #0d2630;
+	--amber: #f2b035;
+	--amber-ink: #2c1a00;
+	--red: #cc3b28;
+	--red-deep: #2a0d09;
+	--lemon: #e9e08a;
+	--lemon-ink: #26230a;
+	--wine: #5a1a1c;
+	--gap: clamp(12px, 1.6vw, 26px);
+	--radius: clamp(32px, 4.6vw, 76px);
+	--radius-in: clamp(20px, 2.4vw, 40px);
+	--pad: clamp(26px, 5vw, 86px);
+	--code: 'DM Mono', ui-monospace, monospace;
+	--spring: linear(
+		0,
+		0.009,
+		0.035 2.1%,
+		0.141,
+		0.281 6.7%,
+		0.723 12.9%,
+		0.938 16.7%,
+		1.017,
+		1.077,
+		1.121,
+		1.149 24.3%,
+		1.159,
+		1.163,
+		1.161,
+		1.154 29.9%,
+		1.129 32.8%,
+		1.051 39.6%,
+		1.017 43.1%,
+		0.991,
+		0.977 51%,
+		0.974 53.8%,
+		0.975 57.1%,
+		0.997 69.8%,
+		1.003 76.9%,
+		1.004 83.8%,
+		1
+	);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--ink);
+	color: var(--cream);
+	color-scheme: dark;
+	font-family: 'Google Sans Flex', system-ui, sans-serif;
+	font-size: 19px;
+	font-weight: 430;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	/* Things can be thrown past the edge of the page. */
+	overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+pre {
+	margin: 0;
+}
+
+ul,
+ol {
+	padding: 0;
+	list-style: none;
+}
+
+h1,
+h2,
+h3 {
+	font-weight: 800;
+	font-stretch: 112%;
+	letter-spacing: -0.035em;
+	line-height: 0.92;
+	text-wrap: balance;
+}
+
+h2 {
+	font-size: clamp(min(50px, 12.4vw), 8.6vw, 160px);
+}
+
+h3 {
+	font-size: clamp(26px, 2.6vw, 42px);
+	font-stretch: 106%;
+	letter-spacing: -0.025em;
+	line-height: 1.05;
+}
+
+p {
+	max-width: 34em;
+	text-wrap: pretty;
+}
+
+p + p {
+	margin-top: 0.9em;
+}
+
+a {
+	transition: text-decoration-color 0.25s;
+	color: inherit;
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 4px;
+}
+
+code,
+pre {
+	font-family: var(--code);
+	font-weight: 400;
+}
+
+p code,
+li code,
+dd code {
+	font-size: 0.9em;
+}
+
+pre code {
+	font: inherit;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+}
+
+.pill {
+	display: inline-block;
+	background: var(--cream);
+	color: var(--ink);
+	font-weight: 650;
+	line-height: 1.2;
+	text-decoration: none;
+	border-radius: 99px;
+	padding: 0.8em 1.45em;
+	transition: border-radius 0.6s var(--spring);
+}
+
+.pill:hover {
+	border-radius: 14px;
+}
+
+.pill.line {
+	background: none;
+	color: inherit;
+	box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* From page to page. See pages.ts. */
+@keyframes sink {
+	to {
+		opacity: 0;
+		translate: 0 -26px;
+		scale: 0.985;
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		translate: 0 60px;
+	}
+}
+
+::view-transition-old(root) {
+	animation: sink 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+	animation: rise 0.55s 0.08s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+::view-transition-group(title),
+::view-transition-group(shape),
+::view-transition-group(here) {
+	animation-duration: 0.6s;
+	animation-timing-function: cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+
+::view-transition-group(title),
+::view-transition-group(shape) {
+	z-index: 1;
+}
+
+/* Letters keep their proportions while the box around them changes. */
+::view-transition-old(title),
+::view-transition-new(title) {
+	width: auto;
+	height: 100%;
+}
+
+::view-transition-old(shape),
+::view-transition-new(shape) {
+	height: 100%;
+	object-fit: fill;
+}
+
+::view-transition-group(top) {
+	z-index: 2;
+}
+
+::view-transition-group(here) {
+	z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+
+/*
+ * Side by side cards: the one you point at gets wider and the other makes room. Margin and padding change by the same
+ * amount, so only the edges move and the text stays exactly where it is.
+ */
+@media (hover: hover) and (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+	.pair {
+		--give: clamp(10px, 1.4vw, 26px);
+	}
+
+	.pair > * {
+		margin-left: calc(0px - var(--left, 0px));
+		margin-right: calc(0px - var(--right, 0px));
+		transition:
+			margin 0.6s var(--spring),
+			padding 0.6s var(--spring),
+			border-radius 0.7s var(--spring);
+	}
+
+	.pair > :nth-child(odd):not(:last-child):hover {
+		--right: var(--give);
+	}
+
+	.pair > :nth-child(odd):hover + * {
+		--left: calc(0px - var(--give));
+	}
+
+	.pair > :nth-child(even):hover {
+		--left: var(--give);
+	}
+
+	.pair > :nth-child(odd):has(+ :hover) {
+		--right: calc(0px - var(--give));
+	}
+
+	/* The last of an odd number has a row to itself. */
+	.pair > :nth-child(odd):last-child {
+		--left: 0px;
+		--right: 0px;
+	}
+}
+
+/* Policies: every section is a panel with its heading on the left and easy to read text on the right. */
+.policy .top {
+	max-width: 68rem;
+	padding: clamp(30px, 6vw, 90px) clamp(8px, 3vw, 54px) clamp(34px, 4vw, 70px);
+}
+
+.policy h1 {
+	font-size: min(clamp(42px, 8.6vw, 164px), 112vw / var(--word, 11));
+	margin-bottom: 0.5em;
+}
+
+@media (max-width: 700px) {
+	.policy h1 {
+		font-size: min(42px, 128vw / var(--word, 11));
+	}
+}
+
+.policy .top p {
+	max-width: 36em;
+}
+
+.policy .clause {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 24px clamp(30px, 5vw, 88px);
+	align-items: start;
+}
+
+.policy h2 {
+	font-size: clamp(32px, 3.9vw, 72px);
+	line-height: 0.98;
+	overflow-wrap: break-word;
+}
+
+@media (min-width: 861px) {
+	.policy .clause > h2 {
+		position: sticky;
+		top: 40px;
+	}
+}
+
+.policy h3 {
+	font-size: 24px;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	margin: 1.4em 0 0.4em;
+}
+
+.policy .clause > div > :first-child {
+	margin-top: 0;
+}
+
+.policy p {
+	max-width: 42em;
+}
+
+.policy ul,
+.policy ol {
+	max-width: 42em;
+	padding-left: 1.2em;
+	list-style: disc;
+	margin: 0.7em 0;
+}
+
+.policy ol {
+	list-style: decimal;
+}
+
+.policy li + li {
+	margin-top: 0.4em;
+}
+
+.policy a {
+	overflow-wrap: anywhere;
+}
+
+.policy .updated {
+	opacity: 0.75;
+}
+
+.policy .table {
+	overflow-x: auto;
+}
+
+.policy.size-1 :is(p, li) {
+	font-size: 23px;
+}
+
+.policy.size-2 :is(p, li) {
+	font-size: 28px;
+	line-height: 1.4;
+}
+
+/* Black bars over every line, until you point at it. */
+.policy :is(p, li) {
+	text-decoration: line-through 1.15em transparent;
+	transition: text-decoration-color 0.4s;
+}
+
+.policy a {
+	text-decoration-line: underline;
+}
+
+.policy.redacted :is(p, li) {
+	text-decoration-color: #120c0a;
+}
+
+.policy.redacted :is(p, li):hover {
+	text-decoration-color: transparent;
+}
+
+/* The list of policies, as big tiles. */
+.policy .index {
+	clear: both;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--gap);
+	max-width: none;
+	margin: var(--gap) 0 clamp(40px, 5vw, 80px);
+	padding: 0;
+	list-style: none;
+}
+
+.policy .index li {
+	position: relative;
+	margin-block: 0;
+	padding: var(--pad) calc(var(--pad) + var(--right, 0px)) var(--pad)
+		calc(var(--pad) + var(--left, 0px));
+	border-radius: var(--radius);
+	background: var(--tone);
+	color: var(--on);
+	transition: border-radius 0.6s var(--spring);
+}
+
+.policy .index li:hover {
+	border-radius: 18px;
+}
+
+.policy .index a {
+	display: block;
+	margin-bottom: 0.35em;
+	font-size: clamp(min(34px, 7.1vw), 4.6vw, 86px);
+	font-weight: 800;
+	font-stretch: 112%;
+	letter-spacing: -0.035em;
+	line-height: 0.95;
+	text-decoration: none;
+}
+
+.policy .index a::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+
+.policy .index li:nth-child(7) {
+	grid-column: 1 / -1;
+}
+
+.policy .index li:nth-child(6n + 1) {
+	--tone: var(--red);
+	--on: #fff4e6;
+}
+
+.policy .index li:nth-child(6n + 2) {
+	--tone: var(--sky);
+	--on: var(--sky-ink);
+}
+
+.policy .index li:nth-child(6n + 3) {
+	--tone: var(--lemon);
+	--on: var(--lemon-ink);
+}
+
+.policy .index li:nth-child(6n + 4) {
+	--tone: var(--wine);
+	--on: var(--cream);
+}
+
+.policy .index li:nth-child(6n + 5) {
+	--tone: var(--ink-2);
+	--on: var(--cream);
+}
+
+.policy .index li:nth-child(6n) {
+	--tone: var(--amber);
+	--on: var(--amber-ink);
+}
+
+.policy .index ~ p {
+	padding-inline: clamp(8px, 3vw, 54px);
+}
+
+@media (max-width: 860px) {
+	.policy .clause,
+	.policy .index {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

@@ -1,227 +1,240 @@
+<script lang="ts">
+	import Panel from '$lib/components/Panel.svelte';
+	import Blob, { type BlobProps } from '$lib/components/Blob.svelte';
+
+	const main: {
+		tone: 'red' | 'sky' | 'wine' | 'amber' | 'lemon';
+		href: string;
+		name: string;
+		text: string;
+		blob: BlobProps;
+	}[] = [
+		{
+			tone: 'red',
+			href: '/projects/firescript',
+			name: 'firescript',
+			text: 'A statically typed language and a compiler that writes its own machine code.',
+			blob: { shape: 'leaf', tone: 'lemon', big: ['No', 'LLVM'] }
+		},
+		{
+			tone: 'sky',
+			href: '/projects/roboboat',
+			name: 'RoboBoat',
+			text: 'A boat that only needs its camera to see a buoy once.',
+			blob: { shape: 'circle', tone: 'red', big: ['9th'], small: 'of 27' }
+		},
+		{
+			tone: 'wine',
+			href: '/projects/rosman',
+			name: 'rosman',
+			text: 'ROS 2 in Docker that feels installed, down to tab completion.',
+			blob: { shape: 'arch', tone: 'sky', big: ['ROS 2'] }
+		},
+		{
+			tone: 'amber',
+			href: '/projects/homelab',
+			name: 'Homelab',
+			text: 'The self-hosted apps I’d recommend, and how to start.',
+			blob: { shape: 'pill', tone: 'red', big: ['Self', 'hosted'] }
+		},
+		{
+			tone: 'red',
+			href: '/projects/kidney-bot',
+			name: 'kidney bot',
+			text: 'A Discord bot that spots raids and scammers, and builds its own dashboard.',
+			blob: { shape: 'pill', tone: 'amber', big: ['Discord'] }
+		},
+		{
+			tone: 'sky',
+			href: '/projects/sofar',
+			name: 'sofar',
+			text: 'A budgeting app that works out which friend paid you back for what.',
+			blob: { shape: 'drop', tone: 'lemon', big: ['Undo'], small: 'anything' }
+		},
+		{
+			tone: 'lemon',
+			href: '/projects/hackathons',
+			name: 'Hackathons',
+			text: 'A mesh network that gets SOS messages out without cell service.',
+			blob: { shape: 'drop', tone: 'wine', big: ['1st'], small: 'HackMHS7' }
+		}
+	];
+
+	const rest = [
+		{
+			name: 'BedwarsResourceHud',
+			text: 'A Fabric mod for Minecraft that tracks resources, beds and threats.',
+			href: 'https://github.com/alec-jensen/bedwarsresourcehud'
+		},
+		{
+			name: 'GeneralUtils',
+			text: 'A Minecraft server plugin that replaces Essentials and does only what you ask of it.',
+			href: 'https://github.com/alec-jensen/generalutils'
+		},
+		{
+			name: 'Greenfoot 3D engine',
+			text: '3D rendering in Greenfoot, a Java teaching tool built for 2D games.',
+			href: 'https://github.com/alec-jensen/greenfoot-3d-engine'
+		},
+		{
+			name: 'webserver',
+			text: 'A web server in Python that also lets you write the HTML in Python.',
+			href: 'https://github.com/alec-jensen/webserver'
+		}
+	];
+</script>
+
 <svelte:head>
-	<title>About</title>
-	<meta name="description" content="Information about me" />
+	<title>Projects · Alec Jensen</title>
+	<meta
+		name="description"
+		content="Compilers, robotics, infrastructure and smaller projects by Alec Jensen."
+	/>
 </svelte:head>
 
-<div class="page">
-	<h1>My <rainbow>Projects</rainbow></h1>
-
-	<div class="projects">
-		<div class="project_card">
-			<!-- <img class="project_card__image" src="/images/kidney-bot.png" alt="kidney-bot" /> -->
-
-			<div class="project_card__header">
-				<h2>kidney bot</h2>
-				<p>
-					kidney bot is an open source discord bot designed to help effectively moderate
-					communities, while at the same time keeping privacy paramout.
-				</p>
-
-				<div class="project_card__links">
-					<a href="https://kidneybot.alecj.tk" target="_blank">Website</a>
-					<a href="https://github.com/alec-jensen/kidney-bot" target="_blank">Github</a>
-				</div>
-			</div>
-		</div>
-
-		<div class="project_card">
-			<!-- <img class="project_card__image" src="/images/generalutils.png" alt="generalutils" /> -->
-
-			<div class="project_card__header">
-				<h2>GeneralUtils</h2>
-				<p>
-					GeneralUtils is a no-bs spigot plugin designed to replace Essentials, while doing exactly
-					what is asked of it and nothing more.
-				</p>
-
-				<div class="project_card__links">
-					<a href="https://github.com/alec-jensen/generalutils" target="_blank">Github</a>
-				</div>
-			</div>
-		</div>
-
-		<div class="project_card">
-			<!-- <img class="project_card__image" src="/images/firescript.png" alt="firescript" /> -->
-
-			<div class="project_card__header">
-				<h2>firescript</h2>
-				<p>
-					firescript is a work in progress programming language that can be compiled natively or to
-					JavaScript, designed for use in the web. It is strongly & statically typed, and the major
-					philosophy is "simplicity through explicit design".
-				</p>
-
-				<div class="project_card__links">
-					<a href="https://github.com/alec-jensen/firescript" target="_blank">Github</a>
-				</div>
-			</div>
-		</div>
-
-		<div class="project_card">
-			<!-- <img class="project_card__image" src="" alt="" /> -->
-
-			<div class="project_card__header">
-				<h2>NoteAI</h2>
-				<p>
-					NoteAI is a tool designed to help students enforce what they have already learned,
-					improving grades and helping them to learn more effectively.
-				</p>
-
-				<div class="project_card__links">
-					<a href="https://github.com/alec-jensen/NoteAI" target="_blank">Github</a>
-				</div>
-			</div>
-		</div>
-
-		<div class="project_card">
-			<!-- <img class="project_card__image" src="" alt="" /> -->
-
-			<div class="project_card__header">
-				<h2>EnhancedInput</h2>
-				<p>
-					EnhancedInput is a python library designed to make it easier to get input from the user,
-					and to validate that input.
-				</p>
-
-				<div class="project_card__links">
-					<a href="https://github.com/alec-jensen/EnhancedInput" target="_blank">Github</a>
-				</div>
-			</div>
-		</div>
-
-		<div class="project_card">
-			<!-- <img class="project_card__image" src="" alt="" /> -->
-
-			<div class="project_card__header">
-				<h2>remote admin tool</h2>
-				<p>
-					Simple remote admin tool with 3 parts: server, client, and a web interface. The server is written in
-					python, the client in Nim, and the web interface using Astro.
-				</p>
-
-				<div class="project_card__links">
-					<a href="https://github.com/alec-jensen/remote-admin-tool">GitHub</a>
-				</div>
-			</div>
-		</div>
-
-		<div class="project_card">
-			<!-- <img class="project_card__image" src="" alt="" /> -->
-
-			<div class="project_card__header">
-				<h2>webserver</h2>
-				<p>Webserver written in Python with support for writing HTML directly with Python.</p>
-
-				<div class="project_card__links">
-					<a href="https://github.com/alec-jensen/webserver">GitHub</a>
-				</div>
-			</div>
-		</div>
-	</div>
+<div class="head">
+	<h1>Projects</h1>
+	<div class="blob"><Blob shape="circle" tone="cream" big={['Throw', 'me']} small="go on" /></div>
 </div>
 
+<div class="pair main">
+	{#each main as { tone, href, name, text, blob } (name)}
+		<a {href}>
+			<Panel {tone}>
+				<h2>{name}</h2>
+				<p>{text}</p>
+				<div class="fact"><Blob {...blob} /></div>
+			</Panel>
+		</a>
+	{/each}
+</div>
+
+<Panel tone="dark">
+	<ul class="rows">
+		{#each rest as { name, text, href } (name)}
+			<li>
+				<h3><a {href}>{name}</a></h3>
+				<p>{text}</p>
+			</li>
+		{/each}
+	</ul>
+</Panel>
+
 <style>
-	h2 {
-		font-size: 26px;
-	}
-
-	p {
-		font-size: 16px;
-		text-align: center;
-	}
-
-	.projects {
+	.head {
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		min-width: 90%;
-	}
-
-	.project_card {
-		background-color: var(--color-bg-2);
-		padding: 1em;
-		border-radius: 10px;
-		box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
-		display: flex;
-		flex-direction: column;
-		overflow: hidden;
-		align-items: center;
-		width: 25vw;
-
-		margin: 1em;
-	}
-
-	.project_card__header {
-		display: flex;
-		flex-direction: column;
 		justify-content: space-between;
-		text-align: center;
-
-		max-width: 20vw;
-		height: 100%;
+		align-items: center;
 	}
 
-	.project_card__header h2 {
-		margin: 0;
-		font-weight: bold;
+	.blob {
+		flex: none;
+		width: 17vw;
+		margin-right: clamp(4px, 3.5vw, 60px);
+		--ratio: 1;
 	}
 
-	.project_card__header p {
-		margin: 0;
-		color: lightgray;
+	h1 {
+		font-size: clamp(50px, 14.6vw, 290px);
+		line-height: 0.82;
+		padding: clamp(30px, 6vw, 90px) clamp(8px, 3vw, 54px) clamp(34px, 5vw, 80px);
 	}
 
-	.project_card__links {
-		display: flex;
-		justify-content: space-evenly;
-
-		margin-top: 1em;
+	.main {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: var(--gap);
 	}
 
-	.project_card__links a {
-		color: white;
+	.main a:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+
+	.main a {
+		display: grid;
 		text-decoration: none;
-		padding: 0.5em 2em;
-		background-color: var(--color-theme-2);
-		border-radius: 10px;
-		transition: background-color 0.2s ease-in-out;
+		min-width: 0;
 	}
 
-	.project_card__links a:hover {
-		background-color: var(--color-theme-1);
-		transition: background-color 0.2s ease-in-out;
+	.main a > :global(section) {
+		position: relative;
+		transition:
+			border-radius 0.7s var(--spring),
+			padding 0.6s var(--spring);
 	}
 
-	.project_card__image {
-		max-height: 25vh;
-		width: auto;
-		border-radius: 10px;
-
-		margin-bottom: 10px;
+	.main a:hover > :global(section) {
+		border-radius: 18px;
 	}
 
-	.page {
-		padding-top: 5vh;
-		height: 100%;
-		width: 100%;
+	/* Peeks out of the corner, and comes out further when you point at the card. */
+	.fact {
+		position: absolute;
+		right: clamp(16px, 2.6vw, 44px);
+		bottom: clamp(16px, 2.6vw, 44px);
+		width: clamp(92px, 11vw, 190px);
+		transition:
+			scale 0.7s var(--spring),
+			rotate 0.7s var(--spring);
 	}
 
-	@media (max-width: 768px) {
-		.page {
-			padding-top: 10vh;
-			padding-bottom: 10vh;
+	.main a:hover .fact {
+		scale: 1.28;
+		rotate: -10deg;
+	}
+
+	h2 {
+		font-size: clamp(46px, 6.2vw, 116px);
+		margin-bottom: 0.5em;
+	}
+
+	.main p {
+		font-size: clamp(19px, 1.6vw, 25px);
+		line-height: 1.4;
+		max-width: min(20em, 72%);
+	}
+
+	ul {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: clamp(34px, 3.6vw, 60px) clamp(28px, 4vw, 66px);
+	}
+
+	h3 {
+		font-size: clamp(23px, 1.9vw, 30px);
+		margin-bottom: 0.4em;
+	}
+
+	h3 a {
+		text-decoration-color: rgba(255, 238, 218, 0.4);
+	}
+
+	h3 a:hover {
+		text-decoration-color: currentColor;
+	}
+
+	li p {
+		font-size: 17px;
+		color: var(--cream-dim);
+	}
+
+	@media (max-width: 1000px) {
+		ul {
+			grid-template-columns: 1fr 1fr;
 		}
+	}
 
-		.project_card {
-			width: 80vw;
+	@media (max-width: 700px) {
+		.main,
+		ul {
+			grid-template-columns: minmax(0, 1fr);
 		}
+	}
 
-		.project_card__header {
-			max-width: 80vw;
-		}
-
-		.project_card__image {
-			max-width: 80vw;
+	/* No room for the small print in a shape this size. */
+	@media (max-width: 560px) {
+		.head .blob :global(small) {
+			display: none;
 		}
 	}
 </style>

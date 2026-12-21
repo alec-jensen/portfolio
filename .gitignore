@@ -11,3 +11,8 @@ node_modules
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .astro
+/test-results
+/.wrangler
+
+# Full-size sound files. The site uses the trimmed ones in src/lib/sounds.
+sound-originals/
