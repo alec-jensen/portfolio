@@ -2,8 +2,7 @@
  * When scrolling comes to a stop close to a big card, the page glides the last bit so that the card sits squarely in
  * the view. It only ever finishes a movement: it never pulls back against the way you were going, and a card that is
  * taller than the screen can be read at any position. A demo that asks for it with `data-center` ends up in the middle
- * of the screen, whatever card it is in. A section marked
- * `data-no-snap` is left alone.
+ * of the screen, whatever card it is in. A section marked `data-no-snap` is left alone, and so is all scrolling by touch.
  */
 const REACH = 0.24;
 const EDGE = 12;
@@ -14,8 +13,8 @@ export function snap() {
 	let from = scrollY;
 	let timer = 0;
 	let gliding = false;
-	let touching = false;
-	let byHand = 0;
+	/** When somebody last used the wheel, a trackpad or the keyboard. */
+	let byHand = -Infinity;
 
 	/** How far to go, or 0 when there is nothing worth lining up with. */
 	function away(direction: number) {
@@ -48,8 +47,8 @@ export function snap() {
 			from = scrollY;
 			return;
 		}
-		// Only after somebody scrolled: not after a link, and not while a finger is still down.
-		if (touching || still.matches || performance.now() - byHand > 2500) return;
+		// Only after somebody scrolled: not after a link, and not with a finger.
+		if (still.matches || performance.now() - byHand > 2500) return;
 		if (document.querySelector('dialog[open], .held')) return;
 		const d = away(Math.sign(scrollY - from));
 		from = scrollY;
@@ -78,30 +77,21 @@ export function snap() {
 	const keys = (e: KeyboardEvent) => {
 		if (/^(Arrow(Up|Down)|Page(Up|Down)| |Home|End)$/.test(e.key)) hand();
 	};
-	const down = () => {
-		touching = true;
+	const touch = () => {
 		hand();
-	};
-	const up = (e: TouchEvent) => {
-		touching = e.touches.length > 0;
-		byHand = performance.now();
+		byHand = -Infinity;
 		clearTimeout(timer);
-		timer = window.setTimeout(stop, 160);
 	};
 	const passive = { passive: true };
 	addEventListener('scroll', onscroll, passive);
 	addEventListener('wheel', hand, passive);
 	addEventListener('keydown', keys);
-	addEventListener('touchstart', down, passive);
-	addEventListener('touchend', up, passive);
-	addEventListener('touchcancel', up, passive);
+	addEventListener('touchstart', touch, passive);
 	return () => {
 		clearTimeout(timer);
 		removeEventListener('scroll', onscroll);
 		removeEventListener('wheel', hand);
 		removeEventListener('keydown', keys);
-		removeEventListener('touchstart', down);
-		removeEventListener('touchend', up);
-		removeEventListener('touchcancel', up);
+		removeEventListener('touchstart', touch);
 	};
 }
