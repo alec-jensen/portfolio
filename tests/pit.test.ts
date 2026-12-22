@@ -1,10 +1,11 @@
 import { expect, test } from '@playwright/test';
+import { dice } from '../src/lib/demos/beacon';
 import { CORNERS, Pit, type Kind } from '../src/lib/toys/pit';
 
 test('shapes in the pit never end up inside each other or outside the box', () => {
 	const kinds = Object.keys(CORNERS) as Kind[];
 	const [w, h] = [310, 560];
-	const pit = new Pit(w, h);
+	const pit = new Pit(w, h, undefined, dice(5));
 	for (let i = 0; i < 19; i++)
 		pit.add(kinds[i % kinds.length], 58 + (i % 5) * 10, 50 + (i % 3) * 105, -60 - i * 45);
 	const run = (steps: number) => {

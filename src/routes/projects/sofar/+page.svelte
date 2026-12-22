@@ -50,86 +50,70 @@ Bias:      <i>-2.2</i>`;
 <ProjectHead
 	blob={{ shape: 'circle', tone: 'amber', big: ['Last', 'month'], small: 'pays for this one' }}
 	title="sofar"
-	description="sofar is a self-hosted budgeting app for one person. How it works out who paid you back, undoes by appending, categorizes transactions and answers what-ifs."
+	description="sofar is a self-hosted budgeting app I made for myself, in Go, Postgres and React."
 	links={[{ href: 'https://github.com/alec-jensen/sofar', label: 'Source on GitHub' }]}
 >
-	<p>
-		A self-hosted budgeting app for one person, built with Go, Postgres and an installable web app
-		that works offline. This month is planned with the money that came in last month.
-	</p>
+	<p
+		>sofar is a self-hosted budgeting app I built for my own finances around one rule, which is that
+		each month is planned with the money that came in the month before. The backend is Go and
+		Postgres, and the web app works offline.</p
+	>
 </ProjectHead>
 
-<Topic tone="sky" title="It works out who paid me back">
-	<p>
-		When a friend sends money for dinner, that isn’t income. sofar scores my recent expenses against
-		the payment: how many days passed, whether it’s a clean half or third, what the memo says and
-		what this person usually pays back.
-	</p>
-	<p>
-		If two expenses fit about equally, it asks. If none fits well, it holds the money and waits. All
-		open payments are solved together with the Hungarian algorithm, so one doesn’t grab an expense
-		that another fits better.
-	</p>
-	<p>
-		It learns habits from what I confirm. After three in a row, small paybacks link themselves, and
-		one rejection puts it back to asking.
-	</p>
+<Topic tone="sky" title="Getting paid back">
+	<p
+		>A friend paying you back for dinner shouldn’t count as income, so sofar compares each payment
+		with recent expenses and scores the possible matches by how many days have passed, whether the
+		amount is an even split, and what the memo says.</p
+	>
+	<p
+		>When two expenses score about the same it asks me to pick, and after I confirm the same kind of
+		match three times it links them automatically. All open payments are matched together using the
+		Hungarian algorithm, so one payment can’t claim an expense that fits another one better.</p
+	>
 	{#snippet figure()}
-		<Code label="Some of the clues, from features.go" html={clues} />
+		<Code label="Some of the weights, from features.go" html={clues} />
 	{/snippet}
 </Topic>
 
-<Topic tone="dark" title="Undo only ever adds" wide>
-	<p>
-		What the bank sends is stored as it arrived, and my edits sit on top of it. Budget decisions go
-		into an event log that is only appended to.
-	</p>
-	<p>
-		Undo writes a new event that reverses an earlier one, and redo reverses the undo. Try it on this
-		made-up month, or drag the slider to replay the log part of the way.
-	</p>
-	<p>
-		Since nothing is overwritten, the app can also rebuild a month as it stood on an earlier day,
-		using only the decisions I had made by then.
-	</p>
+<Topic tone="dark" title="Undo" wide>
+	<p
+		>Every budget decision is stored as an event that never gets edited or deleted, which means undo
+		is another event that reverses the original, and redo reverses the undo. You can try it with the
+		made-up month below, where the slider replays the log up to any point.</p
+	>
 	{#snippet figure()}
 		<Replay />
 		<Code label="Which events an undo cancels, in events.go" html={reversed} />
 	{/snippet}
 </Topic>
 
-<Topic tone="red" title="One shop can mean two things">
-	<p>
-		Every transaction waits for review with a category already picked. My own rules win. Behind them
-		are a logistic regression and a nearest-neighbour memory, both written in Go, and only my
-		answers train them.
-	</p>
-	<p>
-		When I file the same shop two different ways, it looks for what separates them: which account
-		paid, or how much. If either splits them cleanly, it writes a rule for each side. If not, it
-		asks.
-	</p>
-	<p>For a shop I’ve never labelled, a guess from either model is capped at 50% confidence.</p>
+<Topic tone="red" title="Categories">
+	<p
+		>Each transaction arrives with a suggested category that comes from my own rules first, and then
+		from a logistic regression and a nearest neighbor model I wrote in Go that train only on my own
+		answers.</p
+	>
+	<p
+		>When the same store ends up in two categories, sofar checks whether the account or the amount
+		explains the difference and writes a separate rule for each if it does.</p
+	>
 	{#snippet figure()}
-		<Code label="The choice in learn.go, trimmed" html={split} />
+		<Code label="learn.go, trimmed" html={split} />
 	{/snippet}
 </Topic>
 
 <Topic
 	tone="lemon"
-	title="“Can I afford this?” runs the month again"
+	title="Can I afford this?"
 	blob={{ shape: 'pill', tone: 'wine', big: ['What', 'if'] }}
 >
-	<p>
-		The budget math is one function. It takes last month and this month’s inputs and returns the new
-		state, and it reads no database and no clock. Even today’s date is passed in.
-	</p>
-	<p>
-		So a question is a changed copy of the inputs, run again and compared. What if I lose my income,
-		get a raise or take on a new bill? The app chains the same function up to two years ahead and
-		saves nothing.
-	</p>
+	<p
+		>Because all of the budget math is in a single function that never touches the database, sofar
+		can answer this by copying the month, adding the purchase, and running it again. The same
+		approach works for a raise, a lost income, or a new bill, projected up to two years ahead.</p
+	>
 	{#snippet figure()}
-		<Code label="The whole trick, in canafford.go" html={afford} />
+		<Code label="canafford.go" html={afford} />
 	{/snippet}
 </Topic>

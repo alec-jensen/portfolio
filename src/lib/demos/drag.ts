@@ -1,11 +1,3 @@
-/** Turns a pointer position into the coordinates of the SVG it happened in. */
-export function svgPoint(svg: SVGSVGElement, e: PointerEvent) {
-	const m = svg.getScreenCTM();
-	if (!m) return { x: 0, y: 0 };
-	const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
-	return { x: p.x, y: p.y };
-}
-
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 const arrows: Record<string, [number, number]> = {

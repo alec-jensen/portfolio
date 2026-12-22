@@ -82,6 +82,13 @@
 		break-inside: avoid;
 	}
 
+	/* One paragraph alone would only fill the left half. */
+	.wide .text:not(:has(:global(p + p))),
+	.plain .text:not(:has(:global(p + p))) {
+		columns: 1;
+		max-width: 46em;
+	}
+
 	.wide .figure {
 		grid-column: 1 / -1;
 	}

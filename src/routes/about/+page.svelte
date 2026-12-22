@@ -56,52 +56,54 @@
 		/>
 	</div>
 	<h1>About</h1>
-	<p> I’m a full-stack developer and robotics engineer, studying computer science at UT Dallas. </p>
+	<p> I’m a computer science student at UT Dallas, and I’ve been programming since 2018. </p>
 </div>
 
 <Panel tone="red">
 	<div class="split">
-		<h2>What I build</h2>
+		<h2>What I do</h2>
 		<div>
-			<p>
-				Mostly the parts other people would import. <a href="/projects/firescript">My language</a>
-				has its own assembler and executable writer. My mail comes from
-				<a href="/projects/homelab">my own server</a>. I run ROS with
-				<a href="/projects/rosman">a tool I wrote for it</a>.
-			</p>
-			<p>
-				I like systems that are strict about mistakes. In <a href="/projects/firescript"
-					>firescript</a
-				>, a number that overflows stops the program instead of travelling through it, and a value
-				you’ve given away can’t be used again.
-			</p>
+			<p
+				>I’ve built <a href="/projects/firescript">a programming language</a>,
+				<a href="/projects/rosman">a tool for running ROS</a>,
+				<a href="/projects/sofar">a budgeting app</a>,
+				<a href="/projects/kidney-bot">a Discord bot</a>, and perception code for
+				<a href="/projects/roboboat">autonomous boats</a>.</p
+			>
+			<p
+				>I’m also interested in self-hosting, and I wrote <a href="/projects/homelab">a guide</a> to the
+				apps I’d recommend.</p
+			>
 		</div>
 	</div>
 </Panel>
 
 <div class="pair two">
 	<Panel tone="sky">
-		<h2>Day to day</h2>
-		<p>Computer science at UT Dallas.</p>
-		<p>
-			Computer vision on the university’s RoboBoat team,
-			<a href="https://github.com/RoboSub-UTD">Galaxsea</a>.
-		</p>
-		<p> Part time at Point of Rental Software, building internal tools for the product team. </p>
+		<h2>School and work</h2>
+		<p
+			>At UT Dallas I work on computer vision for <a href="https://github.com/RoboSub-UTD"
+				>Galaxsea</a
+			>, the university’s RoboBoat team.</p
+		>
+		<p
+			>I also work part time at Point of Rental Software, where I build internal tools for the
+			product team.</p
+		>
 	</Panel>
 	<Panel tone="amber">
-		<h2>Start</h2>
-		<p>
-			I started with C on an Arduino Uno in 2018.
-			<a href="https://github.com/alec-jensen/kidney-bot">Discord bots</a> are what really taught me
-			to code. Then came
-			<a href="https://github.com/alec-jensen/generalutils">Minecraft plugins</a>, and then
-			<a href="/projects/firescript">a compiler</a>.
-		</p>
-		<p>
-			At Martin High School I led software for the <a href="https://github.com/MHSeals">MHS Seals</a
-			> RoboBoat team, was president of the computer science club and ran its hackathon.
-		</p>
+		<h2>How I started</h2>
+		<p
+			>My first programs were in C on an Arduino Uno, but I really learned to code by writing <a
+				href="https://github.com/alec-jensen/kidney-bot">Discord bots</a
+			>, and later moved on to
+			<a href="https://github.com/alec-jensen/generalutils">Minecraft plugins</a>
+			and <a href="/projects/firescript">a compiler</a>.</p
+		>
+		<p
+			>In high school I led software for the <a href="https://github.com/MHSeals">MHS Seals</a> RoboBoat
+			team and was president of the computer science club, where I organized the school’s hackathon.</p
+		>
 	</Panel>
 </div>
 
@@ -126,7 +128,7 @@
 
 <div class="pair two">
 	<Panel tone="lemon">
-		<h2>Results</h2>
+		<h2>Awards</h2>
 		<dl>
 			{#each awards as [what, when, href] (what)}
 				<div class="flip"
@@ -139,18 +141,13 @@
 	</Panel>
 	<Panel tone="dark">
 		<h2>Also</h2>
-		<p>
-			I play viola and write orchestral music. I’ve performed <em>Finlandia</em> and Skoryk’s
-			<em>Melody</em> with full orchestra and choir.
-		</p>
-		<p>
-			I shoot photos and video as <a href="https://jensenphoto.net">Jensen Photography</a>, and fly
-			a drone.
-		</p>
 		<p
-			>I run Fedora. Windows is for games with friends. Here’s <a href="/setup"
-				>the rest of my setup</a
-			>.</p
+			>I play viola and write orchestral music, and I’ve performed <em>Finlandia</em> and Skoryk’s
+			<em>Melody</em> with a full orchestra and choir.</p
+		>
+		<p
+			>I also do photography and video as <a href="https://jensenphoto.net">Jensen Photography</a>,
+			and I’ve listed the computer and software I use on my <a href="/setup">setup page</a>.</p
 		>
 	</Panel>
 </div>

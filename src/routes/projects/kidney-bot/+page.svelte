@@ -34,11 +34,11 @@
 )`;
 
 	const update = [
-		{ name: 'Change', text: 'Somebody saves a setting in the dashboard.' },
-		{ name: 'Store', text: 'The API looks up its description and writes the value to MongoDB.' },
-		{ name: 'Announce', text: 'It tells the bot which document changed, over a WebSocket.' },
-		{ name: 'Forget', text: 'The bot drops its cached copy of that one document.' },
-		{ name: 'Apply', text: 'The next event reads the new setting.' }
+		{ name: 'Save', text: 'You save a setting in the dashboard.' },
+		{ name: 'Store', text: 'The API writes it to MongoDB.' },
+		{ name: 'Notify', text: 'It tells the bot what changed over a WebSocket.' },
+		{ name: 'Clear', text: 'The bot deletes its cached copy.' },
+		{ name: 'Reload', text: 'The next event gets the new setting.' }
 	];
 
 	const prefetch = `delay = max(
@@ -58,40 +58,37 @@ next_track = upcoming[<i>0</i>]
 </script>
 
 <ProjectHead
-	blob={{ shape: 'circle', tone: 'red', big: ['Good', 'bot'], small: 'for bad bots' }}
+	blob={{ shape: 'circle', tone: 'red', big: ['Discord'], small: 'bot' }}
 	title="kidney bot"
-	description="How kidney bot scores new Discord members, spots impostors, lets servers warn each other and builds its own dashboard."
+	description="kidney bot is my open source Discord bot. It does moderation and music, and can flag raiders and scammers when they join."
 	links={[{ href: 'https://github.com/alec-jensen/kidney-bot', label: 'Source on GitHub' }]}
 >
-	<p>
-		A Discord bot that spots raids and scammers, plays music, and has a dashboard that builds
-		itself. It’s a Python bot, a FastAPI service and a React app around one MongoDB.
-	</p>
+	<p
+		>kidney bot is a Discord bot for moderation and music that started as how I learned to code. It
+		also scores new members to catch raiders and scammers, and has a web dashboard for changing its
+		settings.</p
+	>
 </ProjectHead>
 
-<Topic tone="amber" title="Everyone who joins gets a score" wide>
-	<p>
-		No single clue proves anything, so the bot adds up dozens of small ones. A new account is a few
-		points, a crowd sharing one avatar is a lot, and signs of a real person take points away.
-	</p>
-	<p>
-		This is the real scoring, with the default weights. The function behind it knows nothing about
-		Discord or the database: facts go in, and a score comes out with a reason for every point.
-	</p>
+<Topic tone="amber" title="Scoring new members" wide>
+	<p
+		>When someone joins, the bot adds points for signs of a raid or scam, such as a new account or
+		an avatar shared with other recent members, and subtracts points for signs of a real person.
+		This demo runs the same scoring with the default settings, so you can change the details and see
+		what gets flagged.</p
+	>
 	{#snippet figure()}
 		<Suspect />
 	{/snippet}
 </Topic>
 
-<Topic tone="sky" title="Names that only look right">
-	<p>
-		A favourite trick is to copy a moderator’s name with one letter from another alphabet. The two
-		look identical on screen, but to a computer they have nothing to do with each other.
-	</p>
-	<p>
-		So the bot compares names the way people see them. It swaps lookalike letters for the plain ones
-		and counts how many edits separate the name from each moderator’s. Two or fewer adds 40 points.
-	</p>
+<Topic tone="sky" title="Fake moderators">
+	<p
+		>A common scam is to copy a moderator’s name with one letter swapped for a lookalike from
+		another alphabet, which looks identical but doesn’t match in a normal comparison. The bot
+		converts lookalikes back to plain letters first, then adds 40 points if the name is within two
+		edits of a moderator’s.</p
+	>
 	{#snippet figure()}
 		<Code label="heuristics_engine.py" html={lookalikes} />
 	{/snippet}
@@ -99,55 +96,47 @@ next_track = upcoming[<i>0</i>]
 
 <Topic
 	tone="red"
-	title="Servers that warn each other"
-	blob={{ shape: 'square', tone: 'lemon', big: ['On', 'guard'], small: 'for 30 minutes' }}
+	title="Linked servers"
+	blob={{ shape: 'square', tone: 'lemon', big: ['Raid'], small: 'next door' }}
 >
-	<p>
-		Raids rarely stop at one server. Servers can join a network, and when one of them is raided, the
-		others lower their alert threshold by 15 points for half an hour. A newcomer who would have
-		passed gets a second look.
-	</p>
-	<p>
-		They can also share bans, a watchlist and what they know about an account. Every moderation
-		action can be logged to a separate server that only the network’s owner can read.
-	</p>
+	<p
+		>Raids often hit several servers in a row, so servers can join a network where a raid on one
+		lowers the alert threshold on the others for half an hour. Linked servers can also share bans
+		and a watchlist.</p
+	>
 </Topic>
 
-<Topic tone="dark" title="Describe a setting once">
-	<p>
-		A setting is described in one place: its type, its limits, its help text, and which other
-		setting it depends on. The API serves that description, and the dashboard draws the form from
-		it.
-	</p>
-	<p>
-		This one becomes a number field from 0 to 604,800 that only appears once auto-delete is on. Most
-		new settings need no interface code at all.
-	</p>
+<Topic tone="dark" title="The dashboard">
+	<p
+		>Each setting is described once in Python with its type, limits, and help text, and the
+		dashboard generates the form from that description. This one becomes a number field that only
+		appears when auto-delete is turned on.</p
+	>
 	{#snippet figure()}
 		<Code label="domains/heuristics.py" html={field} />
 	{/snippet}
 </Topic>
 
-<Topic tone="lemon" title="A change counts at once" wide>
-	<p>
-		The bot reads settings on nearly every event, so it keeps them in memory. That would normally
-		mean waiting for the copy to go stale before a change shows.
-	</p>
-	<p>Here the API tells the bot exactly what to forget, and leaves the rest of the cache alone.</p>
+<Topic tone="lemon" title="Updating settings" wide>
+	<p
+		>The bot reads its settings on almost every event, so it caches them in memory. When a setting
+		is saved in the dashboard, the API tells the bot which one changed so that only that one is
+		reloaded.</p
+	>
 	{#snippet figure()}
 		<Flow steps={update} />
 	{/snippet}
 </Topic>
 
-<Topic tone="wine" title="No gap between songs">
-	<p>
-		Turning a link into something playable takes a moment. The bot does it for the next song half a
-		minute before the current one ends, and throws the result away if the queue has changed.
-	</p>
-	<p>
-		FFmpeg sets the volume while it encodes, so a running stream can’t be turned down. Changing the
-		volume starts a new stream at the exact position of the old one.
-	</p>
+<Topic tone="wine" title="Music">
+	<p
+		>Getting a playable stream from a link takes a moment, so the bot prepares the next song 30
+		seconds before the current one ends, which avoids a gap between them.</p
+	>
+	<p
+		>FFmpeg applies the volume while it encodes and can’t change it partway through, so a volume
+		change starts a new stream from the current position in the song.</p
+	>
 	{#snippet figure()}
 		<Code label="music.py" html={prefetch} />
 	{/snippet}

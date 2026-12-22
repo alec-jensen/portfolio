@@ -1,5 +1,6 @@
 /** The physics of the tool pit. Every shape collides by the outline it is drawn with. */
 import Matter from 'matter-js';
+import { rounded } from './shape';
 
 const {
 	Bodies,
@@ -32,26 +33,12 @@ export interface Piece {
 	inside: boolean;
 }
 
-/** The outline of a rounded box around (0, 0). */
-function outline(kind: Kind, side: number) {
-	const [tl, tr, br, bl] = CORNERS[kind].map((c) => c * side);
-	const h = side / 2;
-	const points: { x: number; y: number }[] = [];
-	const corner = (x: number, y: number, r: number, from: number) => {
-		for (let i = 0; i <= 7; i++) {
-			const a = from + ((i / 7) * Math.PI) / 2;
-			points.push({ x: x + Math.cos(a) * r, y: y + Math.sin(a) * r });
-		}
-	};
-	corner(-h + tl, -h + tl, tl, Math.PI);
-	corner(h - tr, -h + tr, tr, -Math.PI / 2);
-	corner(h - br, h - br, br, 0);
-	corner(-h + bl, h - bl, bl, Math.PI / 2);
-	return points.filter((p, i) => {
-		const q = points[(i + 1) % points.length];
-		return Math.hypot(p.x - q.x, p.y - q.y) > 0.5;
-	});
-}
+const outline = (kind: Kind, side: number) =>
+	rounded(
+		side,
+		side,
+		CORNERS[kind].map((c) => [c * side, c * side])
+	);
 
 export class Pit {
 	pieces: Piece[] = [];
@@ -68,7 +55,8 @@ export class Pit {
 		private w: number,
 		private h: number,
 		/** Called when two things meet: how hard (0 to 1), and the size of the smaller one. */
-		hit: (force: number, size: number) => void = () => {}
+		hit: (force: number, size: number) => void = () => {},
+		private random = Math.random
 	) {
 		this.engine.gravity.scale = 0.0021;
 		const wall = { isStatic: true, friction: 0.4 };
@@ -195,12 +183,12 @@ export class Pit {
 			if (!inside) continue;
 			Sleeping.set(body, false);
 			Body.setVelocity(body, {
-				x: body.velocity.x + (Math.random() - 0.5) * Math.abs(change) * 0.3,
+				x: body.velocity.x + (this.random() - 0.5) * Math.abs(change) * 0.3,
 				y: body.velocity.y - change
 			});
 			Body.setAngularVelocity(
 				body,
-				body.angularVelocity + (Math.random() - 0.5) * Math.abs(change) * 0.004
+				body.angularVelocity + (this.random() - 0.5) * Math.abs(change) * 0.004
 			);
 		}
 	}

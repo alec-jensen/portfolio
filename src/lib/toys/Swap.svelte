@@ -16,43 +16,43 @@
 		{
 			from: 'Google Drive',
 			to: 'Nextcloud',
-			how: 'Folders that sync to every device, plus calendars and contacts.',
+			how: 'Nextcloud syncs your files and also handles calendars and contacts.',
 			look: { shape: 'leaf', tone: 'sky' }
 		},
 		{
 			from: 'Google Photos',
 			to: 'Memories',
-			how: 'A photo timeline inside Nextcloud. Add Recognize to search by face.',
+			how: 'Memories runs inside Nextcloud, and adding Recognize lets you search by face.',
 			look: { shape: 'circle', tone: 'lemon' }
 		},
 		{
 			from: 'Gmail',
 			to: 'mailcow',
-			how: 'A whole mail server with webmail, on a domain that’s yours.',
+			how: 'mailcow is a full mail server with webmail that runs on your own domain.',
 			look: { shape: 'drop', tone: 'red' }
 		},
 		{
 			from: 'A VPN service',
 			to: 'NetBird',
-			how: 'Reach your own machines from anywhere without opening them to everyone.',
+			how: 'NetBird lets you reach your own apps from anywhere without making them public.',
 			look: { shape: 'arch', tone: 'amber' }
 		},
 		{
 			from: 'A password for each app',
 			to: 'authentik',
-			how: 'One login for everything you host, with passkeys and two-factor in one place.',
+			how: 'authentik is one login for everything you host, with passkeys and 2FA.',
 			look: { shape: 'circle', tone: 'amber' }
 		},
 		{
 			from: 'SSH and docker ps',
 			to: 'Portainer',
-			how: 'Every container on one page, with its logs a click away.',
+			how: 'Portainer shows all of your containers and their logs in one place.',
 			look: { shape: 'square', tone: 'sky' }
 		},
 		{
-			from: 'Finding out too late',
+			from: 'No monitoring',
 			to: 'Beszel',
-			how: 'Graphs and alerts for every machine, before something fills up.',
+			how: 'Beszel gives you graphs and alerts for all of your machines.',
 			look: { shape: 'dome', tone: 'red' }
 		}
 	];

@@ -2,11 +2,10 @@
 	import type { Attachment } from 'svelte/attachments';
 	import Panel from '$lib/components/Panel.svelte';
 	import Code from '$lib/components/Code.svelte';
-	import MachineCode from '$lib/components/MachineCode.svelte';
 	import Blob from '$lib/components/Blob.svelte';
 	import HeroName from '$lib/components/HeroName.svelte';
 	import BoatCourse from '$lib/demos/BoatCourse.svelte';
-	import Mesh from '$lib/demos/Mesh.svelte';
+	import Beacon from '$lib/demos/Beacon.svelte';
 
 	const rosman = `$ rosman init --distro humble
 $ rosman up
@@ -22,6 +21,17 @@ $ rosman topic list`;
     source: <i>str</i> = <u>"top_level"</u>
     default: <i>Any</i> = <b>None</b>
     ...`;
+
+	const convert = `import @firescript/std.io.println;
+
+apples: <i>int32</i> = <i>3</i>;
+println(<i>"Apples: "</i> + apples);`;
+
+	const converted = `<b>ERROR</b> Cannot implicitly convert 'int32' to
+  'string'; use '(value as string)' for
+  explicit conversion
+> println("Apples: " + apples);
+                     ^`;
 
 	const undo = `<u>// sorted by id, highest first</u>
 <b>for</b> _, r := <b>range</b> rs {
@@ -50,7 +60,7 @@ $ rosman topic list`;
 	<title>Alec Jensen</title>
 	<meta
 		name="description"
-		content="Alec Jensen builds a programming language, autonomous robots and self-hosted infrastructure, and studies computer science at UT Dallas."
+		content="Alec Jensen is a computer science student at UT Dallas working on a custom programming language, autonomous boats, and developer tools."
 	/>
 </svelte:head>
 
@@ -76,31 +86,32 @@ $ rosman topic list`;
 			loose
 		/>
 	</div>
-	<p>
-		I work on <a href="/projects/firescript">compilers</a>,
-		<a href="/projects/roboboat">autonomous robots</a> and
-		<a href="/projects/homelab">the infrastructure</a> under them. Computer science at UT Dallas.
-	</p>
+	<p
+		>I study computer science at UT Dallas, where I work on <a href="/projects/firescript"
+			>a programming language</a
+		>, <a href="/projects/roboboat">autonomous boats</a>, and
+		<a href="/projects">other software projects</a>.</p
+	>
 </section>
 
 <Panel tone="sky" id="roboboat">
 	<h2>RoboBoat</h2>
 	<div class="split">
 		<div>
-			<p>
-				An international competition for fully autonomous boats. Nobody touches the controls during
-				a run, so the boat has to find, identify and remember every buoy by itself.
-			</p>
-			<p>
-				I led the software for <a href="https://github.com/MHSeals">MHS Seals</a>, the only high
-				school team in a field of mostly universities. I also work on computer vision for
-				<a href="https://github.com/RoboSub-UTD">UT Dallas</a>, who use my buoy model.
-			</p>
+			<p
+				>In high school I led software for <a href="https://github.com/MHSeals">MHS Seals</a>, the
+				only high school team at RoboBoat, where we built an autonomous boat to navigate a buoy
+				course.</p
+			>
+			<p
+				>Now I work on computer vision for the <a href="https://github.com/RoboSub-UTD">UT Dallas</a
+				> team, which still runs the buoy detection model I trained for Seals.</p
+			>
 		</div>
 		<p class="big">9th<small>in 2024, and 9th of 27 in 2025</small></p>
 	</div>
 	<BoatCourse />
-	<p class="more"><a class="pill" href="/projects/roboboat">How the boat works</a></p>
+	<p class="more"><a class="pill" href="/projects/roboboat">Read about RoboBoat</a></p>
 </Panel>
 
 <Panel tone="red" id="firescript">
@@ -119,46 +130,50 @@ $ rosman topic list`;
 	<div class="split">
 		<div>
 			<p>
-				A statically typed language where memory is managed by ownership at compile time. The
-				compiler takes it from source code to a finished Windows program on its own.
+				firescript is a compiled language I’m writing from scratch, and it’s designed to be simple,
+				explicit, and safe, so that the compiler catches mistakes before a program ever runs.
 			</p>
-			<p>Pick a line to see what it compiles to. Even that subtraction is overflow checked.</p>
+			<p>
+				For example, it never converts a number to a string on its own, and tells you how to do it
+				instead.
+			</p>
 		</div>
-		<dl>
-			<div><dt>No LLVM</dt><dd>it has its own assembler and writes the .exe itself</dd></div>
-			<div><dt>No GC</dt><dd>the compiler works out where everything gets freed</dd></div>
-			<div><dt>No C</dt><dd>the runtime is firescript all the way down</dd></div>
-		</dl>
+		<dl
+			><div><dt>No LLVM</dt><dd>Custom x86-64 backend and assembler</dd></div><div
+				><dt>No GC</dt><dd>Compile-time memory management</dd></div
+			><div><dt>No C</dt><dd>Runtime written in firescript</dd></div></dl
+		>
 	</div>
-	<MachineCode />
-	<p class="more"><a class="pill" href="/projects/firescript">How the compiler works</a></p>
+	<div class="codes">
+		<Code html={convert} />
+		<Code label="What the compiler says" html={converted} />
+	</div>
+	<p class="more"><a class="pill" href="/projects/firescript">Read about firescript</a></p>
 </Panel>
 
 <div class="pair two">
 	<Panel tone="wine" id="rosman">
 		<h2>rosman</h2>
-		<p>
-			Each ROS 2 release is tied to a version of Ubuntu. rosman reads one file in your repo, runs
-			the matching release in Docker, and forwards your commands so it feels installed. It works on
-			Linux and on Windows without WSL.
-		</p>
+		<p
+			>Because ROS 2 ties each release to a specific Ubuntu version, I wrote rosman to wrap it in
+			Docker so you can run ROS commands directly on Linux or Windows without WSL.</p
+		>
 		<Code html={rosman} />
-		<p class="more"><a class="pill" href="/projects/rosman">How it works</a></p>
+		<p class="more"><a class="pill" href="/projects/rosman">Read about rosman</a></p>
 	</Panel>
 	<Panel tone="amber" id="homelab">
 		<h2>Homelab</h2>
-		<p>
-			I’d rather run software than rent it. Files, photos and email all have a self-hosted version
-			that’s worth the trouble.
-		</p>
-		<p>These are the ones I get the most out of, and how to start with your own.</p>
+		<p
+			>A guide to the self-hosted apps I’d recommend for replacing cloud subscriptions, and how to
+			set up your first one.</p
+		>
 		<ol class="hops">
 			<li>Nextcloud</li>
 			<li>Memories</li>
 			<li>mailcow</li>
 			<li>Beszel</li>
 		</ol>
-		<p class="more"><a class="pill" href="/projects/homelab">What I recommend</a></p>
+		<p class="more"><a class="pill" href="/projects/homelab">View the guide</a></p>
 	</Panel>
 </div>
 
@@ -169,46 +184,42 @@ $ rosman topic list`;
 			<Blob
 				shape="pill"
 				tone="wine"
-				big={['Zero', 'bars']}
-				small="no problem"
+				big={['Beacon']}
+				small="HackUTD 2026"
 				href="/projects/hackathons#beacon"
 			/>
 		</div>
 	</div>
-	<div class="mesh"><Mesh /></div>
+	<div class="mesh"><Beacon /></div>
 	<ul class="hacks">
 		<li>
 			<h3><a href="/projects/hackathons#beacon">Beacon</a></h3>
-			<p>
-				When cell service goes down, phones pass encrypted SOS messages to each other over Bluetooth
-				until one gets signal. Relays can tell if a message was altered but can’t read it.
-			</p>
+			<p
+				>A Bluetooth mesh app that relays SOS messages from phone to phone until one reaches cell
+				service.</p
+			>
 			<p class="where">HackUTD 2026</p>
 		</li>
 		<li>
 			<h3><a href="/projects/hackathons#chorus">chorus</a></h3>
-			<p>
-				Works out when a teammate is stuck from their webcam, their commits and the team’s Slack.
-				Not intended for actual use.
-			</p>
+			<p
+				>A hackathon experiment that watches your webcam to detect when you’re stuck on a problem.</p
+			>
 			<p class="where">HackMHS7, 2025</p>
 		</li>
 		<li>
 			<h3><a href="/projects/hackathons#3fa">3FA File Explorer</a></h3>
-			<p>
-				Needs a password, a one-time code and a hardware CAPTCHA. The CAPTCHA makes you win a game
-				of Simon.
-			</p>
+			<p>A file explorer that requires winning a round of Simon before opening a folder.</p>
 			<p class="where">Hack Club Scrapyard, 2025</p>
 		</li>
 		<li>
 			<h3><a href="/projects/hackathons#noteai">NoteAI</a></h3>
-			<p>Turns your notes into practice questions, marks your answers and explains the misses.</p>
+			<p>A tool that generates practice questions from class notes.</p>
 			<p class="where">HackMHS, 2023</p>
 		</li>
 	</ul>
 	<p class="more buttons">
-		<a class="pill" href="/projects/hackathons">How they work</a>
+		<a class="pill" href="/projects/hackathons">See all hackathons</a>
 		<a class="pill line" href="https://devpost.com/alec-jensen">Devpost</a>
 	</p>
 </Panel>
@@ -216,40 +227,40 @@ $ rosman topic list`;
 <div class="pair two">
 	<Panel tone="sky">
 		<h3>sofar</h3>
-		<p>
-			A self-hosted budgeting app in Go and Postgres. When a friend sends me money, it works out
-			which of my expenses they’re paying me back for.
-		</p>
-		<p>
-			Budget decisions go into a log that is only ever added to. Undo writes a new event that
-			reverses an old one, so nothing is lost and any earlier day can be rebuilt.
-		</p>
+		<p
+			>A personal budgeting app that automatically matches reimbursements, like a friend paying you
+			back for dinner, against the original transaction.</p
+		>
+		<p
+			>Every decision goes into an event log so anything can be undone, using this loop to resolve
+			which actions are still active:</p
+		>
 		<Code label="events.go" html={undo} />
 		<p class="more">
-			<a class="pill" href="/projects/sofar">How it works</a>
+			<a class="pill" href="/projects/sofar">Read about sofar</a>
 		</p>
 	</Panel>
 	<Panel tone="dark">
 		<h3>kidney bot</h3>
-		<p>
-			A Discord moderation bot, made of a Python bot, a FastAPI service and a React dashboard over
-			MongoDB.
-		</p>
-		<p>
-			Each setting is described once. The API serves the description, and the dashboard builds its
-			form from it, so a new setting needs no new interface code.
-		</p>
+		<p
+			>A Discord bot for moderation, music, and scam warnings that started as how I learned to code
+			and stuck around as a long-term project.</p
+		>
+		<p
+			>To avoid writing a separate form for each setting, the web dashboard generates its UI from
+			field descriptors like this:</p
+		>
 		<Code label="settings/types.py" html={descriptor} />
 		<p class="more">
-			<a class="pill" href="/projects/kidney-bot">How it works</a>
+			<a class="pill" href="/projects/kidney-bot">Read about kidney bot</a>
 		</p>
 	</Panel>
 </div>
 
 <div class="also">
 	<p>
-		There’s <a href="/projects">more in Projects</a>. I also play viola, and my photography has
-		<a href="https://jensenphoto.net">its own site</a>.
+		You can find the rest of my work on the <a href="/projects">projects page</a>, or see my
+		photography at <a href="https://jensenphoto.net">jensenphoto.net</a>.
 	</p>
 	<div class="deco">
 		<Blob
@@ -272,6 +283,7 @@ $ rosman topic list`;
 		--big: calc(var(--u) * 6.6);
 		--small: max(13px, calc(var(--u) * 1.5));
 		position: relative;
+		touch-action: pan-y;
 		height: calc(100svh - 96px);
 		min-height: 260px;
 		padding: calc(var(--u) * 7.4) clamp(8px, 3vw, 54px) 0;
@@ -380,6 +392,12 @@ $ rosman topic list`;
 
 	dl div {
 		grid-template-columns: clamp(170px, 14.5vw, 270px) 1fr;
+	}
+
+	.codes {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--gap);
 	}
 
 	.two {
@@ -503,6 +521,7 @@ $ rosman topic list`;
 			margin: 0 0 0 auto;
 		}
 
+		.codes,
 		.split,
 		.hacks,
 		.two {

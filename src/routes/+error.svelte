@@ -68,7 +68,7 @@
 
 	<div class="text">
 		<h1>{missing ? 'There’s no page here' : 'Something broke'}</h1>
-		<p>{missing ? 'Just a duck.' : 'That’s on me, not you.'}</p>
+		<p>{missing ? 'Just a duck.' : 'Sorry, that’s my fault.'}</p>
 		<a class="pill" href="/">Back to the start</a>
 	</div>
 </section>

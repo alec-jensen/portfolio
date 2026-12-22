@@ -28,7 +28,7 @@
 
 <svelte:head>
 	<title>Contact · Alec Jensen</title>
-	<meta name="description" content="How to reach Alec Jensen, in the open or encrypted." />
+	<meta name="description" content="How to contact Alec Jensen." />
 </svelte:head>
 
 <div class="head">
@@ -38,7 +38,7 @@
 			shape="drop"
 			tone="sky"
 			big={['Hi']}
-			small="say it back"
+			small="email me"
 			href="mailto:alec@alecj.com"
 		/></div
 	>
@@ -46,7 +46,7 @@
 
 <div class="pair two">
 	<Panel tone="amber">
-		<h2>In the open</h2>
+		<h2>Links</h2>
 		<dl>
 			{#each open as [where, who, href] (where)}
 				<div>
@@ -93,7 +93,7 @@
 			<Change
 				text={copied === 'no'
 					? `Copying was blocked. The ID is ${sessionId}`
-					: 'Session doesn’t open chats from links. Copy the ID and paste it into the app.'}
+					: 'Session doesn’t support links, so you’ll need to copy my ID and paste it into the app.'}
 				block
 			/>
 		</p>

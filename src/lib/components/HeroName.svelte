@@ -14,20 +14,23 @@
 		let pointer: { x: number; y: number } | null = null;
 		let frame = 0;
 
+		const busyHands = () => !!heading.closest('[data-holding]');
 		const step = () => {
 			let busy = false;
 			const reach = heading.offsetHeight * 0.62;
 			const boxes = letters.map(({ el }) => el.getBoundingClientRect());
 			letters.forEach((l, i) => {
 				const b = boxes[i];
-				const near = pointer
-					? Math.max(
-							0,
-							1 -
-								Math.hypot(pointer.x - b.left - b.width / 2, pointer.y - b.top - b.height / 2) /
-									reach
-						)
-					: 0;
+				// Not while something is held: it has to meet the letters as they are.
+				const near =
+					pointer && !busyHands()
+						? Math.max(
+								0,
+								1 -
+									Math.hypot(pointer.x - b.left - b.width / 2, pointer.y - b.top - b.height / 2) /
+										reach
+							)
+						: 0;
 				const target = 800 - 390 * near * near * (3 - 2 * near);
 				l.v = (l.v + (target - l.now) * 0.09) * 0.78;
 				l.now += l.v;
@@ -87,9 +90,6 @@
 		display: inline-block;
 		text-align: center;
 		font-style: normal;
-		pointer-events: auto;
-		cursor: grab;
-		touch-action: pan-y;
 		user-select: none;
 		-webkit-user-select: none;
 	}

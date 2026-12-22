@@ -6,12 +6,12 @@
 	import BoatCourse from '$lib/demos/BoatCourse.svelte';
 
 	const steps = [
-		{ name: 'Sense', text: 'Velodyne VLP-16 LiDAR, a stereo camera, and an IMU.' },
-		{ name: 'Detect', text: 'YOLO finds the buoys. ByteTrack follows them between frames.' },
-		{ name: 'Cluster', text: 'DBSCAN groups LiDAR points into objects.' },
-		{ name: 'Match', text: 'Each detection is paired with a cluster by angle.' },
-		{ name: 'Map', text: 'Objects are kept, merged and expired as the boat moves.' },
-		{ name: 'Act', text: 'The current task reads the map and sends a velocity.' }
+		{ name: 'Sense', text: 'A Velodyne VLP-16 LiDAR, a stereo camera and an IMU.' },
+		{ name: 'Detect', text: 'YOLO finds the buoys and ByteTrack follows them between frames.' },
+		{ name: 'Cluster', text: 'DBSCAN groups the LiDAR points into objects.' },
+		{ name: 'Match', text: 'Each detection is matched to a cluster by its angle.' },
+		{ name: 'Map', text: 'Buoys are added, merged, and removed as the boat moves.' },
+		{ name: 'Act', text: 'The current task reads the map and sets a velocity.' }
 	];
 
 	const angles = `fX = camera_data.img_width / (
@@ -52,58 +52,51 @@ REMAP_CLASSES = {
 <ProjectHead
 	blob={{ shape: 'square', tone: 'amber', big: ['13'], small: 'kinds of buoy' }}
 	title="RoboBoat"
-	description="How the MHS Seals autonomous boat sees and maps buoys: YOLO detections, LiDAR clusters, angle matching and a live object map."
+	description="The buoy detection and mapping code I wrote for the MHS Seals RoboBoat team, with a demo you can drive around."
 	links={[
 		{ href: 'https://github.com/MHSeals/mhsboat_ctrl', label: 'Boat software' },
 		{ href: 'https://github.com/MHSeals/buoy_model', label: 'Buoy model' }
 	]}
 >
-	<p>
-		RoboBoat courses are marked with coloured buoys, and nobody touches the controls during a run. I
-		led software for <a href="https://github.com/MHSeals">MHS Seals</a>, a high school team, and
-		wrote most of how the boat sees.
-	</p>
+	<p
+		>In high school I led software for <a href="https://github.com/MHSeals">MHS Seals</a> and wrote most
+		of the perception code, which is how the boat finds buoys, works out where they are, and remembers
+		them while it drives the course by itself.</p
+	>
 </ProjectHead>
 
 <Topic tone="amber" title="Try it" wide>
-	<p>
-		Place some buoys and goals, then hit Navigate. The boat doesn’t know where anything is when it
-		sets off. LiDAR tells it that something is there, the camera tells it what.
-	</p>
-	<p>
-		Every discovery goes on its map, and the route is worked out again from there. Drop a buoy in
-		front of it and see what happens. It would rather you didn’t drop one on it.
-	</p>
+	<p
+		>Place some buoys and goals and press Navigate. The boat starts with an empty map, so it replans
+		its route each time the camera and LiDAR find something new, including anything you drop in
+		front of it on the way.</p
+	>
 	{#snippet figure()}
 		<BoatCourse />
 	{/snippet}
 </Topic>
 
-<Topic tone="sky" title="From sensors to a decision" wide>
-	<p> This is the 2025 boat, on ROS 2 Humble. The steps talk to each other over ROS topics. </p>
-	<p>
-		I wrote the detection model, the matching, the map and most of the task runner. The clustering,
-		navigation and control side are mostly teammates’ work.
-	</p>
+<Topic tone="sky" title="How it works" wide>
+	<p
+		>This is the pipeline from the 2025 boat, which runs on ROS 2 Humble. I wrote the detection
+		model, the matching, the map, and most of the task code, while my teammates did most of the
+		clustering, navigation, and controls.</p
+	>
 	{#snippet figure()}
 		<Flow {steps} />
 	{/snippet}
 </Topic>
 
-<Topic tone="dark" title="A pixel isn’t a position">
-	<p>
-		The camera knows what something is but not where. The LiDAR knows where things are but not what.
-		They have to be matched.
-	</p>
-	<p>
-		A pinhole camera model turns the centre of each detection into two angles. Every LiDAR cluster
-		gets the same two angles from its position. The nearest cluster wins, if it’s within four
-		degrees both ways.
-	</p>
-	<p>
-		I later moved the model into a ZED camera’s own pipeline. It measures depth from its two lenses
-		and returns 3D positions with tracking IDs, so there is nothing to match.
-	</p>
+<Topic tone="dark" title="Matching the camera to the LiDAR">
+	<p
+		>The camera can identify a buoy but can’t measure its distance, and the LiDAR measures distance
+		but can’t tell what it’s looking at. To combine them, I convert the center of each detection
+		into an angle and match it to the nearest LiDAR cluster within four degrees.</p
+	>
+	<p
+		>I later moved the model onto a ZED stereo camera, which measures depth itself and doesn’t need
+		the matching step.</p
+	>
 	{#snippet figure()}
 		<Code label="sensors.py" html={angles} />
 	{/snippet}
@@ -111,37 +104,31 @@ REMAP_CLASSES = {
 
 <Topic
 	tone="lemon"
-	title="Seen once is enough"
-	blob={{ shape: 'circle', tone: 'red', big: ['Still', 'there'], small: 'behind you' }}
+	title="Keeping track of buoys"
+	blob={{ shape: 'circle', tone: 'red', big: ['360°'], small: 'LiDAR' }}
 >
-	<p>
-		Once a buoy is on the map, the boat keeps looking for it with the LiDAR alone. Each frame it
-		works out the angle the buoy should be at now, and if there is a cluster there, the buoy moves
-		onto it.
-	</p>
-	<p>
-		The LiDAR sees all the way round, so the buoy stays mapped after it leaves the camera’s view.
-		Anything neither sensor confirms for five seconds is dropped.
-	</p>
+	<p
+		>Because the LiDAR sees in every direction and the camera only faces forward, the boat uses
+		LiDAR alone to update buoys that are already on the map, which lets it remember ones it has
+		passed. A buoy that no sensor has confirmed for five seconds is removed.</p
+	>
 	{#snippet figure()}
 		<Code label="sensors.py" html={remember} />
 	{/snippet}
 </Topic>
 
-<Topic tone="red" title="Racquetballs make good buoys">
-	<p>
-		Far-off buoys are only a few pixels wide. The dataset also had racquetballs in it, and a small
-		ball up close looks a lot like a big one far away. So I relabelled them as buoys.
-	</p>
-	<p>
-		The model is built on YOLO11, knows 13 classes and reaches 96% precision and 94% recall, with an
-		mAP50 of 96%.
-	</p>
-	<p>
-		It’s open source, and other RoboBoat teams use it. <a href="https://github.com/RoboSub-UTD"
+<Topic tone="red" title="The buoy model">
+	<p
+		>The model is YOLO11 trained on 13 classes, with 96% precision and 94% recall, and it’s open
+		source so other RoboBoat teams can use it, including <a href="https://github.com/RoboSub-UTD"
 			>UT Dallas</a
-		> is one of them.
-	</p>
+		>.</p
+	>
+	<p
+		>Distant buoys are only a few pixels wide and look almost identical to the racquetballs that
+		were also in the dataset, so I relabeled the racquetballs as buoys to improve detection at long
+		range.</p
+	>
 	{#snippet figure()}
 		<Code label="train.py" html={remap} />
 	{/snippet}

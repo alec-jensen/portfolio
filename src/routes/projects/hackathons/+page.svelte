@@ -3,15 +3,15 @@
 	import Topic from '$lib/components/Topic.svelte';
 	import Flow from '$lib/components/Flow.svelte';
 	import Code from '$lib/components/Code.svelte';
-	import Mesh from '$lib/demos/Mesh.svelte';
+	import Beacon from '$lib/demos/Beacon.svelte';
 	import Simon from '$lib/demos/Simon.svelte';
 
 	const relay = [
-		{ name: 'SOS', text: 'Encrypted for the server and signed by the phone that sent it.' },
-		{ name: 'Relay', text: 'Phones nearby check the signature, store it and pass it on.' },
-		{ name: 'Gateway', text: 'The first phone with signal uploads everything it holds.' },
-		{ name: 'Triage', text: 'Fixed rules score it at once. A language model refines it.' },
-		{ name: 'Dispatch', text: 'An agent proposes a responder. A person approves.' }
+		{ name: 'SOS', text: 'Your phone encrypts and signs the message.' },
+		{ name: 'Relay', text: 'Nearby phones check the signature and pass it on.' },
+		{ name: 'Gateway', text: 'The first phone with signal uploads everything it has.' },
+		{ name: 'Triage', text: 'The server scores it, and a language model can adjust the score.' },
+		{ name: 'Dispatch', text: 'An agent suggests who to send and a person approves it.' }
 	];
 
 	const envelope = `{
@@ -67,127 +67,101 @@ store
 		href: '#3fa'
 	}}
 	title="Hackathons"
-	description="Hackathon projects by Alec Jensen: Beacon, a disaster-response mesh network from HackUTD 2026, chorus from HackMHS7, a very secure file explorer, and NoteAI from HackMHS."
+	description="Things I've made at hackathons: Beacon, chorus, 3FA File Explorer and NoteAI."
 	links={[{ href: 'https://devpost.com/alec-jensen', label: 'Devpost' }]}
 >
-	<p>Weekend projects, newest first.</p>
+	<p>These are the projects I’ve built with teams at hackathons, starting with the most recent.</p>
 </ProjectHead>
 
 <Topic tone="sky" title="Beacon" id="beacon" wide>
-	<p>
-		<a href="https://github.com/derricvarghese/HackUTD-2026">HackUTD 2026</a>, built with a team.
-		When a disaster takes out cell service, Beacon lets phones pass SOS messages to each other over
-		Bluetooth until one of them reaches the internet.
-	</p>
-	<p>
-		I wrote most of the code: the protocol, the server, and much of the Android app, the iOS app and
-		the responder dashboard.
-	</p>
-	<p>
-		<a href="https://github.com/derricvarghese/HackUTD-2026">Beacon on GitHub</a>
-	</p>
+	<p
+		>We built Beacon at HackUTD 2026 for disasters that take out cell service. It lets phones pass
+		SOS messages to each other over Bluetooth until one of them reaches a phone with signal.</p
+	>
+	<p
+		>I wrote most of the code, including the protocol, the server, and much of the mobile apps and
+		dashboard, and all of it is <a href="https://github.com/derricvarghese/HackUTD-2026"
+			>on GitHub</a
+		>.</p
+	>
 	{#snippet figure()}
-		<Mesh />
+		<Beacon />
 		<Flow steps={relay} />
 	{/snippet}
 </Topic>
 
-<Topic tone="amber" title="Messages through strangers’ phones">
-	<p>
-		A relay can’t read what it carries. The contents are encrypted with a new key for every message,
-		and only the server can open them. All a relay sees is a category and a location rounded to
-		about a kilometre.
-	</p>
-	<p>
-		It can check the sender’s signature, though, so an altered message dies at the first honest
-		phone. Critical messages get ten hops. A heartbeat gets two.
-	</p>
-	<p>
-		The answer comes back the same way. The server signs a receipt, phones pass it along, and the
-		sender’s screen says it reached responders only if that signature checks out.
-	</p>
+<Topic tone="amber" title="Passing messages along">
+	<p
+		>Because an SOS travels through strangers’ phones, it’s encrypted so that only the server can
+		read it, and the phones in between see just the type of emergency and a location rounded to
+		about a kilometer. Each message is also signed, so a phone will drop one that has been altered.</p
+	>
+	<p
+		>Once the server receives a message, it sends a signed confirmation back through the same
+		network to the person who asked for help.</p
+	>
 	{#snippet figure()}
-		<Code label="What a relay can see, trimmed" html={envelope} />
-		<Code label="What a relay does" html={rules} />
+		<Code label="What other phones can see, trimmed" html={envelope} />
+		<Code label="What a phone does with a message" html={rules} />
 	{/snippet}
 </Topic>
 
 <Topic
 	tone="wine"
-	title="Silence is a signal"
-	blob={{ shape: 'dome', tone: 'amber', big: ['Shh'], small: 'something’s wrong' }}
+	title="Phones that go quiet"
+	blob={{ shape: 'dome', tone: 'amber', big: ['Hello?'] }}
 >
-	<p>
-		During a disaster every phone sends a small automatic heartbeat. If one goes quiet while its
-		neighbours are still reporting, it’s flagged as possible distress, even if nobody pressed
-		anything.
-	</p>
-	<p>
-		A battery that was at 3% explains itself, so those are ranked lower. Someone who has asked for
-		help and stops answering check-ins moves up the queue, never down.
-	</p>
-	<p>
-		Places can go quiet too. The server splits the map into squares and flags one that has stopped
-		reporting while the squares around it carry on.
-	</p>
+	<p
+		>Someone who is badly hurt may not be able to send an SOS, so every phone sends a regular
+		heartbeat during a disaster and the server flags any phone that stops while others nearby keep
+		reporting. Phones that were low on battery are ranked lower, since that’s the more likely
+		explanation.</p
+	>
 	{#snippet figure()}
-		<Code label="From silence.ts" html={distress} />
+		<Code label="silence.ts" html={distress} />
 	{/snippet}
 </Topic>
 
 <Topic
 	tone="dark"
-	title="AI that can’t send anyone"
-	blob={{ shape: 'circle', tone: 'red', big: ['±15'], small: 'points, at most' }}
+	title="The AI part"
+	blob={{ shape: 'circle', tone: 'red', big: ['±15'], small: 'points max' }}
 >
-	<p>
-		Plain rules score a case the moment it arrives and set a floor under it: an injury can’t drop
-		below 80. A language model then reads the note and can move the score by 15 points at most,
-		never under the floor.
-	</p>
-	<p>
-		A second agent checks weather alerts, river gauges, flood zones and travel times, then proposes
-		a responder. Its tools only read, and it can only name a responder that one of them returned. A
-		person approves or rejects, and can see every step it took.
-	</p>
-	<p>
-		The note was written by a stranger, so the agent is told to treat it as data, never as
-		instructions. If the model goes down, the rules still stand and the queue keeps moving.
-	</p>
+	<p
+		>Fixed rules score each case and set a minimum based on the type of emergency, and then a
+		language model reads the message and can adjust the score by up to 15 points without going below
+		that minimum. A second agent uses weather, flood, and travel data to suggest a responder, which
+		a person has to approve.</p
+	>
 	{#snippet figure()}
-		<Code label="The limit on the model, in rules.ts" html={score} />
+		<Code label="rules.ts" html={score} />
 	{/snippet}
 </Topic>
 
 <Topic tone="lemon" title="chorus" id="chorus">
-	<p>
-		HackMHS7, 2025, with a team. It tries to spot a stuck teammate from their webcam, their commits
-		and the team’s Slack. Each person is compared with their own last report, so a naturally serious
-		face isn’t read as a crisis.
-	</p>
-	<p>The readme says it is “not intended nor is it practical to actually use this”.</p>
+	<p
+		>chorus won 1st place at HackMHS7 in 2025. It estimates whether someone on a team is stuck by
+		comparing their webcam, commits, and Slack activity with their own earlier reports.</p
+	>
 	<p><a href="https://github.com/alec-jensen/hackathon7">chorus on GitHub</a></p>
 	{#snippet figure()}
 		<Flow
 			steps={[
-				{ name: 'Watch', text: 'Find a face, track it, average the emotions.' },
-				{ name: 'Read', text: 'Commits and Slack for the same window.' },
-				{ name: 'Judge', text: 'Gemini writes a mood report.' }
+				{ name: 'Webcam', text: 'It finds your face and averages your emotions.' },
+				{ name: 'Commits', text: 'It collects commits and Slack messages from the same period.' },
+				{ name: 'Gemini', text: 'Gemini turns all of it into a report on your mood.' }
 			]}
 		/>
 	{/snippet}
 </Topic>
 
 <Topic tone="red" title="3FA File Explorer" id="3fa">
-	<p>
-		Hack Club Scrapyard, 2025, with a team. The world’s most secure file explorer. Opening a folder,
-		renaming a file, even pressing refresh asks for a password, a one-time code and a hardware
-		CAPTCHA.
-	</p>
-	<p>The CAPTCHA is a separate device that makes you win a game of Simon. So does this one.</p>
-	<p>
-		<a href="https://github.com/alec-jensen/hackclub-scrapyard">3FA File Explorer on GitHub</a>
-	</p>
+	<p
+		>We built this for Hack Club Scrapyard in 2025, a hackathon for useless inventions. It asks for
+		a password, a one-time code, and a hardware CAPTCHA every time you open a folder, rename a file,
+		or refresh, and the CAPTCHA is a separate device that makes you win a game of Simon.</p
+	>
+	<p><a href="https://github.com/alec-jensen/hackclub-scrapyard">3FA File Explorer on GitHub</a></p>
 	{#snippet figure()}
 		<Simon />
 		<Code label="The refresh button" html={refresh} />
@@ -200,10 +174,9 @@ store
 	id="noteai"
 	blob={{ shape: 'square', tone: 'wine', big: ['4th'], small: 'HackMHS, 2023' }}
 >
-	<p>
-		HackMHS, 2023, with a team of three. An editor for your notes that writes practice questions
-		from them, then marks your typed answers and explains what you missed.
-	</p>
-	<p>I wrote the backend: a FastAPI service that asks GPT-3.5 Turbo for both.</p>
-	<p><a href="https://github.com/alec-jensen/NoteAI">NoteAI on GitHub</a></p>
+	<p
+		>NoteAI, from HackMHS in 2023, generates practice questions from your notes, then checks your
+		answers and explains what you missed. I wrote the backend with FastAPI and GPT-3.5 Turbo, and
+		you can find it <a href="https://github.com/alec-jensen/NoteAI">on GitHub</a>.</p
+	>
 </Topic>

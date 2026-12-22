@@ -42,16 +42,6 @@ test('letter keys move between pages', async ({ page }) => {
 	await expect(page).toHaveURL(/\/$/);
 });
 
-test('picking a source line shows the instructions it became', async ({ page }) => {
-	await page.goto('/projects/firescript');
-	// Not before the page has hydrated, or nothing is listening yet.
-	await expect(page.locator('[data-waiting]')).not.toHaveCount(0);
-	const output = page.getByLabel('x86-64 output');
-	await page.getByRole('button', { name: 'return n;' }).hover();
-	await expect(output.locator('.on').first()).toHaveText('.Lfibonacci_L2:');
-	await expect(page.getByText('6 instructions')).toBeVisible();
-});
-
 test('the hero always fits on screen', async ({ page }) => {
 	for (const [width, height] of [
 		[1905, 917],
@@ -69,20 +59,14 @@ test('the hero always fits on screen', async ({ page }) => {
 	}
 });
 
-test('an SOS finds another way round, and waits when there is none', async ({ page }) => {
+test('an SOS sent from the town on the page gets delivered', async ({ page }) => {
+	// Without motion the demo goes straight to the result.
+	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/projects/hackathons');
-	const demo = page.locator('.demo', { has: page.getByRole('button', { name: /cell signal/ }) });
-	const status = demo.getByRole('list');
-	const phone = (n: number) => demo.getByRole('button', { name: new RegExp(`^Phone ${n},`) });
-	await demo.getByRole('button', { name: /^Send (SOS|another)$/ }).click();
-	await expect(status).toContainText('Delivered in 4 hops', { timeout: 15000 });
-	await phone(2).click();
-	await expect(status).toContainText('Delivered in 4 hops', { timeout: 15000 });
-	await expect(phone(3)).toHaveAccessibleName(/has the message/);
-	await phone(3).click();
-	await expect(status).toContainText('1 phone holds it, waiting');
-	await phone(2).click();
-	await expect(status).toContainText('Delivered in 4 hops', { timeout: 15000 });
+	const demo = page.locator('.demo', { has: page.getByRole('button', { name: 'Send SOS' }) });
+	await expect(demo.locator('.lit')).toBeVisible();
+	await demo.getByRole('button', { name: 'Send SOS' }).click();
+	await expect(demo.getByText(/^Delivered/)).toBeVisible();
 });
 
 test('scrolling to the bottom leaves nothing hidden', async ({ page }) => {

@@ -74,11 +74,11 @@
 		if (over) return 'Let go to bin it.';
 		if (broken) return 'Look what you did.';
 		if (cross) return 'Hey!';
-		if (!counts.goals) return 'Give it somewhere to go.';
+		if (!counts.goals) return 'Add a goal first.';
 		if (boatState === 'done') return `Done in ${Math.round(seconds)} seconds.`;
 		if (boatState === 'blocked') return 'No way through. Move a buoy.';
 		if (boatState === 'sailing') return `Heading for goal ${Math.min(target + 1, counts.goals)}.`;
-		return 'Build a course.';
+		return 'Build a course';
 	});
 
 	function changed() {
@@ -496,7 +496,7 @@
 			<small>
 				<Change
 					text={boatState === 'waiting'
-						? 'Tap the water to add things. Drag them to move them.'
+						? 'Click the water to place buoys and drag to move them.'
 						: `${onMap} of ${counts.buoys} buoys on its map`}
 					y={8}
 				/>

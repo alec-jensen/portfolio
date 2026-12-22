@@ -13,49 +13,49 @@
 			tone: 'red',
 			href: '/projects/firescript',
 			name: 'firescript',
-			text: 'A statically typed language and a compiler that writes its own machine code.',
+			text: 'A compiled language designed to be simple, explicit, and safe.',
 			blob: { shape: 'leaf', tone: 'lemon', big: ['No', 'LLVM'] }
 		},
 		{
 			tone: 'sky',
 			href: '/projects/roboboat',
 			name: 'RoboBoat',
-			text: 'A boat that only needs its camera to see a buoy once.',
+			text: 'Buoy detection and mapping for an autonomous boat, with an interactive demo.',
 			blob: { shape: 'circle', tone: 'red', big: ['9th'], small: 'of 27' }
 		},
 		{
 			tone: 'wine',
 			href: '/projects/rosman',
 			name: 'rosman',
-			text: 'ROS 2 in Docker that feels installed, down to tab completion.',
+			text: 'A tool that runs any ROS 2 release in Docker on Linux or Windows.',
 			blob: { shape: 'arch', tone: 'sky', big: ['ROS 2'] }
 		},
 		{
 			tone: 'amber',
 			href: '/projects/homelab',
 			name: 'Homelab',
-			text: 'The self-hosted apps I’d recommend, and how to start.',
+			text: 'A guide to the self-hosted apps I’d recommend and how to get started.',
 			blob: { shape: 'pill', tone: 'red', big: ['Self', 'hosted'] }
 		},
 		{
 			tone: 'red',
 			href: '/projects/kidney-bot',
 			name: 'kidney bot',
-			text: 'A Discord bot that spots raids and scammers, and builds its own dashboard.',
+			text: 'A Discord bot for moderation and music that can detect raids and scammers.',
 			blob: { shape: 'pill', tone: 'amber', big: ['Discord'] }
 		},
 		{
 			tone: 'sky',
 			href: '/projects/sofar',
 			name: 'sofar',
-			text: 'A budgeting app that works out which friend paid you back for what.',
-			blob: { shape: 'drop', tone: 'lemon', big: ['Undo'], small: 'anything' }
+			text: 'A budgeting app that matches reimbursements to the original expense.',
+			blob: { shape: 'drop', tone: 'lemon', big: ['Paid', 'back'] }
 		},
 		{
 			tone: 'lemon',
 			href: '/projects/hackathons',
 			name: 'Hackathons',
-			text: 'A mesh network that gets SOS messages out without cell service.',
+			text: 'Four team projects, including a Bluetooth mesh network for emergencies.',
 			blob: { shape: 'drop', tone: 'wine', big: ['1st'], small: 'HackMHS7' }
 		}
 	];
@@ -63,22 +63,22 @@
 	const rest = [
 		{
 			name: 'BedwarsResourceHud',
-			text: 'A Fabric mod for Minecraft that tracks resources, beds and threats.',
+			text: 'A Fabric mod for Minecraft Bedwars that tracks your resources, generator timers, and bed.',
 			href: 'https://github.com/alec-jensen/bedwarsresourcehud'
 		},
 		{
 			name: 'GeneralUtils',
-			text: 'A Minecraft server plugin that replaces Essentials and does only what you ask of it.',
+			text: 'A Minecraft server plugin written as a simpler replacement for Essentials.',
 			href: 'https://github.com/alec-jensen/generalutils'
 		},
 		{
 			name: 'Greenfoot 3D engine',
-			text: '3D rendering in Greenfoot, a Java teaching tool built for 2D games.',
+			text: 'A 3D renderer for Greenfoot, a Java teaching tool that only supports 2D.',
 			href: 'https://github.com/alec-jensen/greenfoot-3d-engine'
 		},
 		{
 			name: 'webserver',
-			text: 'A web server in Python that also lets you write the HTML in Python.',
+			text: 'A web server written in Python with no external libraries.',
 			href: 'https://github.com/alec-jensen/webserver'
 		}
 	];
@@ -88,7 +88,7 @@
 	<title>Projects · Alec Jensen</title>
 	<meta
 		name="description"
-		content="Compilers, robotics, infrastructure and smaller projects by Alec Jensen."
+		content="Things Alec Jensen has made: firescript, rosman, kidney bot, sofar, robot boats and more."
 	/>
 </svelte:head>
 

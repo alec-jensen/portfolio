@@ -22,15 +22,18 @@
 	const extensions = [
 		{
 			name: 'firescript',
-			text: 'My own, for my own language.',
+			text: 'The extension I wrote for my own language.',
 			href: 'https://github.com/alec-jensen/firescript/tree/main/editors/vscode'
 		},
-		{ name: 'Robotics Developer Environment', text: 'ROS 2 launch files, topics and URDF.' },
-		{ name: 'Remote Development', text: 'The editor here, the code in a container.' },
-		{ name: 'GitLens', text: 'Who changed this line, and why.' },
-		{ name: 'Even Better TOML', text: 'Because everything has a config file.' },
-		{ name: 'Rainbow CSV', text: 'Columns you can actually follow.' },
-		{ name: 'indent-rainbow', text: 'For all that Python.' },
+		{
+			name: 'Robotics Developer Environment',
+			text: 'Support for ROS 2 launch files, topics, and URDF.'
+		},
+		{ name: 'Remote Development', text: 'Opens projects inside containers.' },
+		{ name: 'GitLens', text: 'Shows who last changed each line.' },
+		{ name: 'Even Better TOML', text: 'Highlighting and validation for TOML files.' },
+		{ name: 'Rainbow CSV', text: 'Gives each CSV column its own color.' },
+		{ name: 'indent-rainbow', text: 'Colors each level of indentation.' },
 		{ name: 'Language support', text: 'Svelte, Go, rust-analyzer, Pylance and Nim.' }
 	];
 </script>
@@ -56,11 +59,12 @@
 	</Panel>
 	<Panel tone="red">
 		<h2>System</h2>
-		<p>I run Fedora. Windows is for games with friends.</p>
-		<p>
-			My projects need both: <a href="/projects/firescript">firescript</a> compiles to Windows
-			programs, and <a href="/projects/rosman">rosman</a> runs on either.
-		</p>
+		<p
+			>I use Fedora for most things and Windows for games, and my projects need both, since <a
+				href="/projects/firescript">firescript</a
+			>
+			compiles to Windows programs and <a href="/projects/rosman">rosman</a> has to work on either one.</p
+		>
 	</Panel>
 </div>
 
@@ -68,9 +72,7 @@
 	<div class="split">
 		<div>
 			<h2>Editor</h2>
-			<p>
-				VS Code with One Dark Pro and Fira Code. Ligatures are off, so <code>!=</code> stays two characters.
-			</p>
+			<p> I use VS Code with the One Dark Pro theme and Fira Code, with ligatures turned off. </p>
 		</div>
 		<Code label="settings.json" html={settings} />
 	</div>

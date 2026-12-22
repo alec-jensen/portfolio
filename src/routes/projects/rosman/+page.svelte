@@ -7,15 +7,18 @@
 	const up = [
 		{
 			name: 'Find the config',
-			text: 'Walks up from the current folder to rosman.yml and validates it.'
+			text: 'rosman looks for rosman.yml in this folder and the ones above it.'
 		},
-		{ name: 'Hash it', text: 'Everything that affects the image becomes one 12-character tag.' },
-		{ name: 'Get the image', text: 'Use the cached one, else pull the team’s, else build it.' },
+		{ name: 'Hash it', text: 'Everything that affects the image is hashed into its tag.' },
 		{
-			name: 'Wire the network',
-			text: 'Writes a DDS peer list, plus a bridge network on Windows.'
+			name: 'Get the image',
+			text: 'A cached image is used if there is one, then the registry, then a build.'
 		},
-		{ name: 'Start', text: 'Workspace mounted, build output in volumes, running as you.' }
+		{
+			name: 'Set up networking',
+			text: 'The DDS config is written, with a bridge network on Windows.'
+		},
+		{ name: 'Start', text: 'The container mounts your workspace and runs as your user.' }
 	];
 
 	const yml = `<u>ros_distro</u>: humble
@@ -64,44 +67,51 @@ delta = {
 </script>
 
 <ProjectHead
-	blob={{ shape: 'arch', tone: 'sky', big: ['ROS 2'], small: 'nothing to install' }}
+	blob={{ shape: 'arch', tone: 'sky', big: ['ROS 2'], small: 'in Docker' }}
 	title="rosman"
-	description="rosman runs ROS 2 inside Docker so that it feels installed. How it keeps commands fast, completes them, connects nodes and shares images."
+	description="rosman runs any ROS 2 distro in Docker on Linux or Windows, and passes your commands through so it feels like it's installed."
 	links={[{ href: 'https://github.com/alec-jensen/rosman', label: 'Source on GitHub' }]}
 >
-	<p>
-		Each ROS 2 release is tied to a version of Ubuntu. rosman lets a repo declare the one it needs,
-		then forwards every command into a matching container, on Linux or Windows.
-	</p>
+	<p
+		>Each ROS 2 release is tied to a specific Ubuntu version, so I wrote rosman to run the right
+		release in Docker and forward your commands to it on Linux or Windows.</p
+	>
 </ProjectHead>
 
-<Topic tone="amber" title="Skipping the shell" wide>
-	<p>
-		ROS only works in a shell that has sourced its setup files, and starting that shell costs 200 to
-		400 ms per command. So rosman starts it once per container, compares the environment before and
-		after, and hands the difference straight to <code>docker exec</code>.
-	</p>
-	<p>
-		On Linux it also asks the Docker daemon about the container over its socket instead of starting
-		the
-		<code>docker</code> CLI, and never loads the YAML parser if your config hasn’t changed. Together
-		this took a warm <code>rosman topic list</code> from about 1.25 seconds to 0.65.
-	</p>
+<Topic tone="wine" title="Using it" wide>
+	<p
+		>You add a <code>rosman.yml</code> to your repo that names the ROS distro, similar to an
+		<code>.nvmrc</code>, and put <code>rosman</code> in front of the commands you’d normally run. It builds
+		and starts the container the first time you need it.</p
+	>
+	{#snippet figure()}
+		<Flow steps={up} />
+		<Code label="rosman.yml" html={yml} />
+	{/snippet}
+</Topic>
+
+<Topic tone="amber" title="Making it fast" wide>
+	<p
+		>ROS needs its setup files sourced before any command works, which takes 200 to 400 ms, so
+		rosman does it once per container and passes the resulting environment straight to <code
+			>docker exec</code
+		>.</p
+	>
+	<p
+		>On Linux it also talks to the Docker socket directly and skips the YAML parser when the config
+		hasn’t changed, which brought <code>rosman topic list</code> down from about 1.25 seconds to 0.65.</p
+	>
 	{#snippet figure()}
 		<Code label="exec_env.py" html={capture} />
 	{/snippet}
 </Topic>
 
-<Topic tone="dark" title="Tab completion through the wall" wide>
-	<p>
-		Your shell runs on the host, but the topic and node names only exist inside the container.
-		rosman doesn’t keep its own list of them.
-	</p>
-	<p>
-		<code>ros2</code> and <code>colcon</code> already know how to complete themselves. rosman runs them
-		inside the container with the variables that completion would set, and they print the candidates on
-		file descriptor 8 instead of doing anything. Pressing Tab never starts or builds a container.
-	</p>
+<Topic tone="dark" title="Tab completion" wide>
+	<p
+		>Your shell runs on the host while the topic and node names only exist in the container, so
+		rosman runs the completion that <code>ros2</code> and <code>colcon</code> already have inside the
+		container and passes the results back.</p
+	>
 	{#snippet figure()}
 		<Code label="completion.py" html={relay} />
 	{/snippet}
@@ -109,61 +119,37 @@ delta = {
 
 <Topic
 	tone="sky"
-	title="Discovery without multicast"
+	title="Networking"
 	blob={{ shape: 'square', tone: 'lemon', big: ['No', 'multicast'] }}
 >
-	<p>
-		ROS 2 nodes normally find each other by multicast, which Docker Desktop handles badly. rosman
-		turns it off and writes the CycloneDDS peer list itself. On Windows that is every container on a
-		shared bridge network, by name. On Linux the containers use the host’s network, so it is just
-		the loopback address.
-	</p>
-	<p>
-		To reach another machine, you list it in <code>rosman.yml</code>. Both sides work out the same
-		UDP ports from Cyclone’s own formula, with no handshake.
-		<code>rosman doctor --network-check</code> starts two containers and passes a real message between
-		them.
-	</p>
+	<p
+		>ROS 2 nodes discover each other over multicast, which Docker Desktop doesn’t handle well, so
+		rosman turns multicast off and generates a CycloneDDS peer list instead. Other computers can be
+		added to that list in <code>rosman.yml</code>.</p
+	>
+	<p
+		>To check that it works, <code>rosman doctor --network-check</code> starts two containers and sends
+		a message between them.</p
+	>
 </Topic>
 
-<Topic tone="lemon" title="One image for the whole team">
-	<p>
-		The image tag is a hash of everything that goes into the image, including the contents of the
-		setup script and not just its path. With a registry set, one person pushes and everyone whose
-		config hashes the same pulls it.
-	</p>
-	<p>
-		That only works if the image doesn’t depend on who built it. It has one fixed user inside, and
-		your own user ID is applied when the container starts, so build output still belongs to you.
-	</p>
+<Topic tone="lemon" title="Sharing images">
+	<p
+		>Each image is tagged with a hash of everything that goes into it, so a team with a shared
+		registry only has to build an image once, and everyone with the same config pulls it.</p
+	>
 	{#snippet figure()}
 		<Code label="runtime_config.py" html={hash} />
 	{/snippet}
 </Topic>
 
-<Topic tone="red" title="A camera it can open">
-	<p>
-		Passing a device into a container isn’t enough. Linux still checks which group owns it, and
-		group names don’t carry across: <code>video</code> is 44 in an Ubuntu image and 39 on a Fedora host.
-	</p>
-	<p>So rosman reads the group number off each device and adds you to that too.</p>
+<Topic tone="red" title="Cameras and other devices">
+	<p
+		>A container can only open a device if its user is in the group that owns it, and group numbers
+		differ between distros: <code>video</code> is 44 on Ubuntu and 39 on Fedora. rosman reads the group
+		number from each device on the host and adds the container’s user to it.</p
+	>
 	{#snippet figure()}
 		<Code label="lifecycle.py" html={groups} />
-	{/snippet}
-</Topic>
-
-<Topic tone="wine" title="One file in the repo" wide>
-	<p>
-		A <code>rosman.yml</code> does for ROS what <code>.nvmrc</code> does for Node. It names the distro,
-		and optionally a base image, devices, a GPU and a setup script for anything apt can’t install.
-	</p>
-	<p>
-		Then <code>rosman topic list</code> is <code>ros2 topic list</code> in the matching folder inside
-		the container. rosman doesn’t reimplement the tools, so new subcommands work without an update, and
-		the first command starts the container if you forgot.
-	</p>
-	{#snippet figure()}
-		<Flow steps={up} />
-		<Code label="rosman.yml" html={yml} />
 	{/snippet}
 </Topic>

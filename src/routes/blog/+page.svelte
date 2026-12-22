@@ -11,7 +11,7 @@
 
 <svelte:head>
 	<title>Blog · Alec Jensen</title>
-	<meta name="description" content="Alec Jensen writes about how the things he builds work." />
+	<meta name="description" content="Alec Jensen’s blog." />
 	<link rel="alternate" type="application/rss+xml" title="Alec Jensen" href="/blog/rss.xml" />
 </svelte:head>
 

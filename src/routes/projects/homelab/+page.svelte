@@ -7,27 +7,30 @@
 	import { develop } from '$lib/motion';
 
 	const start = [
-		{ name: 'Pick one', text: 'One app you’d open every day. A second can wait.' },
-		{ name: 'Compose it', text: 'Docker Compose keeps the whole setup in one file.' },
-		{ name: 'Back it up', text: 'Then restore it once. A backup you never tried is a guess.' },
-		{ name: 'Keep it private', text: 'Put it on a private network. Few things need to be public.' },
-		{ name: 'Update it', text: 'Read the release notes first, and take a backup before.' }
+		{ name: 'Pick one', text: 'Start with one app you’d actually use every day.' },
+		{ name: 'Use Compose', text: 'Docker Compose keeps your whole setup in one file.' },
+		{ name: 'Back it up', text: 'Restore a backup at least once to make sure it works.' },
+		{
+			name: 'Keep it private',
+			text: 'Use a VPN, since most apps don’t need to be on the internet.'
+		},
+		{ name: 'Update it', text: 'Read the release notes and make a backup before you update.' }
 	];
 </script>
 
 <ProjectHead
 	blob={{ shape: 'pill', tone: 'red', big: ['Self', 'hosted'] }}
 	title="Homelab"
-	description="The self-hosted apps Alec Jensen finds most useful, what each one is good for, and how to start."
+	description="Self-hosted apps I'd recommend, what they're good for, and how to get started."
 >
-	<p>
-		I’d rather run software than rent it. These are the apps I get the most out of, and what to know
-		before you try them.
-	</p>
+	<p
+		>This is a guide to the self-hosted apps I’d recommend for replacing cloud subscriptions, with
+		what each one is good at and what to know before you install it.</p
+	>
 </ProjectHead>
 
-<Topic tone="amber" title="Trade something in" wide>
-	<p>Pick something you use now, and see what could take its place on a machine of your own.</p>
+<Topic tone="amber" title="What to replace" wide>
+	<p>Choose a service you use to see which app could replace it.</p>
 	{#snippet figure()}
 		<Swap />
 	{/snippet}
@@ -39,34 +42,25 @@
 	blob={{ shape: 'leaf', tone: 'wine', big: ['Start', 'here'] }}
 	wide
 >
-	<p>
-		Files that sync between your devices, with calendars, contacts and sharing links. It’s the one
-		to try first, because everybody in the house can use it.
-	</p>
-	<p>
-		It grows through apps, and two of them turn it into a photo library.
-		<a href="https://nextcloud.com">nextcloud.com</a>
-	</p>
+	<p
+		>Nextcloud replaces Google Drive with file sync, sharing, calendars, and contacts on your own
+		server, which makes it the best place to start. It can be extended with apps, including two that
+		turn it into a photo library. <a href="https://nextcloud.com">nextcloud.com</a></p
+	>
 	{#snippet figure()}
 		<div class="apps">
 			<div>
 				<h3><a href="https://memories.gallery">Memories</a></h3>
 				<p>
-					A fast timeline of every photo you have, with albums and a map. It reads the dates and
-					places already in your files and leaves the folders as they are.
+					A Google Photos replacement with a timeline, albums, and a map that works with your
+					existing folders.
 				</p>
 			</div>
 			<div>
 				<h3><a href="https://apps.nextcloud.com/apps/recognize">Recognize</a></h3>
-				<p>
-					Finds faces and objects in your photos and tags them. The models run on your own server,
-					so no picture has to leave it.
-				</p>
+				<p> Tags faces and objects in your photos using models that run on your own server. </p>
 			</div>
-			<p class="both">
-				Together, Memories can show you one person across all your photos, the way the big photo
-				services do.
-			</p>
+			<p class="both">With both installed, you can browse your photos by person in Memories.</p>
 		</div>
 	{/snippet}
 </Topic>
@@ -74,26 +68,23 @@
 <div class="pair two">
 	<Panel tone="red">
 		<h2>mailcow</h2>
-		<p>
-			A complete mail server in a set of containers: mailboxes, aliases, spam filtering and webmail,
-			run from one admin page.
-		</p>
-		<p>
-			Receiving is easy. Sending is the hard part, because other servers have to trust you. Get SPF,
-			DKIM, DMARC and reverse DNS right before you move an address you care about.
-		</p>
+		<p
+			>mailcow is a complete mail server in Docker with webmail, aliases, and spam filtering, all
+			managed from a web page.</p
+		>
+		<p
+			>Other mail servers will reject your messages unless SPF, DKIM, DMARC, and reverse DNS are set
+			up correctly, so test those before you move an important address to it.</p
+		>
 		<p class="link"><a href="https://mailcow.email">mailcow.email</a></p>
 	</Panel>
 	<Panel tone="lemon">
 		<h2>NetBird</h2>
-		<p>
-			A private network between your devices, built on WireGuard. They connect to each other
-			directly where they can, and rules decide who may reach what.
-		</p>
-		<p>
-			It’s the best answer to “how do I open this from my phone”, because the app itself never has
-			to face the internet.
-		</p>
+		<p
+			>NetBird connects your devices in a private WireGuard network, so you can reach your apps from
+			anywhere without exposing them to the internet, and set rules for which devices can talk to
+			each other.</p
+		>
 		<p class="link"><a href="https://netbird.io">netbird.io</a></p>
 	</Panel>
 </div>
@@ -101,26 +92,19 @@
 <div class="pair two">
 	<Panel tone="dark">
 		<h2>Portainer</h2>
-		<p>
-			A web page for Docker. You can see what’s running, read the logs, open a shell and redeploy a
-			stack without remembering a single flag.
-		</p>
-		<p>
-			It’s a great way to learn what containers are doing. It also controls all of them, so guard it
-			like a root password.
-		</p>
+		<p
+			>Portainer is a web interface for Docker where you can read logs, open a shell, and redeploy
+			containers. It has full control over all of them, so protect it with a strong password.</p
+		>
 		<p class="link"><a href="https://www.portainer.io">portainer.io</a></p>
 	</Panel>
 	<Panel tone="amber">
 		<h2>Beszel</h2>
-		<p>
-			Monitoring that takes minutes to set up. A small agent on each machine reports processor,
-			memory, disk and container use to one dashboard.
-		</p>
-		<p>
-			Turn on the disk alert first. A full disk is the most boring way to lose a server, and the
-			easiest to see coming.
-		</p>
+		<p
+			>Beszel is a lightweight monitor that collects processor, memory, disk, and container stats
+			from each machine and can alert you when something is wrong, such as a disk that’s almost
+			full.</p
+		>
 		<p class="link"><a href="https://beszel.dev">beszel.dev</a></p>
 	</Panel>
 </div>
@@ -130,15 +114,11 @@
 	title="authentik"
 	blob={{ shape: 'arch', tone: 'red', big: ['One'], small: 'login' }}
 >
-	<p>
-		Single sign-on for your own apps. You log in once, and everything that supports OAuth, SAML or
-		LDAP takes its word for it. Apps without any login can sit behind it too.
-	</p>
-	<p>
-		It’s worth it once you have three or four apps. New people get one account, two-factor is set in
-		one place, and somebody who leaves is removed everywhere at once.
-		<a href="https://goauthentik.io">goauthentik.io</a>
-	</p>
+	<p
+		>authentik gives all of your apps a single login, and works with anything that supports OAuth,
+		SAML, or LDAP. It takes some effort to set up, so it makes the most sense once you host several
+		apps or share them with other people. <a href="https://goauthentik.io">goauthentik.io</a></p
+	>
 </Topic>
 
 <Topic
@@ -146,14 +126,12 @@
 	title="CrowdSec"
 	blob={{ shape: 'circle', tone: 'sky', big: ['Shared'], small: 'blocklists' }}
 >
-	<p>
-		It reads your logs, spots behaviour like password guessing, and blocks the address. Everyone who
-		runs it can share what they caught, so many attackers are blocked before their first try.
-	</p>
-	<p>
-		I also report to AbuseIPDB, another shared list of addresses that have been caught attacking
-		servers. <a href="https://www.crowdsec.net">crowdsec.net</a>
-	</p>
+	<p
+		>CrowdSec reads your logs to detect attacks like password guessing and blocks the source. Its
+		users share the addresses they catch, so many attackers are blocked before they reach your
+		server. <a href="https://www.crowdsec.net">crowdsec.net</a></p
+	>
+	<p>I also report attacks to AbuseIPDB, a public database of abusive IP addresses.</p>
 	{#snippet figure()}
 		<a
 			class="badge"
@@ -171,12 +149,11 @@
 	{/snippet}
 </Topic>
 
-<Topic tone="sky" title="How to start" wide>
-	<p>
-		Any spare computer will do. An old laptop is a fine first server, and it comes with its own
-		battery.
-	</p>
-	<p>The order matters more than the hardware.</p>
+<Topic tone="sky" title="Getting started" wide>
+	<p
+		>You can start with a spare computer or an old laptop, and these are the steps I’d follow for
+		the first app.</p
+	>
 	{#snippet figure()}
 		<Flow steps={start} />
 	{/snippet}
