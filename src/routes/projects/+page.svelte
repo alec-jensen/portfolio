@@ -14,7 +14,7 @@
 			tone: 'red',
 			href: '/projects/firescript',
 			name: 'firescript',
-			text: 'A compiled language designed to be simple, explicit, and safe.',
+			text: 'A compiled language for people who like Python but wish it were stricter.',
 			blob: { shape: 'leaf', tone: 'lemon', big: ['No', 'LLVM'] }
 		},
 		{

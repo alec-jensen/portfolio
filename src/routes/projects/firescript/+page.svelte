@@ -5,6 +5,39 @@
 	import Code from '$lib/components/Code.svelte';
 
 	// Everything the compiler says here is what it really says.
+	// The whole program, as it was compiled and run.
+	const search = `<b>import</b> @firescript/std.io.println;
+<b>import</b> @firescript/std.types.Option;
+
+<b>fn</b> search(&amp;list: <i>int32</i>[], target: <i>int32</i>) -> Option&lt;<i>int32</i>> {
+    low: <i>int32</i> = <i>0</i>;
+    high: <i>int32</i> = list.length() - <i>1</i>;
+
+    <b>while</b> (low &lt;= high) {
+        middle: <i>int32</i> = low + (high - low) / <i>2</i>;
+        value: <i>int32</i> = list[middle];
+
+        <b>if</b> (value == target) {
+            <b>return</b> Option&lt;<i>int32</i>>.Some(middle);
+        } <b>else</b> <b>if</b> (value &lt; target) {
+            low = middle + <i>1</i>;
+        } <b>else</b> {
+            high = middle - <i>1</i>;
+        }
+    }
+    <b>return</b> Option&lt;<i>int32</i>>.None();
+}
+
+primes: <i>int32</i>[] = [<i>2</i>, <i>3</i>, <i>5</i>, <i>7</i>, <i>11</i>, <i>13</i>, <i>17</i>, <i>19</i>];
+found: Option&lt;<i>int32</i>> = search(primes, <i>13</i>);
+
+<b>if</b> (found.isSome()) {
+    index: <i>int32</i> = found.unwrapOr(-<i>1</i>);
+    println(<i>"Found at index "</i> + (index <b>as</b> <i>string</i>));
+} <b>else</b> {
+    println(<i>"Not found"</i>);
+}`;
+
 	const convert = `apples: <i>int32</i> = <i>3</i>;
 println(<i>"Apples: "</i> + apples);`;
 
@@ -36,21 +69,94 @@ println(a);`;
 <ProjectHead
 	blob={{ shape: 'leaf', tone: 'lemon', big: ['No', 'LLVM'], small: 'or linker' }}
 	title="firescript"
-	description="Why Alec Jensen is building firescript, a statically typed language that is meant to be simple, explicit and safe, and the decisions that follow from that."
+	description="Why Alec Jensen, who learned to code with Python, is building firescript, a stricter compiled language, and the decisions that follow from that."
 	links={[
 		{ href: 'https://firescript.alecj.com', label: 'Documentation' },
 		{ href: 'https://github.com/alec-jensen/firescript', label: 'Source on GitHub' }
 	]}
 >
 	<p>
-		firescript is a programming language I started because writing one seemed like fun and a good
-		way to learn.</p
+		firescript is a compiled language I’m building because I like Python but wish it were stricter.</p
 	>
 	<p
-		>It’s compiled and statically typed, and I’m designing it to be simple, explicit, and safe, so
-		that the compiler catches mistakes before a program ever runs.</p
+		>Python is what I learned to code with and what I’m most comfortable in, but it lets a lot of
+		mistakes through until the program runs. firescript is my attempt to fix that, and writing a
+		language also seemed like fun and a good way to learn.</p
 	>
 </ProjectHead>
+
+<Topic tone="amber" title="The parts I like" wide>
+	<p>
+		Besides making it stricter than Python, I’m building firescript out of the things I like most
+		about the languages I’ve used.
+	</p>
+	{#snippet figure()}
+		<ul class="from">
+			<li>
+				<h3>Python</h3>
+				<p>
+					I want firescript to be as easy to write as Python eventually, although it isn’t there
+					yet.</p
+				>
+			</li>
+			<li>
+				<h3>Java</h3>
+				<p>
+					Classes, interfaces, and inheritance work much like they do in Java, because I like the
+					way it handles objects.
+				</p>
+			</li>
+			<li>
+				<h3>C</h3>
+				<p>
+					The syntax is close to C and Java, and it compiles straight to machine code, because I
+					want programs to run as fast as they do in C.
+				</p>
+			</li>
+		</ul>
+	{/snippet}
+</Topic>
+
+<Topic tone="dark" title="Binary search">
+	<p>
+		This is a complete firescript program, and it looks the way it does because of a few decisions
+		that make mistakes harder to miss.
+	</p>
+	<ul class="choices">
+		<li>
+			<h3>A result can be missing</h3>
+			<p
+				>The number might not be in the list, so <code>search</code> returns an <code>Option</code>,
+				which you can’t use as a number by accident. The only way to get the index out is
+				<code>unwrapOr</code>, where you have to say what you want if nothing was found.</p
+			>
+		</li>
+		<li>
+			<h3>Borrowing is read-only</h3>
+			<p>
+				The <code>&amp;</code> means that <code>search</code> can look at the list without copying it,
+				and isn’t able to change it.
+			</p>
+		</li>
+		<li>
+			<h3>Math can’t overflow silently</h3>
+			<p>
+				Many versions of this find the middle with <code>low + high</code>, which overflows on a
+				very large list and gives a wrong index. firescript would stop there with an error.
+			</p>
+		</li>
+		<li>
+			<h3>Every index is checked</h3>
+			<p>
+				Reading past the end of the list also stops the program, where C could hand you whatever is
+				next in memory.
+			</p>
+		</li>
+	</ul>
+	{#snippet figure()}
+		<div class="program"><Code label="search.fire" html={search} /></div>
+	{/snippet}
+</Topic>
 
 <Topic tone="red" title="Explicit over implicit">
 	<p
@@ -129,3 +235,47 @@ println(a);`;
 		</p>
 	</Topic>
 </TopicPair>
+
+<style>
+	.choices {
+		display: grid;
+		gap: 22px;
+		margin-top: 30px;
+	}
+
+	.choices h3 {
+		margin-bottom: 0.35em;
+	}
+
+	.choices p {
+		font-size: var(--small-text);
+	}
+
+	.from {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 14px;
+	}
+
+	.from li {
+		padding: clamp(24px, 2.4vw, 40px);
+		border-radius: var(--radius-in);
+		background: var(--box);
+		color: var(--box-text);
+	}
+
+	.from h3 {
+		margin-bottom: 0.5em;
+	}
+
+	@media (max-width: 860px) {
+		.from {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	.program {
+		display: grid;
+		min-width: 0;
+	}
+</style>

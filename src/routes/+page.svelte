@@ -121,9 +121,8 @@ println(<i>"Apples: "</i> + apples);`;
 	<div class="split">
 		<div>
 			<p>
-				firescript is a compiled language I started because writing one seemed like fun and a good
-				way to learn. It’s designed to be simple, explicit, and safe, so that the compiler catches
-				mistakes before a program ever runs.
+				firescript is a compiled language I’m building because I like Python but wish it were
+				stricter, so the compiler catches mistakes before a program ever runs.
 			</p>
 			<p>
 				For example, it never converts a number to a string on its own, and tells you how to do it
