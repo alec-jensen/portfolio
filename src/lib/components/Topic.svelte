@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Panel from './Panel.svelte';
+	import { slug } from '$lib/slug';
 	import Blob, { type BlobProps } from './Blob.svelte';
 
 	/** One part of a project page: a heading, some text, and something to look at. */
@@ -24,7 +25,7 @@
 	} = $props();
 </script>
 
-<Panel {tone} {id}>
+<Panel {tone} id={id ?? slug(title)}>
 	<div class="grid" class:wide class:plain={!figure}>
 		<div class="title">
 			<h2>{title}</h2>
@@ -36,15 +37,15 @@
 </Panel>
 
 <style>
+	/* On a wide screen the text is always in the second column, or under the heading if a figure is there instead. */
 	.grid {
 		display: grid;
-		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-		gap: clamp(26px, 3vw, 50px) clamp(30px, 5vw, 88px);
+		grid-template-columns: minmax(0, 1fr);
+		gap: 26px;
 		align-items: start;
 	}
 
 	.title {
-		grid-column: 1 / -1;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -53,14 +54,14 @@
 
 	.blob {
 		/* Gives way to a long word in the heading instead of sticking out of the card. */
-		flex: 0 1 clamp(132px, 15vw, 270px);
+		flex: 0 1 clamp(120px, 10.5vw, 200px);
 		min-width: 84px;
 		margin-block: clamp(-20px, -1vw, -6px);
 	}
 
 	h2 {
-		font-size: clamp(38px, 5.6vw, 104px);
-		max-width: 13em;
+		/* Wraps before the shape has to shrink. */
+		flex: 1 1 0;
 		min-width: min-content;
 	}
 
@@ -70,27 +71,41 @@
 		min-width: 0;
 	}
 
-	.wide .text,
-	.plain .text {
-		grid-column: 1 / -1;
-		columns: 2;
-		column-gap: clamp(30px, 5vw, 88px);
-	}
+	@media (min-width: 1000px) {
+		.grid {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			column-gap: clamp(30px, 5vw, 88px);
+		}
 
-	.wide .text :global(p),
-	.plain .text :global(p) {
-		break-inside: avoid;
-	}
+		.wide {
+			row-gap: clamp(30px, 3.4vw, 56px);
+		}
 
-	/* One paragraph alone would only fill the left half. */
-	.wide .text:not(:has(:global(p + p))),
-	.plain .text:not(:has(:global(p + p))) {
-		columns: 1;
-		max-width: 46em;
-	}
+		.wide .figure {
+			grid-column: 1 / -1;
+		}
 
-	.wide .figure {
-		grid-column: 1 / -1;
+		.grid:not(.plain, .wide) {
+			grid-template-rows: auto 1fr;
+		}
+
+		.grid:not(.plain, .wide) .text {
+			grid-column: 1;
+		}
+
+		.grid:not(.plain, .wide) .figure {
+			grid-area: 1 / 2 / span 2;
+			height: 100%;
+		}
+
+		.figure :global(pre) {
+			font-size: clamp(15px, 1.05vw, 20px);
+		}
+
+		/* Half of the width: everything goes in one column. */
+		:global(.topics) .grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 
 	@media (max-width: 360px) {
@@ -101,17 +116,6 @@
 		.blob {
 			width: 130px;
 			margin: 14px 0 0 auto;
-		}
-	}
-
-	@media (max-width: 860px) {
-		.grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.wide .text,
-		.plain .text {
-			columns: 1;
 		}
 	}
 </style>

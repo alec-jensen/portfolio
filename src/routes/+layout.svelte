@@ -10,6 +10,7 @@
 	import Eggs from '$lib/eggs/Eggs.svelte';
 	import { TOTAL, eggs, find, say } from '$lib/eggs/found.svelte';
 	import { reveal } from '$lib/reveal';
+	import { place } from '$lib/place';
 	import { snap } from '$lib/snap';
 
 	let { children, data } = $props();
@@ -26,19 +27,23 @@
 	let typed = '';
 	let before = 0;
 	let settle = () => {};
+	let where: ReturnType<typeof place> | undefined;
 	onNavigate(travel);
 	afterNavigate(async () => {
 		// On a new page the next letter is a shortcut again, however quickly it comes.
 		before = 0;
 		typed = '';
+		where?.rest();
 		settle();
 		await tick();
 		settle = reveal();
 	});
 	onMount(() => {
 		const loose = snap();
+		where = place();
 		return () => {
 			loose();
+			where?.stop();
 			settle();
 		};
 	});

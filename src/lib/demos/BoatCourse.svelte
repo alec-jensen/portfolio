@@ -18,6 +18,7 @@
 	import type { Box, CourseScene } from './scene';
 	import { listen } from './audio.svelte';
 	import { Sound } from './sound';
+	import Loading from './Loading.svelte';
 	import SoundButton from './SoundButton.svelte';
 
 	type Tool = Colour | 'goal';
@@ -426,6 +427,7 @@
 			onclick={click}
 			onkeydown={keys}
 		></canvas>
+		{#if !lit && !failed && !asking}<Loading />{/if}
 		{#if failed}<p class="failed">This needs WebGL, which your browser has switched off.</p>{/if}
 		{#if asking}
 			<div

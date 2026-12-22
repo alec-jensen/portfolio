@@ -24,6 +24,13 @@
 	--radius: clamp(32px, 4.6vw, 76px);
 	--radius-in: clamp(20px, 2.4vw, 40px);
 	--pad: clamp(26px, 5vw, 86px);
+	/* The only type sizes a page uses: its title, the name of a project, any other heading, text, and small text. */
+	--h1: clamp(50px, 14.6vw, 290px);
+	--name: clamp(min(48px, 12.2vw), 6.2vw, 116px);
+	--h2: clamp(min(42px, 11vw), 4.6vw, 88px);
+	--h3: clamp(23px, 1.9vw, 32px);
+	--text: clamp(19px, 1.4vw, 24px);
+	--small-text: clamp(17px, 1.15vw, 20px);
 	--code: 'DM Mono', ui-monospace, monospace;
 	--spring: linear(
 		0,
@@ -110,11 +117,11 @@ h3 {
 }
 
 h2 {
-	font-size: clamp(min(50px, 12.4vw), 8.6vw, 160px);
+	font-size: var(--h2);
 }
 
 h3 {
-	font-size: clamp(26px, 2.6vw, 42px);
+	font-size: var(--h3);
 	font-stretch: 106%;
 	letter-spacing: -0.025em;
 	line-height: 1.05;
@@ -168,6 +175,7 @@ button {
 
 .pill {
 	display: inline-block;
+	font-size: 1rem;
 	background: var(--cream);
 	color: var(--ink);
 	font-weight: 650;
@@ -493,4 +501,28 @@ button {
 	.policy .index {
 		grid-template-columns: minmax(0, 1fr);
 	}
+}
+
+/* Demos and figures have sizes of their own. */
+:where(section) :where(.demo, .frame, .swap, .steps, figure) {
+	font-size: 1rem;
+}
+
+/* A panel of full width: the heading on the left and the text on the right. The same columns as in Topic.svelte. */
+.split {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+	align-items: start;
+	gap: 26px clamp(30px, 5vw, 88px);
+}
+
+@media (max-width: 860px) {
+	.split {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Links to a part of a page leave a little room above it. */
+main [id] {
+	scroll-margin-top: 12px;
 }

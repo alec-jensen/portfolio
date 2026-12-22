@@ -1,34 +1,52 @@
 import { expect, test } from '@playwright/test';
-import { COVER, MAX_HOPS, RANGE, Town, dice } from '../src/lib/demos/beacon';
+import { MAX_HOPS, RANGE, Town, dice } from '../src/lib/demos/beacon';
 
-test('every SOS reaches the tower, and is only passed between phones that are close', () => {
+test('an SOS always gets out through phones that are close, and a firetruck comes', () => {
 	const times: number[] = [];
-	for (let seed = 0; seed < 40; seed++) {
+	for (let seed = 0; seed < 60; seed++) {
 		const town = seed % 2 ? new Town(7, 3, dice(seed)) : new Town(3, 4, dice(seed));
-		for (let i = 0; i < 120; i++) town.step(1 / 60);
-		town.send(town.farthest());
+		town.start();
 		let time = 0;
-		while (town.done < 0 && time < 240) {
-			town.step(1 / 60);
-			time += 1 / 60;
-		}
+		let fell = { x: 0, y: 0 };
+		const run = (until: () => boolean) => {
+			for (let i = 0; i < 60 * 240 && !until(); i++, time += 1 / 60) town.step(1 / 60);
+			expect(until(), `seed ${seed}`).toBe(true);
+		};
+		run(() => !!town.sender);
+		expect(town.towers.some((t) => t.up)).toBe(false);
+		fell = { x: town.sender!.x, y: town.sender!.y };
+		time = 0;
+		run(() => town.done >= 0);
 		times.push(time);
-		expect(town.done, `seed ${seed}`).toBeGreaterThanOrEqual(0);
 		expect(town.route[0]).toBe(town.sender);
-		expect(
-			Math.hypot(town.route.at(-1)!.x - town.tower.x, town.route.at(-1)!.y - town.tower.y)
-		).toBeLessThanOrEqual(COVER);
+		// It has to be passed on a few times, and nobody carries it most of the way.
+		expect(town.route.length, `seed ${seed}`).toBeGreaterThan(3);
+		const legs = town.route.map(({ copy }, i) => {
+			const next = town.route[i + 1]?.copy;
+			const path = [copy!.got, ...(next ? copy!.path.slice(0, next.left) : copy!.path)];
+			return path.reduce(
+				(sum, p, k) => (k ? sum + Math.hypot(p.x - path[k - 1].x, p.y - path[k - 1].y) : 0),
+				0
+			);
+		});
+		expect(Math.max(...legs), `seed ${seed}`).toBeLessThan(280);
+		expect(town.goal).toBe(town.house);
+		const last = town.route.at(-1)!;
+		expect(Math.hypot(last.x - town.goal!.x, last.y - town.goal!.y)).toBeLessThan(RANGE + 2);
 		for (const p of town.carriers) {
 			const { gave, got, hops } = p.copy!;
 			expect(hops).toBeLessThanOrEqual(MAX_HOPS);
 			// They keep walking while it is in the air.
-			expect(Math.hypot(gave.x - got.x, gave.y - got.y)).toBeLessThan(RANGE + 40);
+			expect(Math.hypot(gave.x - got.x, gave.y - got.y)).toBeLessThan(RANGE + 90);
 		}
+		run(() => !!town.truck && town.truck.there >= 0);
+		// Whoever is hurt stays where they fell, and the truck stops right beside them.
+		expect({ x: town.sender!.x, y: town.sender!.y }).toEqual(fell);
+		expect(Math.hypot(town.truck!.x - fell.x, town.truck!.y - fell.y)).toBeLessThan(70);
 	}
-	times.sort((a, b) => a - b);
-	// Most of the time nobody has to wait long to see it happen.
-	expect(times[20]).toBeLessThan(20);
-	console.log(times.map((t) => t.toFixed(0)).join(' '));
+	// From getting hurt to being delivered. Nobody should have to wait for it.
+	expect(Math.max(...times)).toBeLessThan(24);
+	expect(Math.min(...times)).toBeGreaterThan(5);
 });
 
 test('somebody who is put down ends up back on a street', () => {

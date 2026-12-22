@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { slug } from '$lib/slug';
 	import Panel from '$lib/components/Panel.svelte';
 	import Blob, { type BlobProps } from '$lib/components/Blob.svelte';
 
@@ -99,7 +100,7 @@
 
 <div class="pair main">
 	{#each main as { tone, href, name, text, blob } (name)}
-		<a {href}>
+		<a {href} id={slug(name)}>
 			<Panel {tone}>
 				<h2>{name}</h2>
 				<p>{text}</p>
@@ -109,10 +110,10 @@
 	{/each}
 </div>
 
-<Panel tone="dark">
+<Panel tone="dark" id="more">
 	<ul class="rows">
 		{#each rest as { name, text, href } (name)}
-			<li>
+			<li id={slug(name)}>
 				<h3><a {href}>{name}</a></h3>
 				<p>{text}</p>
 			</li>
@@ -135,7 +136,7 @@
 	}
 
 	h1 {
-		font-size: clamp(50px, 14.6vw, 290px);
+		font-size: var(--h1);
 		line-height: 0.82;
 		padding: clamp(30px, 6vw, 90px) clamp(8px, 3vw, 54px) clamp(34px, 5vw, 80px);
 	}
@@ -184,12 +185,11 @@
 	}
 
 	h2 {
-		font-size: clamp(46px, 6.2vw, 116px);
+		font-size: var(--name);
 		margin-bottom: 0.5em;
 	}
 
 	.main p {
-		font-size: clamp(19px, 1.6vw, 25px);
 		line-height: 1.4;
 		max-width: min(20em, 72%);
 	}
@@ -201,7 +201,6 @@
 	}
 
 	h3 {
-		font-size: clamp(23px, 1.9vw, 30px);
 		margin-bottom: 0.4em;
 	}
 
@@ -214,7 +213,7 @@
 	}
 
 	li p {
-		font-size: 17px;
+		font-size: var(--small-text);
 		color: var(--cream-dim);
 	}
 

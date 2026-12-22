@@ -29,7 +29,7 @@
 		</p>
 	</div>
 
-	<Panel tone="red"
+	<Panel tone="red" id="controller-and-contact-details"
 		><div class="clause">
 			<h2>Controller and contact details</h2>
 			<div>
@@ -41,7 +41,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="sky"
+	<Panel tone="sky" id="at-a-glance"
 		><div class="clause">
 			<h2>At a glance</h2>
 			<div>
@@ -81,7 +81,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="dark"
+	<Panel tone="dark" id="what-i-collect-and-why"
 		><div class="clause">
 			<h2>What I Collect and Why</h2>
 			<div>
@@ -205,7 +205,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="lemon"
+	<Panel tone="lemon" id="what-i-do-not-do"
 		><div class="clause">
 			<h2>What I do not do</h2>
 			<div>
@@ -219,7 +219,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="wine"
+	<Panel tone="wine" id="legal-bases-for-processing"
 		><div class="clause">
 			<h2>Legal bases for processing</h2>
 			<div>
@@ -247,7 +247,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="amber"
+	<Panel tone="amber" id="how-i-use-data"
 		><div class="clause">
 			<h2>How I Use Data</h2>
 			<div>
@@ -266,7 +266,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="red"
+	<Panel tone="red" id="data-sharing-and-disclosure"
 		><div class="clause">
 			<h2>Data Sharing and Disclosure</h2>
 			<div>
@@ -317,7 +317,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="sky"
+	<Panel tone="sky" id="data-retention"
 		><div class="clause">
 			<h2>Data Retention</h2>
 			<div>
@@ -332,7 +332,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="dark"
+	<Panel tone="dark" id="security-incidents"
 		><div class="clause">
 			<h2>Security incidents</h2>
 			<div>
@@ -344,7 +344,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="lemon"
+	<Panel tone="lemon" id="your-choices-and-rights"
 		><div class="clause">
 			<h2>Your Choices and Rights</h2>
 			<div>
@@ -363,7 +363,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="wine"
+	<Panel tone="wine" id="your-rights-eu-uk-gdpr"
 		><div class="clause">
 			<h2>Your rights (EU/UK GDPR)</h2>
 			<div>
@@ -393,7 +393,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="amber"
+	<Panel tone="amber" id="childrens-privacy"
 		><div class="clause">
 			<h2>Children's Privacy</h2>
 			<div>
@@ -405,7 +405,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="red"
+	<Panel tone="red" id="cookies"
 		><div class="clause">
 			<h2>Cookies</h2>
 			<div>
@@ -428,7 +428,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="sky"
+	<Panel tone="sky" id="do-not-track-dnt"
 		><div class="clause">
 			<h2>Do Not Track (DNT)</h2>
 			<div>
@@ -442,7 +442,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="dark"
+	<Panel tone="dark" id="global-privacy-control-gpc"
 		><div class="clause">
 			<h2>Global Privacy Control (GPC)</h2>
 			<div>
@@ -455,7 +455,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="lemon"
+	<Panel tone="lemon" id="changes-to-this-policy"
 		><div class="clause">
 			<h2>Changes to this Policy</h2>
 			<div>
@@ -468,7 +468,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="wine"
+	<Panel tone="wine" id="contact-information"
 		><div class="clause">
 			<h2>Contact Information</h2>
 			<div>
@@ -479,7 +479,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="amber"
+	<Panel tone="amber" id="regional-rights-cpra-ccpa"
 		><div class="clause">
 			<h2>Regional rights (CPRA/CCPA)</h2>
 			<div>
@@ -493,7 +493,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="red"
+	<Panel tone="red" id="international-transfers"
 		><div class="clause">
 			<h2>International transfers</h2>
 			<div>

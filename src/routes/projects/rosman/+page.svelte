@@ -72,17 +72,18 @@ delta = {
 	description="rosman runs any ROS 2 distro in Docker on Linux or Windows, and passes your commands through so it feels like it's installed."
 	links={[{ href: 'https://github.com/alec-jensen/rosman', label: 'Source on GitHub' }]}
 >
+	<p>rosman lets you use any ROS 2 release on Linux or Windows as if it were installed there.</p>
 	<p
-		>Each ROS 2 release is tied to a specific Ubuntu version, so I wrote rosman to run the right
-		release in Docker and forward your commands to it on Linux or Windows.</p
+		>Each release is tied to a specific Ubuntu version, so I wrote it to run the right one in Docker
+		and forward your commands to it.</p
 	>
 </ProjectHead>
 
 <Topic tone="wine" title="Using it" wide>
 	<p
-		>You add a <code>rosman.yml</code> to your repo that names the ROS distro, similar to an
-		<code>.nvmrc</code>, and put <code>rosman</code> in front of the commands you’d normally run. It builds
-		and starts the container the first time you need it.</p
+		>Projects don’t all use the same ROS release, so each repo gets a <code>rosman.yml</code> that
+		names the one it needs, similar to an <code>.nvmrc</code>. You put <code>rosman</code> in front of
+		the commands you’d normally run, and it builds and starts the container the first time you need it.</p
 	>
 	{#snippet figure()}
 		<Flow steps={up} />
@@ -92,10 +93,9 @@ delta = {
 
 <Topic tone="amber" title="Making it fast" wide>
 	<p
-		>ROS needs its setup files sourced before any command works, which takes 200 to 400 ms, so
-		rosman does it once per container and passes the resulting environment straight to <code
-			>docker exec</code
-		>.</p
+		>Every command goes through rosman, so any delay it adds is there every time. ROS needs its
+		setup files sourced before a command works, which takes 200 to 400 ms, so rosman does it once
+		per container and passes the resulting environment straight to <code>docker exec</code>.</p
 	>
 	<p
 		>On Linux it also talks to the Docker socket directly and skips the YAML parser when the config
@@ -117,11 +117,7 @@ delta = {
 	{/snippet}
 </Topic>
 
-<Topic
-	tone="sky"
-	title="Networking"
-	blob={{ shape: 'square', tone: 'lemon', big: ['No', 'multicast'] }}
->
+<Topic tone="sky" title="Networking">
 	<p
 		>ROS 2 nodes discover each other over multicast, which Docker Desktop doesn’t handle well, so
 		rosman turns multicast off and generates a CycloneDDS peer list instead. Other computers can be
@@ -135,8 +131,9 @@ delta = {
 
 <Topic tone="lemon" title="Sharing images">
 	<p
-		>Each image is tagged with a hash of everything that goes into it, so a team with a shared
-		registry only has to build an image once, and everyone with the same config pulls it.</p
+		>Building an image takes a while, so a team with a shared registry only has to do it once. Each
+		image is tagged with a hash of everything that goes into it, and everyone with the same config
+		pulls the one that’s already there.</p
 	>
 	{#snippet figure()}
 		<Code label="runtime_config.py" html={hash} />

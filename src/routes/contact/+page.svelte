@@ -45,7 +45,7 @@
 </div>
 
 <div class="pair two">
-	<Panel tone="amber">
+	<Panel tone="amber" id="links">
 		<h2>Links</h2>
 		<dl>
 			{#each open as [where, who, href] (where)}
@@ -56,7 +56,7 @@
 			{/each}
 		</dl>
 	</Panel>
-	<Panel tone="wine">
+	<Panel tone="wine" id="encrypted">
 		<h2 {@attach cipher}>Encrypted</h2>
 		<dl>
 			<div>
@@ -115,7 +115,7 @@
 	}
 
 	h1 {
-		font-size: clamp(54px, 15vw, 290px);
+		font-size: var(--h1);
 		line-height: 0.82;
 		padding: clamp(30px, 6vw, 90px) clamp(8px, 3vw, 54px) clamp(34px, 5vw, 80px);
 	}
@@ -124,10 +124,6 @@
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		column-gap: var(--gap);
-	}
-
-	h2 {
-		font-size: clamp(40px, 4.9vw, 88px);
 	}
 
 	dl {
@@ -188,7 +184,7 @@
 
 	.note {
 		margin-top: 28px;
-		font-size: 16px;
+		font-size: var(--small-text);
 		opacity: 0.8;
 		overflow-wrap: anywhere;
 	}

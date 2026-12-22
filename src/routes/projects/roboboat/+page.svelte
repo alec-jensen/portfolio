@@ -59,9 +59,13 @@ REMAP_CLASSES = {
 	]}
 >
 	<p
+		>RoboBoat is a competition for autonomous boats, which have to find their own way through a
+		course of buoys.</p
+	>
+	<p
 		>In high school I led software for <a href="https://github.com/MHSeals">MHS Seals</a> and wrote most
-		of the perception code, which is how the boat finds buoys, works out where they are, and remembers
-		them while it drives the course by itself.</p
+		of the perception code, which is how our boat finds the buoys, works out where they are, and remembers
+		them while it drives.</p
 	>
 </ProjectHead>
 
@@ -84,6 +88,22 @@ REMAP_CLASSES = {
 	>
 	{#snippet figure()}
 		<Flow {steps} />
+	{/snippet}
+</Topic>
+
+<Topic tone="red" title="The buoy model">
+	<p
+		>The boat has to recognize a buoy before it can steer around it, so I trained a YOLO11 model on
+		13 classes, and it reached 96% precision and 94% recall. It’s open source so that other RoboBoat
+		teams can use it, including <a href="https://github.com/RoboSub-UTD">UT Dallas</a>.</p
+	>
+	<p
+		>Distant buoys are only a few pixels wide and look almost identical to the racquetballs that
+		were also in the dataset, so I relabeled the racquetballs as buoys to improve detection at long
+		range.</p
+	>
+	{#snippet figure()}
+		<Code label="train.py" html={remap} />
 	{/snippet}
 </Topic>
 
@@ -114,22 +134,5 @@ REMAP_CLASSES = {
 	>
 	{#snippet figure()}
 		<Code label="sensors.py" html={remember} />
-	{/snippet}
-</Topic>
-
-<Topic tone="red" title="The buoy model">
-	<p
-		>The model is YOLO11 trained on 13 classes, with 96% precision and 94% recall, and it’s open
-		source so other RoboBoat teams can use it, including <a href="https://github.com/RoboSub-UTD"
-			>UT Dallas</a
-		>.</p
-	>
-	<p
-		>Distant buoys are only a few pixels wide and look almost identical to the racquetballs that
-		were also in the dataset, so I relabeled the racquetballs as buoys to improve detection at long
-		range.</p
-	>
-	{#snippet figure()}
-		<Code label="train.py" html={remap} />
 	{/snippet}
 </Topic>

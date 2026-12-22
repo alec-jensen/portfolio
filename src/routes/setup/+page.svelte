@@ -49,7 +49,7 @@
 </div>
 
 <div class="pair two">
-	<Panel tone="amber">
+	<Panel tone="amber" id="computer">
 		<h2>Computer</h2>
 		<dl>
 			{#each machine as [what, which] (what)}
@@ -57,7 +57,7 @@
 			{/each}
 		</dl>
 	</Panel>
-	<Panel tone="red">
+	<Panel tone="red" id="system">
 		<h2>System</h2>
 		<p
 			>I use Fedora for most things and Windows for games, and my projects need both, since <a
@@ -68,7 +68,7 @@
 	</Panel>
 </div>
 
-<Panel tone="dark">
+<Panel tone="dark" id="editor">
 	<div class="split">
 		<div>
 			<h2>Editor</h2>
@@ -78,7 +78,7 @@
 	</div>
 </Panel>
 
-<Panel tone="lemon">
+<Panel tone="lemon" id="extensions">
 	<h2>Extensions</h2>
 	<ul class="rows">
 		{#each extensions as { name, text, href } (name)}
@@ -107,13 +107,12 @@
 
 	h1 {
 		padding: clamp(30px, 6vw, 90px) clamp(8px, 3vw, 54px) clamp(34px, 5vw, 80px);
-		font-size: clamp(56px, 15.5vw, 290px);
+		font-size: var(--h1);
 		line-height: 0.82;
 	}
 
 	h2 {
 		margin-bottom: 0.5em;
-		font-size: clamp(42px, 5.6vw, 104px);
 	}
 
 	.two {
@@ -131,7 +130,6 @@
 		display: grid;
 		grid-template-columns: 6.5em 1fr;
 		gap: 16px;
-		font-size: clamp(18px, 1.5vw, 24px);
 	}
 
 	dt {
@@ -142,13 +140,6 @@
 		font-weight: 650;
 	}
 
-	.split {
-		display: grid;
-		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-		align-items: center;
-		gap: 34px clamp(30px, 5vw, 88px);
-	}
-
 	ul {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -157,11 +148,10 @@
 
 	h3 {
 		margin-bottom: 0.4em;
-		font-size: clamp(22px, 1.8vw, 30px);
 	}
 
 	li p {
-		font-size: 17px;
+		font-size: var(--small-text);
 	}
 
 	@media (max-width: 1100px) {
@@ -171,8 +161,7 @@
 	}
 
 	@media (max-width: 860px) {
-		.two,
-		.split {
+		.two {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}

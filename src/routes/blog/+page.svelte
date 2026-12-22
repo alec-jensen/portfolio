@@ -22,7 +22,7 @@
 
 {#each data.posts as post, i (post.slug)}
 	<a href="/blog/{post.slug}">
-		<Panel tone={TONES[i % TONES.length]}>
+		<Panel tone={TONES[i % TONES.length]} id={post.slug}>
 			<div class="post">
 				<div>
 					<h2>{post.title}</h2>
@@ -43,7 +43,7 @@
 		</Panel>
 	</a>
 {:else}
-	<Panel tone="dark"><h2>Nothing here yet</h2></Panel>
+	<Panel tone="dark" id="nothing-here-yet"><h2>Nothing here yet</h2></Panel>
 {/each}
 
 <p class="feed"><a class="pill line" href="/blog/rss.xml">RSS</a></p>
@@ -63,7 +63,7 @@
 
 	h1 {
 		padding: clamp(30px, 6vw, 90px) clamp(8px, 3vw, 54px) clamp(34px, 5vw, 80px);
-		font-size: clamp(64px, 15.5vw, 290px);
+		font-size: var(--h1);
 		line-height: 0.82;
 	}
 
@@ -89,16 +89,14 @@
 
 	h2 {
 		max-width: 13em;
-		font-size: clamp(36px, 5.2vw, 96px);
 	}
 
 	.post p {
 		margin-top: 22px;
-		font-size: clamp(19px, 1.5vw, 24px);
 	}
 
 	.post .when {
-		font-size: 17px;
+		font-size: var(--small-text);
 		font-weight: 600;
 	}
 

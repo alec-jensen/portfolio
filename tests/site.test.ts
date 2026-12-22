@@ -63,10 +63,10 @@ test('an SOS sent from the town on the page gets delivered', async ({ page }) =>
 	// Without motion the demo goes straight to the result.
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/projects/hackathons');
-	const demo = page.locator('.demo', { has: page.getByRole('button', { name: 'Send SOS' }) });
+	const demo = page.locator('.demo', { has: page.getByRole('button', { name: 'Start over' }) });
 	await expect(demo.locator('.lit')).toBeVisible();
-	await demo.getByRole('button', { name: 'Send SOS' }).click();
-	await expect(demo.getByText(/^Delivered/)).toBeVisible();
+	await demo.getByRole('button', { name: 'Start over' }).click();
+	await expect(demo.getByText(/^Help arrived/)).toBeVisible();
 });
 
 test('scrolling to the bottom leaves nothing hidden', async ({ page }) => {

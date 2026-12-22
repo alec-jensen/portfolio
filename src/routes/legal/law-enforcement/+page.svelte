@@ -14,7 +14,7 @@
 		<p class="updated">Last updated: October 20, 2025</p>
 	</div>
 
-	<Panel tone="dark"
+	<Panel tone="dark" id="about-our-data"
 		><div class="clause">
 			<h2>About our data</h2>
 			<div>
@@ -27,7 +27,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="lemon"
+	<Panel tone="lemon" id="legal-process-required"
 		><div class="clause">
 			<h2>Legal process required</h2>
 			<div>
@@ -40,7 +40,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="wine"
+	<Panel tone="wine" id="emergency-requests"
 		><div class="clause">
 			<h2>Emergency requests</h2>
 			<div>
@@ -53,7 +53,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="amber"
+	<Panel tone="amber" id="notice-to-users"
 		><div class="clause">
 			<h2>Notice to users</h2>
 			<div>
@@ -67,7 +67,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="red"
+	<Panel tone="red" id="preservation-requests"
 		><div class="clause">
 			<h2>Preservation requests</h2>
 			<div>
@@ -80,7 +80,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="sky"
+	<Panel tone="sky" id="jurisdiction"
 		><div class="clause">
 			<h2>Jurisdiction</h2>
 			<div>
@@ -92,7 +92,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="dark"
+	<Panel tone="dark" id="contact"
 		><div class="clause">
 			<h2>Contact</h2>
 			<div>

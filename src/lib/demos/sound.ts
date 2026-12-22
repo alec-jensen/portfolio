@@ -23,7 +23,11 @@ const NAMES = {
 	pop: 'pop',
 	bin: 'trash-can',
 	shuffle: 'whoosh',
-	nope: 'uh-uh'
+	nope: 'uh-uh',
+	siren: 'siren',
+	fall: 'tower-fall',
+	warning: 'warning',
+	wind: 'wind'
 };
 export type Effect = keyof typeof NAMES;
 
@@ -99,6 +103,14 @@ export class Sound {
 	}
 
 	/** `gap` is the least time in seconds between two of the same, `delay` how long to wait with this one. */
+	/** The parts to build something bigger out of an effect, or nothing while the sound is off. */
+	voice(effect: Effect) {
+		const { context, out } = this;
+		const buffer = this.buffers.get(matching(NAMES[effect])[0]);
+		if (!this.on || !context || !out || context.state !== 'running' || !buffer) return;
+		return { context, out, buffer };
+	}
+
 	play(effect: Effect, volume = 1, pitch = 1, gap = 0.08, delay = 0) {
 		const { context } = this;
 		if (!this.on || !context || context.state !== 'running') return;

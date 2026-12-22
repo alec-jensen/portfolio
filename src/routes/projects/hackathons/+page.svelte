@@ -1,54 +1,18 @@
 <script lang="ts">
 	import ProjectHead from '$lib/components/ProjectHead.svelte';
 	import Topic from '$lib/components/Topic.svelte';
+	import TopicPair from '$lib/components/TopicPair.svelte';
 	import Flow from '$lib/components/Flow.svelte';
 	import Code from '$lib/components/Code.svelte';
 	import Beacon from '$lib/demos/Beacon.svelte';
 	import Simon from '$lib/demos/Simon.svelte';
 
 	const relay = [
-		{ name: 'SOS', text: 'Your phone encrypts and signs the message.' },
-		{ name: 'Relay', text: 'Nearby phones check the signature and pass it on.' },
-		{ name: 'Gateway', text: 'The first phone with signal uploads everything it has.' },
-		{ name: 'Triage', text: 'The server scores it, and a language model can adjust the score.' },
-		{ name: 'Dispatch', text: 'An agent suggests who to send and a person approves it.' }
+		{ name: 'Ask', text: 'You send an SOS, even though your phone has no signal.' },
+		{ name: 'Pass on', text: 'The phones around you hand it to each other over Bluetooth.' },
+		{ name: 'Get out', text: 'It leaves through whichever connection is nearest.' },
+		{ name: 'Answer', text: 'Responders get your location, and you hear that it arrived.' }
 	];
-
-	const envelope = `{
-  <i>"kind"</i>: <i>"sos"</i>,
-  <i>"tier"</i>: <i>"critical"</i>,
-  <i>"max_hops"</i>: <i>10</i>,
-  <i>"routing"</i>: {
-    <i>"category"</i>: <i>"trapped"</i>,
-    <i>"approx"</i>: { ...,
-      <i>"radius_m"</i>: <i>1000</i> }
-  },
-  <i>"payload"</i>: <i>"&lt;encrypted>"</i>,
-  <i>"signature"</i>: <i>"..."</i>
-}`;
-
-	const rules = `<b>drop</b> if already seen
-<b>drop</b> if malformed or expired
-<b>drop</b> if the signature is bad
-<b>drop</b> if hop_count > max_hops
-store
-<b>if</b> online: upload
-<b>else</b>: send to every peer
-      except the sender`;
-
-	const distress = `<b>const</b> crowded =
-  i.neighborsActive >= i.neighborK;
-<u>// a dying battery explains silence</u>
-<b>const</b> distress =
-  i.hasOpenSos ||
-  (crowded && !lowBattery);`;
-
-	const score = `<b>const</b> delta = Math.max(<i>-15</i>,
-  Math.min(<i>15</i>,
-   Math.round(llm.urgency_delta)));
-<b>const</b> score = clamp(Math.max(
-  rules.floor,
-  rules.score + delta));`;
 
 	const refresh = `<b>async function</b> handleRefresh() {
   <b>if</b> (!(<b>await</b> verifyOTP()))
@@ -75,8 +39,9 @@ store
 
 <Topic tone="sky" title="Beacon" id="beacon" wide>
 	<p
-		>We built Beacon at HackUTD 2026 for disasters that take out cell service. It lets phones pass
-		SOS messages to each other over Bluetooth until one of them reaches a phone with signal.</p
+		>You can’t always rely on cellular networks in a disaster, because the storm that puts you in
+		danger can take out the towers too. We built Beacon at HackUTD 2026 to keep people connected
+		when that happens, with a mesh network of phones that routes your SOS to the nearest connection.</p
 	>
 	<p
 		>I wrote most of the code, including the protocol, the server, and much of the mobile apps and
@@ -90,58 +55,41 @@ store
 	{/snippet}
 </Topic>
 
-<Topic tone="amber" title="Passing messages along">
+<TopicPair>
+	<Topic tone="amber" title="Private on the way">
+		<p
+			>Your SOS goes through strangers’ phones, so it’s encrypted and they only see the type of
+			emergency and a location rounded to about a kilometer. It’s also signed, which lets a phone
+			drop any message that was altered.</p
+		>
+	</Topic>
+
+	<Topic tone="wine" title="Phones that go quiet">
+		<p
+			>Someone who is badly hurt may not be able to send an SOS, so phones check in regularly during
+			a disaster and the server flags any that stop while others nearby keep reporting. Phones that
+			were low on battery are ranked lower, since that’s the more likely explanation.</p
+		>
+	</Topic>
+</TopicPair>
+
+<Topic tone="dark" title="Who needs help first">
 	<p
-		>Because an SOS travels through strangers’ phones, it’s encrypted so that only the server can
-		read it, and the phones in between see just the type of emergency and a location rounded to
-		about a kilometer. Each message is also signed, so a phone will drop one that has been altered.</p
+		>Responders can’t reach everyone at once in a disaster, so the server works out which cases are
+		most urgent. Fixed rules score each one and set a minimum based on the type of emergency, and
+		then a language model reads the message and can adjust the score without going below that
+		minimum. A second agent uses weather, flood, and travel data to suggest a responder, which a
+		person has to approve.</p
 	>
-	<p
-		>Once the server receives a message, it sends a signed confirmation back through the same
-		network to the person who asked for help.</p
-	>
-	{#snippet figure()}
-		<Code label="What other phones can see, trimmed" html={envelope} />
-		<Code label="What a phone does with a message" html={rules} />
-	{/snippet}
 </Topic>
 
-<Topic
-	tone="wine"
-	title="Phones that go quiet"
-	blob={{ shape: 'dome', tone: 'amber', big: ['Hello?'] }}
->
+<Topic tone="lemon" title="chorus" id="chorus" wide>
 	<p
-		>Someone who is badly hurt may not be able to send an SOS, so every phone sends a regular
-		heartbeat during a disaster and the server flags any phone that stops while others nearby keep
-		reporting. Phones that were low on battery are ranked lower, since that’s the more likely
-		explanation.</p
+		>chorus notices when someone on a team is stuck, so that the rest of the team knows to check in
+		with them. It won 1st place at HackMHS7 in 2025.</p
 	>
-	{#snippet figure()}
-		<Code label="silence.ts" html={distress} />
-	{/snippet}
-</Topic>
-
-<Topic
-	tone="dark"
-	title="The AI part"
-	blob={{ shape: 'circle', tone: 'red', big: ['±15'], small: 'points max' }}
->
 	<p
-		>Fixed rules score each case and set a minimum based on the type of emergency, and then a
-		language model reads the message and can adjust the score by up to 15 points without going below
-		that minimum. A second agent uses weather, flood, and travel data to suggest a responder, which
-		a person has to approve.</p
-	>
-	{#snippet figure()}
-		<Code label="rules.ts" html={score} />
-	{/snippet}
-</Topic>
-
-<Topic tone="lemon" title="chorus" id="chorus">
-	<p
-		>chorus won 1st place at HackMHS7 in 2025. It estimates whether someone on a team is stuck by
-		comparing their webcam, commits, and Slack activity with their own earlier reports.</p
+		>It compares each person’s webcam, commits, and Slack activity with their own earlier reports.</p
 	>
 	<p><a href="https://github.com/alec-jensen/hackathon7">chorus on GitHub</a></p>
 	{#snippet figure()}
@@ -157,9 +105,13 @@ store
 
 <Topic tone="red" title="3FA File Explorer" id="3fa">
 	<p
-		>We built this for Hack Club Scrapyard in 2025, a hackathon for useless inventions. It asks for
-		a password, a one-time code, and a hardware CAPTCHA every time you open a folder, rename a file,
-		or refresh, and the CAPTCHA is a separate device that makes you win a game of Simon.</p
+		>3FA File Explorer makes opening a folder as difficult as possible, because we built it for Hack
+		Club Scrapyard in 2025, which was a hackathon for useless inventions.</p
+	>
+	<p
+		>It asks for a password, a one-time code, and a hardware CAPTCHA every time you open a folder,
+		rename a file, or refresh, and the CAPTCHA is a separate device that makes you win a game of
+		Simon.</p
 	>
 	<p><a href="https://github.com/alec-jensen/hackclub-scrapyard">3FA File Explorer on GitHub</a></p>
 	{#snippet figure()}
@@ -175,8 +127,11 @@ store
 	blob={{ shape: 'square', tone: 'wine', big: ['4th'], small: 'HackMHS, 2023' }}
 >
 	<p
-		>NoteAI, from HackMHS in 2023, generates practice questions from your notes, then checks your
-		answers and explains what you missed. I wrote the backend with FastAPI and GPT-3.5 Turbo, and
-		you can find it <a href="https://github.com/alec-jensen/NoteAI">on GitHub</a>.</p
+		>NoteAI helps students practice what they’ve already learned, by turning their class notes into
+		questions. It then checks the answers and explains what they missed.</p
+	>
+	<p
+		>We made it at HackMHS in 2023, and I wrote the backend with FastAPI and GPT-3.5 Turbo. You can
+		find it <a href="https://github.com/alec-jensen/NoteAI">on GitHub</a>.</p
 	>
 </Topic>

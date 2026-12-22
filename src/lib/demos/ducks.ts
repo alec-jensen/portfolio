@@ -851,6 +851,15 @@ export class Ducks {
 		for (let i = 0; i < this.models.length; i++) this.draw(this.flock.ducks[i], this.models[i]);
 	}
 
+	/** Puts one of them anywhere at all, instead of letting the flock decide. */
+	set(i: number, duck: Partial<Duck>, t: number) {
+		this.time = t;
+		this.draw(
+			{ ...this.flock.ducks[i], anger: 0, dip: 0, bank: 0, shake: 0, ...duck },
+			this.models[i]
+		);
+	}
+
 	private draw(duck: Duck, model: Model) {
 		const { root, neck, head, lower, brows, tail, folded, wings, shape } = model;
 		const { x, z, heading, anger } = duck;

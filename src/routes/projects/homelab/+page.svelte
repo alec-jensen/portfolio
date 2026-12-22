@@ -24,8 +24,12 @@
 	description="Self-hosted apps I'd recommend, what they're good for, and how to get started."
 >
 	<p
-		>This is a guide to the self-hosted apps I’d recommend for replacing cloud subscriptions, with
-		what each one is good at and what to know before you install it.</p
+		>Hosting your own apps keeps your files on your own hardware and replaces a subscription for
+		each service, and in return you’re the one who has to look after them.</p
+	>
+	<p
+		>These are the apps I’d recommend, with what each one is good at and what to know before you
+		install it.</p
 	>
 </ProjectHead>
 
@@ -49,14 +53,14 @@
 	>
 	{#snippet figure()}
 		<div class="apps">
-			<div>
+			<div id="memories">
 				<h3><a href="https://memories.gallery">Memories</a></h3>
 				<p>
 					A Google Photos replacement with a timeline, albums, and a map that works with your
 					existing folders.
 				</p>
 			</div>
-			<div>
+			<div id="recognize">
 				<h3><a href="https://apps.nextcloud.com/apps/recognize">Recognize</a></h3>
 				<p> Tags faces and objects in your photos using models that run on your own server. </p>
 			</div>
@@ -66,7 +70,7 @@
 </Topic>
 
 <div class="pair two">
-	<Panel tone="red">
+	<Panel tone="red" id="mailcow">
 		<h2>mailcow</h2>
 		<p
 			>mailcow is a complete mail server in Docker with webmail, aliases, and spam filtering, all
@@ -78,7 +82,7 @@
 		>
 		<p class="link"><a href="https://mailcow.email">mailcow.email</a></p>
 	</Panel>
-	<Panel tone="lemon">
+	<Panel tone="lemon" id="netbird">
 		<h2>NetBird</h2>
 		<p
 			>NetBird connects your devices in a private WireGuard network, so you can reach your apps from
@@ -90,7 +94,7 @@
 </div>
 
 <div class="pair two">
-	<Panel tone="dark">
+	<Panel tone="dark" id="portainer">
 		<h2>Portainer</h2>
 		<p
 			>Portainer is a web interface for Docker where you can read logs, open a shell, and redeploy
@@ -98,7 +102,7 @@
 		>
 		<p class="link"><a href="https://www.portainer.io">portainer.io</a></p>
 	</Panel>
-	<Panel tone="amber">
+	<Panel tone="amber" id="beszel">
 		<h2>Beszel</h2>
 		<p
 			>Beszel is a lightweight monitor that collects processor, memory, disk, and container stats
@@ -132,21 +136,19 @@
 		server. <a href="https://www.crowdsec.net">crowdsec.net</a></p
 	>
 	<p>I also report attacks to AbuseIPDB, a public database of abusive IP addresses.</p>
-	{#snippet figure()}
-		<a
-			class="badge"
-			href="https://www.abuseipdb.com/user/75358"
-			title="AbuseIPDB is an IP address blacklist for webmasters and sysadmins to report IP addresses engaging in abusive behavior on their networks"
-		>
-			<img
-				src="https://www.abuseipdb.com/contributor/75358.svg?theme=dark"
-				{@attach develop}
-				alt="AbuseIPDB Contributor Badge"
-				width="401"
-				height="100"
-			/>
-		</a>
-	{/snippet}
+	<a
+		class="badge"
+		href="https://www.abuseipdb.com/user/75358"
+		title="AbuseIPDB is an IP address blacklist for webmasters and sysadmins to report IP addresses engaging in abusive behavior on their networks"
+	>
+		<img
+			src="https://www.abuseipdb.com/contributor/75358.svg?theme=dark"
+			{@attach develop}
+			alt="AbuseIPDB Contributor Badge"
+			width="401"
+			height="100"
+		/>
+	</a>
 </Topic>
 
 <Topic tone="sky" title="Getting started" wide>
@@ -168,7 +170,6 @@
 
 	.two h2 {
 		margin-bottom: 0.5em;
-		font-size: clamp(44px, 5.4vw, 100px);
 	}
 
 	.link {
@@ -191,21 +192,22 @@
 
 	.apps h3 {
 		margin-bottom: 0.5em;
-		font-size: clamp(30px, 3.2vw, 58px);
 	}
 
 	.apps .both {
 		grid-column: 1 / -1;
 		max-width: none;
 		padding-block: 24px;
-		font-size: clamp(19px, 1.5vw, 24px);
 		font-weight: 600;
 	}
 
 	.badge {
-		justify-self: start;
-		align-self: center;
+		display: block;
+		width: fit-content;
 		max-width: 100%;
+		margin-top: 18px;
+		break-before: avoid;
+		break-inside: avoid;
 	}
 
 	img {

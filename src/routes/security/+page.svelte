@@ -20,7 +20,7 @@
 	</div>
 
 	<!-- Scope -->
-	<Panel tone="sky"
+	<Panel tone="sky" id="scope-and-covered-assets"
 		><div class="clause">
 			<h2>Scope and Covered Assets</h2>
 			<div>
@@ -42,7 +42,7 @@
 	>
 
 	<!-- Reporting -->
-	<Panel tone="dark"
+	<Panel tone="dark" id="vulnerability-reporting-process"
 		><div class="clause">
 			<h2>Vulnerability Reporting Process</h2>
 			<div>
@@ -80,7 +80,7 @@
 	>
 
 	<!-- Response Timelines -->
-	<Panel tone="lemon"
+	<Panel tone="lemon" id="response-and-remediation-timelines"
 		><div class="clause">
 			<h2>Response and Remediation Timelines</h2>
 			<div>
@@ -100,7 +100,7 @@
 	>
 
 	<!-- Testing Guidelines -->
-	<Panel tone="wine"
+	<Panel tone="wine" id="guidelines-for-authorized-testing"
 		><div class="clause">
 			<h2>Guidelines for Authorized Testing</h2>
 			<div>
@@ -130,7 +130,7 @@
 	>
 
 	<!-- Safe Harbor and Legal -->
-	<Panel tone="amber"
+	<Panel tone="amber" id="safe-harbor"
 		><div class="clause">
 			<h2>Safe Harbor</h2>
 			<div>
@@ -144,7 +144,7 @@
 	>
 
 	<!-- Out of Scope -->
-	<Panel tone="red"
+	<Panel tone="red" id="general-exclusions-out-of-scope"
 		><div class="clause">
 			<h2>General Exclusions (Out of Scope)</h2>
 			<div>
@@ -178,7 +178,7 @@
 	>
 
 	<!-- Recognition -->
-	<Panel tone="sky"
+	<Panel tone="sky" id="recognition"
 		><div class="clause">
 			<h2>Recognition</h2>
 			<div>

@@ -19,6 +19,7 @@
 <style>
 	section {
 		border-radius: var(--radius);
+		font-size: var(--text);
 		/* A neighbour that is pointed at can take a little of the width. See .pair in styles.css. */
 		padding: var(--pad) calc(var(--pad) + var(--right, 0px)) var(--pad)
 			calc(var(--pad) + var(--left, 0px));

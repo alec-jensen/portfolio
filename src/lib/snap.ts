@@ -1,7 +1,9 @@
 /**
  * When scrolling comes to a stop close to a big card, the page glides the last bit so that the card sits squarely in
  * the view. It only ever finishes a movement: it never pulls back against the way you were going, and a card that is
- * taller than the screen can be read at any position.
+ * taller than the screen can be read at any position. A demo that asks for it with `data-center` ends up in the middle
+ * of the screen, whatever card it is in. A section marked
+ * `data-no-snap` is left alone.
  */
 const REACH = 0.24;
 const EDGE = 12;
@@ -19,8 +21,14 @@ export function snap() {
 	function away(direction: number) {
 		const high = innerHeight;
 		let best = 0;
+		for (const demo of document.querySelectorAll<HTMLElement>('main [data-center]')) {
+			const { top, height } = demo.getBoundingClientRect();
+			// Too tall for the screen: from its top, where the picture is.
+			const d = height <= high ? top - (high - height) / 2 : top;
+			if (Math.abs(d) <= high * (d * direction >= 0 ? 0.42 : 0.2)) return d || 0.01;
+		}
 		for (const card of document.querySelectorAll<HTMLElement>(
-			'main section:not(.hero, section section)'
+			'main section:not(.hero, section section, [data-no-snap])'
 		)) {
 			const { top, bottom, height } = card.getBoundingClientRect();
 			if (height < high * 0.55 || bottom < 0 || top > high) continue;

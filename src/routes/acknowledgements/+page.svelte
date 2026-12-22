@@ -21,7 +21,7 @@
 	</div>
 
 	<!-- Open Source -->
-	<Panel tone="red"
+	<Panel tone="red" id="open-source-contributions"
 		><div class="clause">
 			<h2>Open Source Contributions</h2>
 			<div>
@@ -41,7 +41,7 @@
 	>
 
 	<!-- Infrastructure & Security -->
-	<Panel tone="sky"
+	<Panel tone="sky" id="infrastructure-security-dependencies"
 		><div class="clause">
 			<h2>Infrastructure & Security Dependencies</h2>
 			<div>
@@ -64,7 +64,7 @@
 	>
 
 	<!-- Assets & Design -->
-	<Panel tone="dark"
+	<Panel tone="dark" id="assets-design-inspiration"
 		><div class="clause">
 			<h2>Assets & Design Inspiration</h2>
 			<div>
@@ -83,7 +83,7 @@
 	>
 
 	<!-- Security Researchers -->
-	<Panel tone="lemon"
+	<Panel tone="lemon" id="security-researchers"
 		><div class="clause">
 			<h2>Security Researchers</h2>
 			<div>

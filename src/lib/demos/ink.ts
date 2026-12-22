@@ -129,6 +129,12 @@ export class Parts {
 		return this;
 	}
 
+	/** Turns everything so far around the middle, and then moves it. */
+	turn(angle: number, x: number, y: number, z: number) {
+		for (const g of this.list) g.rotateY(angle).translate(x, y, z);
+		return this;
+	}
+
 	build() {
 		const material = toon('#ffffff');
 		material.vertexColors = true;

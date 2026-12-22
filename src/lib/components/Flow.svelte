@@ -105,14 +105,14 @@
 	strong {
 		font-weight: 750;
 		font-stretch: 106%;
-		font-size: 21px;
+		font-size: clamp(21px, 1.35vw, 26px);
 		line-height: 1.12;
 		letter-spacing: -0.015em;
 		overflow-wrap: anywhere;
 	}
 
 	span {
-		font-size: 15.5px;
+		font-size: clamp(15.5px, 1vw, 19px);
 		line-height: 1.42;
 		opacity: 0.86;
 	}

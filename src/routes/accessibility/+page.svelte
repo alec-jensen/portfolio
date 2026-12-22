@@ -14,7 +14,7 @@
 		<p class="updated">Last updated: October 20, 2025</p>
 	</div>
 
-	<Panel tone="red"
+	<Panel tone="red" id="our-commitment"
 		><div class="clause">
 			<h2>Our commitment</h2>
 			<div>
@@ -26,7 +26,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="sky"
+	<Panel tone="sky" id="measures-we-take"
 		><div class="clause">
 			<h2>Measures we take</h2>
 			<div>
@@ -41,7 +41,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="dark"
+	<Panel tone="dark" id="compatibility"
 		><div class="clause">
 			<h2>Compatibility</h2>
 			<div>
@@ -54,7 +54,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="lemon"
+	<Panel tone="lemon" id="feedback-and-contact"
 		><div class="clause">
 			<h2>Feedback and contact</h2>
 			<div>
@@ -67,7 +67,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="wine"
+	<Panel tone="wine" id="known-issues"
 		><div class="clause">
 			<h2>Known issues</h2>
 			<div>

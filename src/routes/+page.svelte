@@ -12,16 +12,6 @@ $ rosman up
 $ rosman colcon build
 $ rosman topic list`;
 
-	const descriptor = `@dataclass(frozen=<b>True</b>)
-<b>class</b> FieldDescriptor:
-    name: <i>str</i>
-    type: <i>FieldType</i>
-    label: <i>str</i>
-    help: <i>str</i>
-    source: <i>str</i> = <u>"top_level"</u>
-    default: <i>Any</i> = <b>None</b>
-    ...`;
-
 	const convert = `import @firescript/std.io.println;
 
 apples: <i>int32</i> = <i>3</i>;
@@ -32,14 +22,6 @@ println(<i>"Apples: "</i> + apples);`;
   explicit conversion
 > println("Apples: " + apples);
                      ^`;
-
-	const undo = `<u>// sorted by id, highest first</u>
-<b>for</b> _, r := <b>range</b> rs {
-    <b>if</b> !reversed[r.id] {
-        inForceUndo[r.id] = <i>true</i>
-        reversed[r.target] = <i>true</i>
-    }
-}`;
 
 	/** The name works without any of this. The physics comes in once the page has settled. */
 	const hero: Attachment<HTMLElement> = (node) => {
@@ -95,20 +77,29 @@ println(<i>"Apples: "</i> + apples);`;
 </section>
 
 <Panel tone="sky" id="roboboat">
-	<h2>RoboBoat</h2>
-	<div class="split">
-		<div>
-			<p
-				>In high school I led software for <a href="https://github.com/MHSeals">MHS Seals</a>, the
-				only high school team at RoboBoat, where we built an autonomous boat to navigate a buoy
-				course.</p
-			>
-			<p
-				>Now I work on computer vision for the <a href="https://github.com/RoboSub-UTD">UT Dallas</a
-				> team, which still runs the buoy detection model I trained for Seals.</p
-			>
+	<div class="title">
+		<h2>RoboBoat</h2>
+		<div class="deco">
+			<Blob
+				shape="circle"
+				tone="red"
+				big={['9th']}
+				small="of 27 in 2025"
+				href="/projects/roboboat"
+			/>
 		</div>
-		<p class="big">9th<small>in 2024, and 9th of 27 in 2025</small></p>
+	</div>
+	<div class="split">
+		<p
+			>RoboBoat is a competition for autonomous boats, which have to find their own way through a
+			course of buoys. In high school I led software for <a href="https://github.com/MHSeals"
+				>MHS Seals</a
+			>, the only high school team there.</p
+		>
+		<p
+			>Now I work on computer vision for the <a href="https://github.com/RoboSub-UTD">UT Dallas</a> team,
+			which still runs the buoy detection model I trained for Seals.</p
+		>
 	</div>
 	<BoatCourse />
 	<p class="more"><a class="pill" href="/projects/roboboat">Read about RoboBoat</a></p>
@@ -130,8 +121,9 @@ println(<i>"Apples: "</i> + apples);`;
 	<div class="split">
 		<div>
 			<p>
-				firescript is a compiled language I’m writing from scratch, and it’s designed to be simple,
-				explicit, and safe, so that the compiler catches mistakes before a program ever runs.
+				firescript is a compiled language I started because writing one seemed like fun and a good
+				way to learn. It’s designed to be simple, explicit, and safe, so that the compiler catches
+				mistakes before a program ever runs.
 			</p>
 			<p>
 				For example, it never converts a number to a string on its own, and tells you how to do it
@@ -151,7 +143,7 @@ println(<i>"Apples: "</i> + apples);`;
 	<p class="more"><a class="pill" href="/projects/firescript">Read about firescript</a></p>
 </Panel>
 
-<div class="pair two">
+<div class="pair two work">
 	<Panel tone="wine" id="rosman">
 		<h2>rosman</h2>
 		<p
@@ -164,8 +156,8 @@ println(<i>"Apples: "</i> + apples);`;
 	<Panel tone="amber" id="homelab">
 		<h2>Homelab</h2>
 		<p
-			>A guide to the self-hosted apps I’d recommend for replacing cloud subscriptions, and how to
-			set up your first one.</p
+			>Hosting your own apps keeps your files on your own hardware and replaces a subscription for
+			each service. This is a guide to the ones I’d recommend, and how to set up your first.</p
 		>
 		<ol class="hops">
 			<li>Nextcloud</li>
@@ -190,29 +182,33 @@ println(<i>"Apples: "</i> + apples);`;
 			/>
 		</div>
 	</div>
+	<p class="about">
+		You can’t always rely on cellular networks in a disaster, so at HackUTD 2026 we built Beacon, a
+		mesh network of phones that routes you to the nearest connection.
+	</p>
 	<div class="mesh"><Beacon /></div>
 	<ul class="hacks">
-		<li>
+		<li id="beacon">
 			<h3><a href="/projects/hackathons#beacon">Beacon</a></h3>
 			<p
-				>A Bluetooth mesh app that relays SOS messages from phone to phone until one reaches cell
-				service.</p
+				>A mesh network that keeps you connected over Bluetooth when a disaster takes down the cell
+				towers.</p
 			>
 			<p class="where">HackUTD 2026</p>
 		</li>
-		<li>
+		<li id="chorus">
 			<h3><a href="/projects/hackathons#chorus">chorus</a></h3>
 			<p
 				>A hackathon experiment that watches your webcam to detect when you’re stuck on a problem.</p
 			>
 			<p class="where">HackMHS7, 2025</p>
 		</li>
-		<li>
+		<li id="3fa">
 			<h3><a href="/projects/hackathons#3fa">3FA File Explorer</a></h3>
 			<p>A file explorer that requires winning a round of Simon before opening a folder.</p>
 			<p class="where">Hack Club Scrapyard, 2025</p>
 		</li>
-		<li>
+		<li id="noteai">
 			<h3><a href="/projects/hackathons#noteai">NoteAI</a></h3>
 			<p>A tool that generates practice questions from class notes.</p>
 			<p class="where">HackMHS, 2023</p>
@@ -224,33 +220,53 @@ println(<i>"Apples: "</i> + apples);`;
 	</p>
 </Panel>
 
-<div class="pair two">
-	<Panel tone="sky">
-		<h3>sofar</h3>
+<div class="pair two work">
+	<Panel tone="sky" id="sofar">
+		<div class="title">
+			<h2>sofar</h2>
+			<div class="deco">
+				<Blob
+					shape="leaf"
+					tone="lemon"
+					big={['Paid', 'back']}
+					small="matched for you"
+					href="/projects/sofar"
+				/>
+			</div>
+		</div>
 		<p
 			>A personal budgeting app that automatically matches reimbursements, like a friend paying you
 			back for dinner, against the original transaction.</p
 		>
 		<p
-			>Every decision goes into an event log so anything can be undone, using this loop to resolve
-			which actions are still active:</p
+			>It plans each month with the money that came in the month before, so I’m only ever budgeting
+			money I already have.</p
 		>
-		<Code label="events.go" html={undo} />
 		<p class="more">
 			<a class="pill" href="/projects/sofar">Read about sofar</a>
 		</p>
 	</Panel>
-	<Panel tone="dark">
-		<h3>kidney bot</h3>
+	<Panel tone="dark" id="kidney-bot">
+		<div class="title">
+			<h2>kidney bot</h2>
+			<div class="deco">
+				<Blob
+					shape="circle"
+					tone="red"
+					big={['Open', 'source']}
+					small="Discord bot"
+					href="/projects/kidney-bot"
+				/>
+			</div>
+		</div>
 		<p
 			>A Discord bot for moderation, music, and scam warnings that started as how I learned to code
 			and stuck around as a long-term project.</p
 		>
 		<p
-			>To avoid writing a separate form for each setting, the web dashboard generates its UI from
-			field descriptors like this:</p
+			>It also has a web dashboard that builds its forms from a description of each setting, so that
+			I don’t have to write a separate form for every one.</p
 		>
-		<Code label="settings/types.py" html={descriptor} />
 		<p class="more">
 			<a class="pill" href="/projects/kidney-bot">Read about kidney bot</a>
 		</p>
@@ -344,29 +360,15 @@ println(<i>"Apples: "</i> + apples);`;
 	}
 
 	.split {
-		display: grid;
-		grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-		gap: 30px clamp(30px, 5vw, 90px);
-		align-items: end;
 		margin: clamp(28px, 3.4vw, 56px) 0 clamp(34px, 4vw, 66px);
 	}
 
-	.big {
-		font-weight: 900;
-		font-size: clamp(110px, 16vw, 290px);
-		line-height: 0.76;
-		letter-spacing: -0.06em;
-		display: flex;
-		align-items: flex-end;
-		gap: 0.1em;
+	.split p {
+		margin-top: 0;
 	}
 
-	.big small {
-		font-size: clamp(18px, 1.5vw, 24px);
-		font-weight: 600;
-		letter-spacing: 0;
-		line-height: 1.25;
-		max-width: 8em;
+	.split div > p + p {
+		margin-top: 0.9em;
 	}
 
 	dl {
@@ -406,19 +408,52 @@ println(<i>"Apples: "</i> + apples);`;
 		column-gap: var(--gap);
 	}
 
-	.two h2 {
-		font-size: clamp(min(48px, 12.2vw), 6.4vw, 118px);
+	h2 {
+		font-size: var(--name);
+	}
 
+	.two h2 {
 		margin-bottom: 0.42em;
 	}
 
-	.two h3 {
-		font-size: clamp(32px, 3.5vw, 62px);
-		margin-bottom: 0.7em;
+	/* The two panels stretch to the same height, and their buttons sit on the same line. */
+	.work :global(section) {
+		display: flex;
+		flex-direction: column;
 	}
 
-	.two :global(figure) {
+	.work .title {
+		flex-wrap: nowrap;
+		margin-bottom: clamp(28px, 3vw, 48px);
+	}
+
+	.work .deco {
+		width: clamp(112px, 14vw, 240px);
+		margin-block: 0;
+	}
+
+	.work .title h2 {
+		flex: 1 1 0;
+		min-width: min-content;
+		margin-bottom: 0;
+	}
+
+	.work :global(figure) {
 		margin-top: 28px;
+	}
+
+	.work p + p {
+		margin-top: 1em;
+	}
+
+	.work .more {
+		margin-top: auto;
+		padding-top: 30px;
+	}
+
+	.about {
+		max-width: 40em;
+		margin-top: clamp(18px, 2vw, 32px);
 	}
 
 	.mesh {
@@ -437,8 +472,11 @@ println(<i>"Apples: "</i> + apples);`;
 		flex-direction: column;
 	}
 
+	.hacks p {
+		font-size: var(--small-text);
+	}
+
 	.hacks h3 {
-		font-size: clamp(25px, 2.1vw, 36px);
 		margin-bottom: 0.5em;
 	}
 
@@ -466,6 +504,7 @@ println(<i>"Apples: "</i> + apples);`;
 		background: var(--box);
 		color: var(--box-text);
 		font-weight: 600;
+		font-size: 1rem;
 		border-radius: 99px;
 		padding: 0.75em 1.25em;
 	}
@@ -522,7 +561,6 @@ println(<i>"Apples: "</i> + apples);`;
 		}
 
 		.codes,
-		.split,
 		.hacks,
 		.two {
 			grid-template-columns: minmax(0, 1fr);

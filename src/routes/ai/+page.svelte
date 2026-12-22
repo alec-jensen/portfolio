@@ -14,7 +14,7 @@
 		<p class="updated">Last updated: October 20, 2025</p>
 	</div>
 
-	<Panel tone="sky"
+	<Panel tone="sky" id="what-is-kidney-bot"
 		><div class="clause">
 			<h2>What is kidney bot?</h2>
 			<div>
@@ -27,7 +27,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="dark"
+	<Panel tone="dark" id="where-it-operates"
 		><div class="clause">
 			<h2>Where it operates</h2>
 			<div>
@@ -41,7 +41,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="lemon"
+	<Panel tone="lemon" id="how-the-ai-filtering-works"
 		><div class="clause">
 			<h2>How the AI filtering works</h2>
 			<div>
@@ -63,7 +63,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="wine"
+	<Panel tone="wine" id="what-we-store"
 		><div class="clause">
 			<h2>What we store</h2>
 			<div>
@@ -83,7 +83,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="amber"
+	<Panel tone="amber" id="retention-and-use"
 		><div class="clause">
 			<h2>Retention and use</h2>
 			<div>
@@ -102,7 +102,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="red"
+	<Panel tone="red" id="administration-and-controls"
 		><div class="clause">
 			<h2>Administration and controls</h2>
 			<div>
@@ -119,7 +119,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="sky"
+	<Panel tone="sky" id="notes-about-third-party-services"
 		><div class="clause">
 			<h2>Notes about third‑party services</h2>
 			<div>
@@ -132,7 +132,7 @@
 		</div></Panel
 	>
 
-	<Panel tone="dark"
+	<Panel tone="dark" id="contact"
 		><div class="clause">
 			<h2>Contact</h2>
 			<div>

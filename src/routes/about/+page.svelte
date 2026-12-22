@@ -59,7 +59,7 @@
 	<p> I’m a computer science student at UT Dallas, and I’ve been programming since 2018. </p>
 </div>
 
-<Panel tone="red">
+<Panel tone="red" id="what-i-do">
 	<div class="split">
 		<h2>What I do</h2>
 		<div>
@@ -79,7 +79,7 @@
 </Panel>
 
 <div class="pair two">
-	<Panel tone="sky">
+	<Panel tone="sky" id="school-and-work">
 		<h2>School and work</h2>
 		<p
 			>At UT Dallas I work on computer vision for <a href="https://github.com/RoboSub-UTD"
@@ -91,7 +91,7 @@
 			product team.</p
 		>
 	</Panel>
-	<Panel tone="amber">
+	<Panel tone="amber" id="how-i-started">
 		<h2>How I started</h2>
 		<p
 			>My first programs were in C on an Arduino Uno, but I really learned to code by writing <a
@@ -107,7 +107,7 @@
 	</Panel>
 </div>
 
-<Panel tone="wine">
+<Panel tone="wine" id="tools">
 	<div class="split">
 		<h2>Tools</h2>
 		<dl>
@@ -127,7 +127,7 @@
 </Panel>
 
 <div class="pair two">
-	<Panel tone="lemon">
+	<Panel tone="lemon" id="awards">
 		<h2>Awards</h2>
 		<dl>
 			{#each awards as [what, when, href] (what)}
@@ -139,7 +139,7 @@
 			{/each}
 		</dl>
 	</Panel>
-	<Panel tone="dark">
+	<Panel tone="dark" id="also">
 		<h2>Also</h2>
 		<p
 			>I play viola and write orchestral music, and I’ve performed <em>Finlandia</em> and Skoryk’s
@@ -193,7 +193,7 @@
 	}
 
 	h1 {
-		font-size: clamp(64px, 15.5vw, 290px);
+		font-size: var(--h1);
 		line-height: 0.82;
 	}
 
@@ -205,18 +205,8 @@
 		max-width: 26em;
 	}
 
-	h2 {
-		font-size: clamp(44px, 5.8vw, 108px);
-	}
-
 	.two h2 {
 		margin-bottom: 0.5em;
-	}
-
-	.split {
-		display: grid;
-		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-		gap: 34px clamp(30px, 5vw, 88px);
 	}
 
 	.play {
@@ -255,7 +245,6 @@
 			margin: 0 0 30px auto;
 		}
 
-		.split,
 		.two {
 			grid-template-columns: minmax(0, 1fr);
 		}

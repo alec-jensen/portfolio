@@ -14,7 +14,7 @@
 	</div>
 
 	<!-- Section 1: Scope and Agreement -->
-	<Panel tone="red"
+	<Panel tone="red" id="agreement-to-terms"
 		><div class="clause">
 			<h2>Agreement to Terms</h2>
 			<div>
@@ -31,7 +31,7 @@
 	>
 
 	<!-- Section 2: User Accounts (Added, assuming potential user-facing tools) -->
-	<Panel tone="sky"
+	<Panel tone="sky" id="user-accounts-and-registration"
 		><div class="clause">
 			<h2>User Accounts and Registration</h2>
 			<div>
@@ -46,7 +46,7 @@
 	>
 
 	<!-- Section 2a: Age and Eligibility (Added) -->
-	<Panel tone="dark"
+	<Panel tone="dark" id="age-and-eligibility"
 		><div class="clause">
 			<h2>Age and Eligibility</h2>
 			<div>
@@ -61,7 +61,7 @@
 	>
 
 	<!-- Section 3: Acceptable Use (Expanded) -->
-	<Panel tone="lemon"
+	<Panel tone="lemon" id="acceptable-use-and-prohibited-conduct"
 		><div class="clause">
 			<h2>Acceptable Use and Prohibited Conduct</h2>
 			<div>
@@ -119,7 +119,7 @@
 	>
 
 	<!-- Section 4: Content & Ownership (Slightly clarified) -->
-	<Panel tone="wine"
+	<Panel tone="wine" id="content-and-ownership"
 		><div class="clause">
 			<h2>Content and Ownership</h2>
 			<div>
@@ -142,7 +142,7 @@
 	>
 
 	<!-- Section 4a: Feedback and Suggestions (Added) -->
-	<Panel tone="amber"
+	<Panel tone="amber" id="feedback-and-suggestions"
 		><div class="clause">
 			<h2>Feedback and Suggestions</h2>
 			<div>
@@ -156,7 +156,7 @@
 	>
 
 	<!-- Section 5: Termination (Added) -->
-	<Panel tone="red"
+	<Panel tone="red" id="termination"
 		><div class="clause">
 			<h2>Termination</h2>
 			<div>
@@ -170,7 +170,7 @@
 	>
 
 	<!-- Section 5a: Third-Party Services and Links (Added) -->
-	<Panel tone="sky"
+	<Panel tone="sky" id="third-party-services-and-links"
 		><div class="clause">
 			<h2>Third-Party Services and Links</h2>
 			<div>
@@ -184,7 +184,7 @@
 	>
 
 	<!-- Section 6: Service Availability; No SLA (Added) -->
-	<Panel tone="dark"
+	<Panel tone="dark" id="service-availability-no-sla"
 		><div class="clause">
 			<h2>Service Availability; No SLA</h2>
 			<div>
@@ -206,7 +206,7 @@
 	>
 
 	<!-- Section 7: Disclaimers & Liability (Indemnification Added) -->
-	<Panel tone="lemon"
+	<Panel tone="lemon" id="disclaimers-indemnification-and-limitation-of-liability"
 		><div class="clause">
 			<h2>Disclaimers, Indemnification, and Limitation of Liability</h2>
 			<div>
@@ -231,7 +231,7 @@
 	>
 
 	<!-- Section 8: Governing Law (Added) -->
-	<Panel tone="wine"
+	<Panel tone="wine" id="governing-law"
 		><div class="clause">
 			<h2>Governing Law</h2>
 			<div>
@@ -244,7 +244,7 @@
 	>
 
 	<!-- Section 8a: Venue and Jurisdiction (Added) -->
-	<Panel tone="amber"
+	<Panel tone="amber" id="venue-and-jurisdiction"
 		><div class="clause">
 			<h2>Venue and Jurisdiction</h2>
 			<div>
@@ -259,7 +259,7 @@
 	>
 
 	<!-- Section 8b: Export Controls and Sanctions (Added) -->
-	<Panel tone="red"
+	<Panel tone="red" id="export-controls-and-sanctions"
 		><div class="clause">
 			<h2>Export Controls and Sanctions</h2>
 			<div>
@@ -274,7 +274,7 @@
 	>
 
 	<!-- Section 9: Changes -->
-	<Panel tone="sky"
+	<Panel tone="sky" id="changes-to-terms"
 		><div class="clause">
 			<h2>Changes to Terms</h2>
 			<div>
@@ -288,7 +288,7 @@
 	>
 
 	<!-- Section 10: Contact -->
-	<Panel tone="dark"
+	<Panel tone="dark" id="contact-information"
 		><div class="clause">
 			<h2>Contact Information</h2>
 			<div>
@@ -302,7 +302,7 @@
 	>
 
 	<!-- Section 11: General (Severability, Waiver, Entire Agreement) -->
-	<Panel tone="lemon"
+	<Panel tone="lemon" id="general"
 		><div class="clause">
 			<h2>General</h2>
 			<div>
