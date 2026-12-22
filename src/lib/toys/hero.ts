@@ -1,12 +1,12 @@
 /**
  * The hero as a toy box. Every letter and both big shapes sit on a spring that pulls them home, smaller shapes drift
- * around between them, and everything can be grabbed and thrown.
+ * around between them, and everything can be grabbed and thrown. Letters are solid to each other in their real shape.
  */
 import Matter from 'matter-js';
 import { listen } from '$lib/demos/audio.svelte';
 import { Sound } from '$lib/demos/sound';
 
-const { Bodies, Body, Composite, Constraint, Engine, Events, Query } = Matter;
+const { Bodies, Body, Collision, Composite, Constraint, Engine, Events, Query, Vertices } = Matter;
 
 const WALL = 1;
 const HOME = 2;
@@ -14,6 +14,7 @@ const DRIFT = 4;
 /** Whatever is being held or was just thrown. Only that runs into everything. */
 const HOT = 8;
 const TEXT = 16;
+const LETTER = 32;
 
 const TONES = ['red', 'amber', 'lemon', 'sky', 'cream'];
 const SHAPES = ['50%', '32%', '50% 14% 50% 50%', '50% 50% 20% 20%', '18% 50% 18% 50%'];
@@ -27,6 +28,32 @@ interface Thing {
 	size: number;
 	hot: number;
 	phase: number;
+	letter: boolean;
+	/** For how long it has been kept from getting home, in seconds. */
+	lost: number;
+	/** Slips past the other letters, because they were in its way for too long. */
+	ghost: boolean;
+}
+
+/** The outline of a letter, as if a rubber band were put around it. From its left edge and baseline, in ems. */
+function outline(pen: CanvasRenderingContext2D, letter: string, font: string) {
+	const S = 200;
+	const { canvas } = pen;
+	canvas.width = canvas.height = S * 2;
+	pen.font = `800 ${S}px ${font}`;
+	pen.fillText(letter, S / 2, S * 1.3);
+	const { data } = pen.getImageData(0, 0, S * 2, S * 2);
+	const points: Matter.Vector[] = [];
+	for (let y = 0; y < S * 2; y += 3) {
+		const row = (x: number) => data[(y * S * 2 + x) * 4 + 3] > 128;
+		let from = 0;
+		let to = S * 2 - 1;
+		while (from <= to && !row(from)) from++;
+		while (to > from && !row(to)) to--;
+		if (from > to) continue;
+		points.push({ x: from / S - 0.5, y: y / S - 1.3 }, { x: (to + 1) / S - 0.5, y: y / S - 1.3 });
+	}
+	return { points, advance: pen.measureText(letter).width / S };
 }
 
 export function play(node: HTMLElement) {
@@ -52,10 +79,18 @@ export function play(node: HTMLElement) {
 
 	const filter = (category: number, mask: number) => ({ category, mask, group: 0 });
 	const calm = (t: Thing) =>
-		t.home ? filter(HOME, WALL | DRIFT | HOT) : filter(DRIFT, WALL | HOME | DRIFT | HOT | TEXT);
+		t.ghost
+			? filter(HOME, WALL | DRIFT)
+			: t.letter
+				? filter(LETTER, WALL | DRIFT | HOT | LETTER)
+				: t.home
+					? filter(HOME, WALL | DRIFT | HOT)
+					: filter(DRIFT, WALL | HOME | LETTER | DRIFT | HOT | TEXT);
 	function heat(t: Thing) {
 		t.hot = 1.6;
-		t.body.collisionFilter = filter(HOT, WALL | HOME | DRIFT | HOT | TEXT);
+		t.lost = 0;
+		t.ghost = false;
+		t.body.collisionFilter = filter(HOT, WALL | HOME | LETTER | DRIFT | HOT | TEXT);
 	}
 
 	function dress(el: HTMLElement) {
@@ -71,9 +106,11 @@ export function play(node: HTMLElement) {
 		h = box.height;
 		hand = null;
 		for (const t of things) {
-			if (t.home) t.el.style.transform = '';
+			if (t.home) t.el.style.transform = t.el.style.transformOrigin = '';
 			else t.el.remove();
 		}
+		// Measured at their normal weight, wherever the cursor is.
+		for (const el of letters) el.style.width = el.style.fontWeight = '';
 		things = [];
 		engine = Engine.create({ positionIterations: 8, velocityIterations: 6 });
 		engine.gravity.y = 0;
@@ -108,38 +145,61 @@ export function play(node: HTMLElement) {
 				home: home ? { x: body.position.x, y: body.position.y } : null,
 				size: 0,
 				hot: 0,
-				phase: Math.random() * 100
+				phase: Math.random() * 100,
+				letter: letters.includes(el),
+				lost: 0,
+				ghost: false
 			};
 			body.collisionFilter = calm(t);
 			things.push(t);
 			Composite.add(engine.world, body);
 			return t;
 		};
-		const measure = document.createElement('canvas').getContext('2d')!;
-		for (const el of letters) {
-			const r = el.getBoundingClientRect();
+		const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+		const spots = letters.map((el) => el.getBoundingClientRect());
+		letters.forEach((el, i) => {
+			const r = spots[i];
+			// A letter that gets thinner under the cursor must not pull the others along.
+			el.style.width = `${r.width}px`;
 			const style = getComputedStyle(el);
-			measure.font = `800 ${style.fontSize} ${style.fontFamily}`;
-			const ink = measure.measureText(el.textContent ?? '');
-			const high = ink.actualBoundingBoxAscent + ink.actualBoundingBoxDescent;
+			const em = parseFloat(style.fontSize);
+			const { points, advance } = outline(pen, el.textContent ?? '', style.fontFamily);
+			const ink = pen.measureText('');
 			// The baseline: the box of an inline letter is centred on its line.
 			const base =
-				r.top +
+				r.top -
+				box.top +
 				r.height / 2 +
-				(ink.fontBoundingBoxAscent - ink.fontBoundingBoxDescent) / 2 -
-				box.top;
-			const cy = base + (ink.actualBoundingBoxDescent - ink.actualBoundingBoxAscent) / 2;
+				((ink.fontBoundingBoxAscent - ink.fontBoundingBoxDescent) / 2 / 200) * em;
+			// The canvas can't draw the exact width of the font that the page uses.
+			const wide = (r.width - (parseFloat(style.letterSpacing) || 0)) / advance;
+			const shape = Vertices.hull(
+				points.map(
+					(p) => ({ x: r.left - box.left + p.x * wide, y: base + p.y * em }) as Matter.Vertex
+				)
+			);
+			const middle = Vertices.centre(shape);
+			el.style.transformOrigin = `${middle.x - r.left + box.left}px ${middle.y - r.top + box.top}px`;
 			add(
 				el,
-				Bodies.rectangle(r.left - box.left + r.width / 2, cy, r.width * 0.88, high * 0.96, {
-					chamfer: { radius: Math.min(r.width, high) * 0.2 },
+				Bodies.fromVertices(middle.x, middle.y, [shape], {
 					density: 0.002,
 					restitution: 0.5,
 					friction: 0.02
 				}),
 				true
 			);
-		}
+		});
+		// Some stand closer together than their outlines allow, so those are made a little smaller until nothing
+		// pushes while the name is at rest.
+		for (let i = 0; i < letters.length; i++)
+			for (let j = i + 1; j < letters.length; j++) {
+				const [one, two] = [things[i].body, things[j].body];
+				for (let k = 0; k < 12 && Collision.collides(one, two); k++) {
+					Body.scale(one, 0.98, 0.98);
+					Body.scale(two, 0.98, 0.98);
+				}
+			}
 		for (const el of blobs) {
 			const x = el.offsetParent as HTMLElement;
 			const r = x.getBoundingClientRect();
@@ -257,6 +317,23 @@ export function play(node: HTMLElement) {
 				if (!t.hot) body.collisionFilter = calm(t);
 			}
 			const held = hand?.thing === t;
+			if (t.letter && home && !t.hot && !falling) {
+				// Two letters that have to swap places would push against each other for ever.
+				const far = Math.hypot(home.x - x, home.y - y);
+				if (t.ghost ? far < 1 : far < 4) {
+					t.lost = 0;
+					if (t.ghost) {
+						t.ghost = false;
+						body.collisionFilter = calm(t);
+					}
+				} else if (!hand && !t.ghost) {
+					t.lost += body.speed < 0.5 ? dt * 3 : dt;
+					if (t.lost > 2.4) {
+						t.ghost = true;
+						body.collisionFilter = calm(t);
+					}
+				}
+			}
 			if (home && !held && !falling) {
 				vx = vx * 0.955 + (home.x - x) * 0.0062;
 				vy = vy * 0.955 + (home.y - y) * 0.0062;

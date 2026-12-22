@@ -85,6 +85,7 @@
 
 	i {
 		display: inline-block;
+		text-align: center;
 		font-style: normal;
 		pointer-events: auto;
 		cursor: grab;
