@@ -1,33 +1,25 @@
 import { expect, test } from '@playwright/test';
 
-test('every page renders without errors', async ({ page }) => {
+test('the sitemap lists every page, and all of them render without errors', async ({
+	page,
+	request
+}) => {
+	const robots = await (await request.get('/robots.txt')).text();
+	expect(robots).toContain('Sitemap: https://alecj.com/sitemap.xml');
+	const xml = await (await request.get('/sitemap.xml')).text();
+	const paths = [...xml.matchAll(/<loc>https:\/\/alecj\.com(\/.*?)<\/loc>/g)].map(
+		([, path]) => path
+	);
+	expect(paths).toEqual(
+		expect.arrayContaining(['/', '/projects', '/projects/firescript', '/legal/law-enforcement'])
+	);
 	const errors: string[] = [];
 	page.on('pageerror', (e) => errors.push(e.message));
-	for (const path of [
-		'/',
-		'/projects',
-		'/projects/firescript',
-		'/projects/roboboat',
-		'/projects/rosman',
-		'/projects/homelab',
-		'/projects/kidney-bot',
-		'/projects/sofar',
-		'/setup',
-		'/blog',
-		'/projects/hackathons',
-		'/about',
-		'/contact',
-		'/legal',
-		'/legal/law-enforcement',
-		'/privacy',
-		'/terms',
-		'/security',
-		'/accessibility',
-		'/acknowledgements',
-		'/ai'
-	]) {
+	for (const path of new Set([...paths, '/blog'])) {
 		await page.goto(path);
 		await expect(page.locator('h1'), path).toHaveCount(1);
+		const canonical = page.locator('link[rel=canonical]');
+		await expect(canonical).toHaveAttribute('href', `https://alecj.com${path}`);
 	}
 	expect(errors).toEqual([]);
 });
