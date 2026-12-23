@@ -73,11 +73,6 @@
 		color: var(--box-text);
 	}
 
-	.match {
-		padding-top: 54px;
-		border-radius: 90px 90px var(--radius-in) var(--radius-in);
-	}
-
 	strong {
 		font-size: clamp(20px, 1.35vw, 25px);
 		font-weight: 750;
@@ -127,11 +122,6 @@
 		.keep,
 		.act {
 			grid-row: auto;
-		}
-
-		.match {
-			padding-top: 22px;
-			border-radius: var(--radius-in);
 		}
 
 		/* Two sensors, one after the other, but not one into the other. */

@@ -165,7 +165,9 @@
 		questions. It then checks the answers and explains what they missed.</p
 	>
 	<p
-		>We made it at HackMHS in 2023, and I wrote the backend with FastAPI and GPT-3.5 Turbo. You can
-		find it <a href="https://github.com/alec-jensen/NoteAI">on GitHub</a>.</p
+		>We made it at HackMHS in April 2023, less than two months after OpenAI released the GPT-3.5
+		Turbo API, and I wrote the backend with that and FastAPI. Turning notes into practice questions
+		has since become a common feature in study apps. You can find it
+		<a href="https://github.com/alec-jensen/NoteAI">on GitHub</a>.</p
 	>
 </Topic>
