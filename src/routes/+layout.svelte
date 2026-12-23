@@ -177,6 +177,22 @@
 			>
 		{/if}
 	</ul>
+	<!-- Other people from UT Dallas: https://github.com/ryanpolasky/utdring -->
+	<div class="ring">
+		<a
+			class="step prev"
+			href="https://ecs.utdring.com/#alecj.com?nav=prev"
+			aria-label="Previous site in the ECS webring"><span>←</span></a
+		>
+		<a class="emblem" href="https://ecs.utdring.com/#alecj.com" aria-label="UT Dallas ECS webring"
+			><i></i></a
+		>
+		<a
+			class="step next"
+			href="https://ecs.utdring.com/#alecj.com?nav=next"
+			aria-label="Next site in the ECS webring"><span>→</span></a
+		>
+	</div>
 	{#if asking}
 		<form onsubmit={ask} transition:unfold>
 			<!-- svelte-ignore a11y_autofocus -->
@@ -323,6 +339,88 @@
 		color: inherit;
 		font: inherit;
 		text-align: left;
+	}
+
+	/* The emblem is one of the shapes, and it rolls towards whichever neighbor you point at. */
+	.ring {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		width: max-content;
+		margin-top: 26px;
+	}
+
+	.ring a {
+		display: grid;
+		place-items: center;
+		text-decoration: none;
+	}
+
+	.step {
+		width: 46px;
+		height: 46px;
+		border-radius: 50%;
+		background: var(--ink-2);
+		color: var(--cream);
+		font-size: 19px;
+		font-weight: 700;
+		transition:
+			border-radius 0.6s var(--spring),
+			background 0.25s,
+			color 0.25s;
+	}
+
+	.step span {
+		transition: translate 0.5s var(--spring);
+	}
+
+	.step:hover {
+		border-radius: 14px;
+		background: var(--cream);
+		color: var(--ink);
+	}
+
+	.prev:hover span {
+		translate: -4px 0;
+	}
+
+	.next:hover span {
+		translate: 4px 0;
+	}
+
+	.emblem {
+		width: 84px;
+		height: 66px;
+		border-radius: 50% 14% 50% 14% / 60% 18% 60% 18%;
+		background: var(--amber);
+		color: var(--amber-ink);
+		rotate: -4deg;
+		transition:
+			border-radius 0.8s var(--spring),
+			rotate 0.8s var(--spring),
+			translate 0.8s var(--spring);
+	}
+
+	.emblem i {
+		width: 58px;
+		aspect-ratio: 4 / 3;
+		background: currentColor;
+		mask: url('/icons/ecs-webring.svg') center / contain no-repeat;
+	}
+
+	.emblem:hover {
+		border-radius: 14% 50% 14% 50% / 18% 60% 18% 60%;
+		rotate: 5deg;
+	}
+
+	.prev:hover + .emblem {
+		rotate: -16deg;
+		translate: -3px 0;
+	}
+
+	.emblem:has(+ .next:hover) {
+		rotate: 12deg;
+		translate: 3px 0;
 	}
 
 	.small .medal {
