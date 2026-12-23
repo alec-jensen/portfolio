@@ -25,7 +25,7 @@
 		</p>
 		<p>
 			This policy applies to all websites, domains, services, and networks operated by Alec J.
-			(collectively, the "Services"), including alecj.com, alecj.tk, 3ln.me, and jensenphoto.net.
+			(collectively, the "Services"), including alecj.com, 3ln.me, and jensenphoto.net.
 		</p>
 	</div>
 

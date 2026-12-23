@@ -11,8 +11,8 @@
 	<div class="top">
 		<h1>Legal and Policies</h1>
 		<p>
-			Find all policy and legal pages for alecj.com, alecj.tk, 3ln.me, jensenphoto.net, and all
-			other associated web properties in one place.
+			Find all policy and legal pages for alecj.com, 3ln.me, jensenphoto.net, and all other
+			associated web properties in one place.
 		</p>
 	</div>
 

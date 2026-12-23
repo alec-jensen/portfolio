@@ -26,7 +26,6 @@
 			<div>
 				<p>
 					<strong>In scope:</strong> websites and APIs that I run on <em>alecj.com</em>,
-					<em>alecj.tk</em>,
 					<em>3ln.me</em>, <em>jensenphoto.net</em>, and their subdomains, and the kidney bot
 					Discord bot.
 				</p>

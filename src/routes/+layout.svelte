@@ -41,7 +41,7 @@
 	onMount(() => {
 		// Counts visits, without cookies. It ignores localhost by itself.
 		import('swetrix').then(({ init, trackViews }) => {
-			init('fIgMo1EKZqCg', { apiURL: 'https://analytics.alecj.tk/backend/v1/log' });
+			init('fIgMo1EKZqCg', { apiURL: 'https://analytics.alecj.com/backend/v1/log' });
 			trackViews();
 		});
 		const loose = snap();
