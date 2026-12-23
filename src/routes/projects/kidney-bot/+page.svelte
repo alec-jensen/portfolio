@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ProjectHead from '$lib/components/ProjectHead.svelte';
+	import { badges } from '$lib/badges';
 	import Topic from '$lib/components/Topic.svelte';
 	import TopicPair from '$lib/components/TopicPair.svelte';
 	import Flow from '$lib/components/Flow.svelte';
@@ -15,10 +16,15 @@
 </script>
 
 <ProjectHead
-	blob={{ shape: 'circle', tone: 'red', big: ['Discord'], small: 'bot' }}
+	blob={badges['kidney-bot']}
 	title="kidney bot"
 	description="kidney bot is my open source Discord bot. It does moderation and music, and can flag raiders and scammers when they join."
-	links={[{ href: 'https://github.com/alec-jensen/kidney-bot', label: 'Source on GitHub' }]}
+	links={[
+		{
+			href: 'https://github.com/alec-jensen/kidney-bot/tree/feature/dashboard-and-heuristics',
+			label: 'Source on GitHub'
+		}
+	]}
 >
 	<p>kidney bot is a Discord bot for moderation and music that started as how I learned to code.</p>
 	<p
@@ -37,6 +43,23 @@
 	{#snippet figure()}
 		<Suspect />
 	{/snippet}
+</Topic>
+
+<Topic
+	tone="lemon"
+	title="When it’s wrong"
+	blob={{ shape: 'circle', tone: 'wine', big: ['36'], small: 'of the 40 to alert' }}
+>
+	<p
+		>Real people make new accounts too, so a new profile can’t trigger anything by itself. An
+		account made in the last hour with the default avatar and no display name gets 36 points, and it
+		takes 40 to alert the moderators.</p
+	>
+	<p
+		>An alert is also all that happens by default. Muting, kicking, and banning stay off until a
+		server turns them on and picks its own scores, because the points are a hint for a person and
+		not a verdict.</p
+	>
 </Topic>
 
 <TopicPair>
@@ -79,7 +102,7 @@
 	>
 </Topic>
 
-<Topic tone="lemon" title="Updating settings" wide>
+<Topic tone="amber" title="Updating settings" wide>
 	<p
 		>The bot reads its settings on almost every event, so it caches them in memory. When a setting
 		is saved in the dashboard, the API tells the bot which one changed so that only that one is

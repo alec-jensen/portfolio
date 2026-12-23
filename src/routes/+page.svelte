@@ -4,6 +4,10 @@
 	import Code from '$lib/components/Code.svelte';
 	import Blob from '$lib/components/Blob.svelte';
 	import HeroName from '$lib/components/HeroName.svelte';
+	import { onView } from '$lib/motion';
+	import { badges } from '$lib/badges';
+	import Stages from '$lib/components/Stages.svelte';
+	import { broken } from '$lib/demos/broken';
 	import BoatCourse from '$lib/demos/BoatCourse.svelte';
 	import Beacon from '$lib/demos/Beacon.svelte';
 
@@ -11,17 +15,6 @@
 $ rosman up
 $ rosman colcon build
 $ rosman topic list`;
-
-	const convert = `import @firescript/std.io.println;
-
-apples: <i>int32</i> = <i>3</i>;
-println(<i>"Apples: "</i> + apples);`;
-
-	const converted = `<b>ERROR</b> Cannot implicitly convert 'int32' to
-  'string'; use '(value as string)' for
-  explicit conversion
-> println("Apples: " + apples);
-                     ^`;
 
 	/** The name works without any of this. The physics comes in once the page has settled. */
 	const hero: Attachment<HTMLElement> = (node) => {
@@ -36,6 +29,20 @@ println(<i>"Apples: "</i> + apples);`;
 			stop();
 		};
 	};
+
+	const person = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Person',
+		name: 'Alec Jensen',
+		url: 'https://alecj.com',
+		image: 'https://alecj.com/alec.webp',
+		affiliation: { '@type': 'CollegeOrUniversity', name: 'The University of Texas at Dallas' },
+		sameAs: [
+			'https://github.com/alec-jensen',
+			'https://www.linkedin.com/in/alecjensen08/',
+			'https://devpost.com/alec-jensen'
+		]
+	});
 </script>
 
 <svelte:head>
@@ -44,6 +51,7 @@ println(<i>"Apples: "</i> + apples);`;
 		name="description"
 		content="Alec Jensen is a computer science student at UT Dallas working on a custom programming language, autonomous boats, and developer tools."
 	/>
+	{@html `<script type="application/ld+json">${person}</` + 'script>'}
 </svelte:head>
 
 <section class="hero" {@attach hero}>
@@ -63,16 +71,16 @@ println(<i>"Apples: "</i> + apples);`;
 			shape="circle"
 			tone="red"
 			big={['SOS']}
-			small="Beacon"
+			small="with no signal"
 			href="/projects/hackathons#beacon"
 			loose
 		/>
 	</div>
 	<p
-		>I study computer science at UT Dallas, where I work on <a href="/projects/firescript"
-			>a programming language</a
-		>, <a href="/projects/roboboat">autonomous boats</a>, and
-		<a href="/projects">other software projects</a>.</p
+		>I study computer science at UT Dallas, where I work on <a href="/projects/roboboat"
+			>autonomous boats</a
+		>. I also build <a href="/projects/firescript">a programming language</a>,
+		<a href="/projects/rosman">robotics tools</a>, and <a href="/projects">other software</a>.</p
 	>
 </section>
 
@@ -80,26 +88,38 @@ println(<i>"Apples: "</i> + apples);`;
 	<div class="title">
 		<h2>RoboBoat</h2>
 		<div class="deco">
-			<Blob
-				shape="circle"
-				tone="red"
-				big={['9th']}
-				small="of 27 in 2025"
-				href="/projects/roboboat"
-			/>
+			<Blob {...badges.roboboat} href="/projects/roboboat" />
 		</div>
 	</div>
 	<div class="split">
-		<p
-			>RoboBoat is a competition for autonomous boats, which have to find their own way through a
-			course of buoys. In high school I led software for <a href="https://github.com/MHSeals"
-				>MHS Seals</a
-			>, the only high school team there.</p
-		>
-		<p
-			>Now I work on computer vision for the <a href="https://github.com/RoboSub-UTD">UT Dallas</a> team,
-			which still runs the buoy detection model I trained for Seals.</p
-		>
+		<div>
+			<p
+				>RoboBoat is a competition for autonomous boats, which have to find their own way through a
+				course of buoys. In high school I led software for <a href="https://mhsroboboat.com"
+					>MHS Seals</a
+				>, the only high school team there.</p
+			>
+			<p
+				>Now I work on computer vision for <a href="https://github.com/RoboSub-UTD">Galaxsea</a>,
+				the RoboBoat team in UTD RoboSub, which still runs the buoy detection model I trained for
+				Seals.</p
+			>
+		</div>
+		<!-- Without sound, so there is nothing to caption. -->
+		<!-- svelte-ignore a11y_media_has_caption -->
+		<video
+			src="/video/roboboat-2026.mp4"
+			poster="/video/roboboat-2026.webp"
+			aria-label="The MHS Seals boat drives between a red and a green marker at RoboBoat 2026, turns near a red buoy, and crosses open water."
+			width="960"
+			height="540"
+			preload="none"
+			muted
+			loop
+			playsinline
+			controls
+			{@attach onView}
+		></video>
 	</div>
 	<BoatCourse />
 	<p class="more"><a class="pill" href="/projects/roboboat">Read about RoboBoat</a></p>
@@ -109,13 +129,7 @@ println(<i>"Apples: "</i> + apples);`;
 	<div class="title">
 		<h2>firescript</h2>
 		<div class="deco">
-			<Blob
-				shape="leaf"
-				tone="lemon"
-				big={['0']}
-				small="dependencies"
-				href="/projects/firescript"
-			/>
+			<Blob {...badges.firescript} href="/projects/firescript" />
 		</div>
 	</div>
 	<div class="split">
@@ -124,10 +138,7 @@ println(<i>"Apples: "</i> + apples);`;
 				firescript is a compiled language I’m building because I like Python but wish it were
 				stricter, so the compiler catches mistakes before a program ever runs.
 			</p>
-			<p>
-				For example, it never converts a number to a string on its own, and tells you how to do it
-				instead.
-			</p>
+			<p> These programs all have a mistake in them, and this is what it says about each one. </p>
 		</div>
 		<dl
 			><div><dt>No LLVM</dt><dd>Custom x86-64 backend and assembler</dd></div><div
@@ -135,10 +146,7 @@ println(<i>"Apples: "</i> + apples);`;
 			><div><dt>No C</dt><dd>Runtime written in firescript</dd></div></dl
 		>
 	</div>
-	<div class="codes">
-		<Code html={convert} />
-		<Code label="What the compiler says" html={converted} />
-	</div>
+	<div class="codes"><Stages stages={broken} label="Programs that don’t compile" wide /></div>
 	<p class="more"><a class="pill" href="/projects/firescript">Read about firescript</a></p>
 </Panel>
 
@@ -147,24 +155,29 @@ println(<i>"Apples: "</i> + apples);`;
 		<h2>rosman</h2>
 		<p
 			>Because ROS 2 ties each release to a specific Ubuntu version, I wrote rosman to wrap it in
-			Docker so you can run ROS commands directly on Linux or Windows without WSL.</p
+			Docker so you can run ROS commands directly on Linux or Windows.</p
 		>
 		<Code html={rosman} />
 		<p class="more"><a class="pill" href="/projects/rosman">Read about rosman</a></p>
 	</Panel>
-	<Panel tone="amber" id="homelab">
-		<h2>Homelab</h2>
+	<Panel tone="sky" id="sofar">
+		<div class="title">
+			<h2>sofar</h2>
+			<div class="deco">
+				<Blob {...badges.sofar} href="/projects/sofar" />
+			</div>
+		</div>
 		<p
-			>Hosting your own apps keeps your files on your own hardware and replaces a subscription for
-			each service. This is a guide to the ones I’d recommend, and how to set up your first.</p
+			>A personal budgeting app that automatically matches reimbursements, like a friend paying you
+			back for dinner, against the original transaction.</p
 		>
-		<ol class="hops">
-			<li>Nextcloud</li>
-			<li>Memories</li>
-			<li>mailcow</li>
-			<li>Beszel</li>
-		</ol>
-		<p class="more"><a class="pill" href="/projects/homelab">View the guide</a></p>
+		<p
+			>Payments are matched all at once with the Hungarian algorithm, and every budget decision is
+			stored as an event, so any of them can be undone.</p
+		>
+		<p class="more">
+			<a class="pill" href="/projects/sofar">Read about sofar</a>
+		</p>
 	</Panel>
 </div>
 
@@ -172,35 +185,23 @@ println(<i>"Apples: "</i> + apples);`;
 	<div class="title">
 		<h2>Hackathons</h2>
 		<div class="deco">
-			<Blob
-				shape="pill"
-				tone="wine"
-				big={['Beacon']}
-				small="HackUTD 2026"
-				href="/projects/hackathons#beacon"
-			/>
+			<Blob {...badges.hackathons} href="/projects/hackathons#beacon" />
 		</div>
 	</div>
 	<p class="about">
 		You can’t always rely on cellular networks in a disaster, so at HackUTD 2026 we built Beacon, a
-		mesh network of phones that routes you to the nearest connection.
+		mesh network that passes your SOS from phone to phone over Bluetooth until one of them has a
+		connection.
 	</p>
 	<div class="mesh"><Beacon /></div>
 	<ul class="hacks">
-		<li id="beacon">
-			<h3><a href="/projects/hackathons#beacon">Beacon</a></h3>
-			<p
-				>A mesh network that keeps you connected over Bluetooth when a disaster takes down the cell
-				towers.</p
-			>
-			<p class="where">HackUTD 2026</p>
-		</li>
 		<li id="chorus">
 			<h3><a href="/projects/hackathons#chorus">chorus</a></h3>
 			<p
-				>A hackathon experiment that watches your webcam to detect when you’re stuck on a problem.</p
+				>An experiment that uses your webcam, commits, and Slack messages to notice when you’re
+				stuck, so your team knows to check in.</p
 			>
-			<p class="where">HackMHS7, 2025</p>
+			<p class="where">1st place, HackMHS7, 2025</p>
 		</li>
 		<li id="3fa">
 			<h3><a href="/projects/hackathons#3fa">3FA File Explorer</a></h3>
@@ -220,42 +221,25 @@ println(<i>"Apples: "</i> + apples);`;
 </Panel>
 
 <div class="pair two work">
-	<Panel tone="sky" id="sofar">
-		<div class="title">
-			<h2>sofar</h2>
-			<div class="deco">
-				<Blob
-					shape="leaf"
-					tone="lemon"
-					big={['Paid', 'back']}
-					small="matched for you"
-					href="/projects/sofar"
-				/>
-			</div>
-		</div>
+	<Panel tone="amber" id="homelab">
+		<h2>Homelab</h2>
 		<p
-			>A personal budgeting app that automatically matches reimbursements, like a friend paying you
-			back for dinner, against the original transaction.</p
+			>I host my own apps so that my files stay on my own hardware and I don’t need a subscription
+			for each service. These are some of the ones I use.</p
 		>
-		<p
-			>It plans each month with the money that came in the month before, so I’m only ever budgeting
-			money I already have.</p
-		>
-		<p class="more">
-			<a class="pill" href="/projects/sofar">Read about sofar</a>
-		</p>
+		<ol class="hops">
+			<li>Nextcloud</li>
+			<li>Memories</li>
+			<li>mailcow</li>
+			<li>Beszel</li>
+		</ol>
+		<p class="more"><a class="pill" href="/projects/homelab">See what I use</a></p>
 	</Panel>
 	<Panel tone="dark" id="kidney-bot">
 		<div class="title">
 			<h2>kidney bot</h2>
 			<div class="deco">
-				<Blob
-					shape="circle"
-					tone="red"
-					big={['Open', 'source']}
-					small="Discord bot"
-					href="/projects/kidney-bot"
-				/>
+				<Blob {...badges['kidney-bot']} href="/projects/kidney-bot" />
 			</div>
 		</div>
 		<p
@@ -362,6 +346,18 @@ println(<i>"Apples: "</i> + apples);`;
 		margin: clamp(28px, 3.4vw, 56px) 0 clamp(34px, 4vw, 66px);
 	}
 
+	video {
+		display: block;
+		justify-self: end;
+		align-self: center;
+		width: 100%;
+		max-width: 540px;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		border-radius: 28px;
+	}
+
 	.split p {
 		margin-top: 0;
 	}
@@ -396,9 +392,7 @@ println(<i>"Apples: "</i> + apples);`;
 	}
 
 	.codes {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--gap);
+		margin-top: 8px;
 	}
 
 	.two {
@@ -461,7 +455,7 @@ println(<i>"Apples: "</i> + apples);`;
 
 	.hacks {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 34px clamp(22px, 2.6vw, 44px);
 		margin-top: clamp(30px, 3.6vw, 60px);
 	}
@@ -542,12 +536,6 @@ println(<i>"Apples: "</i> + apples);`;
 		max-width: 22em;
 	}
 
-	@media (max-width: 1180px) {
-		.hacks {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
 	@media (max-width: 860px) {
 		.title,
 		.also {
@@ -559,7 +547,6 @@ println(<i>"Apples: "</i> + apples);`;
 			margin: 0 0 0 auto;
 		}
 
-		.codes,
 		.hacks,
 		.two {
 			grid-template-columns: minmax(0, 1fr);
@@ -572,21 +559,24 @@ println(<i>"Apples: "</i> + apples);`;
 
 	@media (max-width: 860px) and (orientation: portrait) {
 		.hero {
-			--u: min(1vw, calc((100svh - 96px) / 150));
+			--u: min(1vw, calc((100svh - 96px) / 134));
 			--big: calc(var(--u) * 15);
 			--small: max(13px, calc(var(--u) * 3.8));
-			padding-top: calc(var(--u) * 74);
+			/* What is left of the screen shows the top of the next panel. */
+			height: min(calc(100svh - 96px), calc(var(--u) * 140));
+			padding-top: calc(var(--u) * 53);
 		}
 
 		.hero p {
-			top: calc(var(--u) * 116);
+			top: calc(var(--u) * 95);
 			font-size: max(15px, calc(var(--u) * 5.2));
 		}
 
 		.one {
-			width: calc(var(--u) * 78);
-			height: calc(var(--u) * 52);
-			right: 1vw;
+			--big: calc(var(--u) * 12);
+			width: calc(var(--u) * 58);
+			height: calc(var(--u) * 42);
+			right: 2vw;
 		}
 
 		.two-b {
@@ -594,7 +584,7 @@ println(<i>"Apples: "</i> + apples);`;
 			width: calc(var(--u) * 32);
 			height: calc(var(--u) * 32);
 			left: 1vw;
-			top: calc(var(--u) * 40);
+			top: calc(var(--u) * 14);
 		}
 	}
 </style>

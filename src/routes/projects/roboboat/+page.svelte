@@ -1,18 +1,11 @@
 <script lang="ts">
 	import ProjectHead from '$lib/components/ProjectHead.svelte';
+	import { badges } from '$lib/badges';
 	import Topic from '$lib/components/Topic.svelte';
-	import Flow from '$lib/components/Flow.svelte';
+	import Perception from '$lib/components/Perception.svelte';
 	import Code from '$lib/components/Code.svelte';
+	import { develop, onView } from '$lib/motion';
 	import BoatCourse from '$lib/demos/BoatCourse.svelte';
-
-	const steps = [
-		{ name: 'Sense', text: 'A Velodyne VLP-16 LiDAR, a stereo camera and an IMU.' },
-		{ name: 'Detect', text: 'YOLO finds the buoys and ByteTrack follows them between frames.' },
-		{ name: 'Cluster', text: 'DBSCAN groups the LiDAR points into objects.' },
-		{ name: 'Match', text: 'Each detection is matched to a cluster by its angle.' },
-		{ name: 'Map', text: 'Buoys are added, merged, and removed as the boat moves.' },
-		{ name: 'Act', text: 'The current task reads the map and sets a velocity.' }
-	];
 
 	const angles = `fX = camera_data.img_width / (
     <i>2.0</i> * math.tan(math.radians(FOV_H / <i>2.0</i>))
@@ -50,12 +43,13 @@ REMAP_CLASSES = {
 </script>
 
 <ProjectHead
-	blob={{ shape: 'square', tone: 'amber', big: ['13'], small: 'kinds of buoy' }}
+	blob={badges.roboboat}
 	title="RoboBoat"
 	description="The buoy detection and mapping code I wrote for the MHS Seals RoboBoat team, with a demo you can drive around."
 	links={[
 		{ href: 'https://github.com/MHSeals/mhsboat_ctrl', label: 'Boat software' },
-		{ href: 'https://github.com/MHSeals/buoy_model', label: 'Buoy model' }
+		{ href: 'https://github.com/MHSeals/buoy_model', label: 'Buoy model' },
+		{ href: 'https://mhsroboboat.com', label: 'Team website' }
 	]}
 >
 	<p
@@ -63,9 +57,13 @@ REMAP_CLASSES = {
 		course of buoys.</p
 	>
 	<p
-		>In high school I led software for <a href="https://github.com/MHSeals">MHS Seals</a> and wrote most
+		>In high school I led software for <a href="https://mhsroboboat.com">MHS Seals</a> and wrote most
 		of the perception code, which is how our boat finds the buoys, works out where they are, and remembers
 		them while it drives.</p
+	>
+	<p
+		>I’m now on <a href="https://github.com/RoboSub-UTD">Galaxsea</a>, the RoboBoat team in UTD
+		RoboSub, where I work on computer vision.</p
 	>
 </ProjectHead>
 
@@ -73,37 +71,148 @@ REMAP_CLASSES = {
 	<p
 		>Place some buoys and goals and press Navigate. The boat starts with an empty map, so it replans
 		its route each time the camera and LiDAR find something new, including anything you drop in
-		front of it on the way.</p
+		front of it on the way. It’s a simplified version made for the browser, and not the software
+		that runs on the real boat.</p
 	>
 	{#snippet figure()}
 		<BoatCourse />
 	{/snippet}
 </Topic>
 
-<Topic tone="sky" title="How it works" wide>
+<Topic tone="wine" title="On the water" wide>
 	<p
-		>This is the pipeline from the 2025 boat, which runs on ROS 2 Humble. I wrote the detection
-		model, the matching, the map, and most of the task code, while my teammates did most of the
-		clustering, navigation, and controls.</p
+		>These are the boats that MHS Seals took to RoboBoat from 2024 to 2026. The cylinder on each one
+		is the LiDAR, which measures how far away everything around it is.</p
 	>
 	{#snippet figure()}
-		<Flow {steps} />
+		<!-- The clips have no sound, so there is nothing to caption. -->
+		<div class="years">
+			<div>
+				<h3>2024</h3>
+				<p>At the competition, and in a pool test that summer.</p>
+				<img
+					src="/images/roboboat-2024.webp"
+					{@attach develop}
+					alt="A black catamaran with “RoboBoat” painted on its side, a clear box of electronics, and a LiDAR at the front"
+					width="960"
+					height="540"
+					loading="lazy"
+				/>
+				<!-- svelte-ignore a11y_media_has_caption -->
+				<video
+					src="/video/pool-test.mp4"
+					poster="/video/pool-test.webp"
+					aria-label="The 2024 boat drives across a swimming pool and turns at the far end."
+					width="640"
+					height="360"
+					preload="none"
+					muted
+					loop
+					playsinline
+					controls
+					{@attach onView}
+				></video>
+			</div>
+			<div>
+				<h3>2025</h3>
+				<p
+					>On the course, and at <a href="https://mhsroboboat.com/blog/2025-breakdown/"
+						>the launch</a
+					>.</p
+				>
+				<img
+					src="/images/roboboat-2025.webp"
+					{@attach develop}
+					alt="A black catamaran with “Martin Seals” painted on its side, passing a tall red marker on calm water"
+					width="960"
+					height="540"
+					loading="lazy"
+				/>
+				<img
+					src="/images/roboboat-launch.webp"
+					{@attach develop}
+					alt="Three people launching the 2025 boat at the edge of the water, with the course’s buoys behind it"
+					width="960"
+					height="540"
+					loading="lazy"
+				/>
+			</div>
+			<div>
+				<h3>2026</h3>
+				<p>Up close, and passing through a gate.</p>
+				<img
+					src="/images/roboboat-2026.webp"
+					{@attach develop}
+					alt="A black catamaran with a white box of electronics, a LiDAR on a post, and two silver tubes at the front"
+					width="960"
+					height="540"
+					loading="lazy"
+				/>
+				<!-- svelte-ignore a11y_media_has_caption -->
+				<video
+					src="/video/roboboat-2026.mp4"
+					poster="/video/roboboat-2026.webp"
+					aria-label="The 2026 boat drives between a red and a green marker, turns near a red buoy, and crosses open water."
+					width="960"
+					height="540"
+					preload="none"
+					muted
+					loop
+					playsinline
+					controls
+					{@attach onView}
+				></video>
+			</div>
+		</div>
+	{/snippet}
+</Topic>
+
+<Topic tone="sky" title="How it works" wide>
+	<p
+		>This is the pipeline from the 2025 boat, which runs on ROS 2 Humble with a Velodyne VLP-16
+		LiDAR, a stereo camera, and an IMU. I wrote the detection model, the matching, the map, and most
+		of the task code, while my teammates did most of the clustering, navigation, and controls.</p
+	>
+	{#snippet figure()}
+		<Perception />
 	{/snippet}
 </Topic>
 
 <Topic tone="red" title="The buoy model">
 	<p
-		>The boat has to recognize a buoy before it can steer around it, so I trained a YOLO11 model on
-		13 classes, and it reached 96% precision and 94% recall. It’s open source so that other RoboBoat
-		teams can use it, including <a href="https://github.com/RoboSub-UTD">UT Dallas</a>.</p
+		>The boat has to recognize a buoy before it can steer around it, so we collected and labeled
+		more than 18,000 images. I used them to train YOLO11s on 13 classes, starting from its
+		pretrained weights, and it reached 96% precision, 94% recall, and a mAP50 of 96% on the
+		validation images.</p
 	>
 	<p
 		>Distant buoys are only a few pixels wide and look almost identical to the racquetballs that
 		were also in the dataset, so I relabeled the racquetballs as buoys to improve detection at long
 		range.</p
 	>
+	<p
+		>The model is open source so that other teams can use it, including Galaxsea. Sharing our data
+		was also part of why we won the <a href="https://mhsroboboat.com/blog/2025-breakdown/"
+			>Data and Discovery award</a
+		> in 2025.</p
+	>
 	{#snippet figure()}
 		<Code label="train.py" html={remap} />
+		<!-- Without sound, so there is nothing to caption. -->
+		<!-- svelte-ignore a11y_media_has_caption -->
+		<video
+			src="/video/buoy-tracking.mp4"
+			poster="/video/buoy-tracking.webp"
+			aria-label="The boat’s own camera, with a box and a trail around each buoy the model is tracking. The boat drives toward the green one until it runs into it."
+			width="944"
+			height="528"
+			preload="none"
+			muted
+			loop
+			playsinline
+			controls
+			{@attach onView}
+		></video>
 	{/snippet}
 </Topic>
 
@@ -136,3 +245,42 @@ REMAP_CLASSES = {
 		<Code label="sensors.py" html={remember} />
 	{/snippet}
 </Topic>
+
+<style>
+	img,
+	video {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		border-radius: 28px;
+	}
+
+	/* A column for each year, with everything in it the same size. */
+	.years {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 40px clamp(14px, 1.6vw, 24px);
+	}
+
+	.years > div {
+		display: grid;
+		grid-template-rows: auto 1fr;
+		gap: 14px;
+	}
+
+	.years h3 {
+		margin-bottom: -8px;
+	}
+
+	.years p {
+		font-size: var(--small-text);
+	}
+
+	@media (max-width: 860px) {
+		.years {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

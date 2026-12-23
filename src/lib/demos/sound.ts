@@ -1,3 +1,5 @@
+import { CRUISE } from './course';
+
 /**
  * Sound effects. Nothing is downloaded until somebody turns them on. Files that only differ by a number, like
  * quack-1.mp3 and quack-2.mp3, take turns.
@@ -150,7 +152,7 @@ export class Sound {
 	hum(speed: number) {
 		if (!this.motor || !this.context) return;
 		const now = this.context.currentTime;
-		this.motor.gain.gain.setTargetAtTime(Math.min(1, speed / 2.7) * 0.12, now, 0.15);
+		this.motor.gain.gain.setTargetAtTime(Math.min(1, speed / CRUISE) * 0.12, now, 0.15);
 		this.motor.source.playbackRate.setTargetAtTime(0.8 + speed * 0.14, now, 0.15);
 	}
 

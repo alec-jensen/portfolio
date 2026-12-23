@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Change from '$lib/components/Change.svelte';
+	import { settled } from '$lib/pages';
 	import { still } from '$lib/motion';
 	import { listen } from './audio.svelte';
 	import { LEAVES, Town, dice, type Happening, type Person, type Tower } from './beacon';
@@ -72,7 +73,7 @@
 			truck:
 				'The SOS says where they are and what kind of emergency it is, so the crew knows where to go.',
 			there:
-				'The SOS got through with every tower down. The yellow lines show where people carried it, and the dots show where it was passed on.',
+				'The SOS got to the firehouse from phone to phone, without a single tower. The yellow lines show where people carried it, and the dots show where it was passed on.',
 			free: 'Their phone will pass it to the people around them until it reaches the firehouse or a tower that works.'
 		}[part]
 	);
@@ -353,6 +354,9 @@
 		const load = async () => {
 			if (loading) return;
 			loading = true;
+			// Building it stops everything else for a moment, so not while the page is still arriving.
+			await settled();
+			if (gone) return;
 			try {
 				[{ TownView: View }] = await Promise.all([import('./town'), document.fonts.ready]);
 				if (gone) return;
@@ -396,7 +400,8 @@
 			cancelAnimationFrame(frame);
 			ahead.disconnect();
 			hush();
-			view?.destroy();
+			const last = view;
+			settled().then(() => last?.destroy());
 			clearTimeout(first);
 			size.disconnect();
 			sight.disconnect();

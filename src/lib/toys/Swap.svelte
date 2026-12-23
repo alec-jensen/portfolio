@@ -6,7 +6,7 @@
 	import { Sound } from '$lib/demos/sound';
 	import SoundButton from '$lib/demos/SoundButton.svelte';
 
-	/** Pick something you use now, and see what could take its place. */
+	/** Pick a service, and see what took its place. */
 	const swaps: {
 		from: string;
 		to: string;
@@ -16,43 +16,31 @@
 		{
 			from: 'Google Drive',
 			to: 'Nextcloud',
-			how: 'Nextcloud syncs your files and also handles calendars and contacts.',
+			how: 'Nextcloud syncs my files and also handles my calendars and contacts.',
 			look: { shape: 'leaf', tone: 'sky' }
 		},
 		{
 			from: 'Google Photos',
 			to: 'Memories',
-			how: 'Memories runs inside Nextcloud, and adding Recognize lets you search by face.',
+			how: 'Memories runs inside Nextcloud, and Recognize lets me search it by face.',
 			look: { shape: 'circle', tone: 'lemon' }
 		},
 		{
 			from: 'Gmail',
 			to: 'mailcow',
-			how: 'mailcow is a full mail server with webmail that runs on your own domain.',
+			how: 'mailcow is a full mail server with webmail, running on my own domain.',
 			look: { shape: 'drop', tone: 'red' }
-		},
-		{
-			from: 'A VPN service',
-			to: 'NetBird',
-			how: 'NetBird lets you reach your own apps from anywhere without making them public.',
-			look: { shape: 'arch', tone: 'amber' }
-		},
-		{
-			from: 'A password for each app',
-			to: 'authentik',
-			how: 'authentik is one login for everything you host, with passkeys and 2FA.',
-			look: { shape: 'circle', tone: 'amber' }
 		},
 		{
 			from: 'SSH and docker ps',
 			to: 'Portainer',
-			how: 'Portainer shows all of your containers and their logs in one place.',
+			how: 'Portainer shows all of my containers and their logs in one place.',
 			look: { shape: 'square', tone: 'sky' }
 		},
 		{
 			from: 'No monitoring',
 			to: 'Beszel',
-			how: 'Beszel gives you graphs and alerts for all of your machines.',
+			how: 'Beszel gives me graphs, and alerts when something is wrong.',
 			look: { shape: 'dome', tone: 'red' }
 		}
 	];

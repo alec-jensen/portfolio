@@ -1,8 +1,11 @@
 <script lang="ts">
 	import ProjectHead from '$lib/components/ProjectHead.svelte';
+	import { badges } from '$lib/badges';
 	import Topic from '$lib/components/Topic.svelte';
 	import Flow from '$lib/components/Flow.svelte';
 	import Code from '$lib/components/Code.svelte';
+	import Bars from '$lib/components/Bars.svelte';
+	import Machines from '$lib/components/Machines.svelte';
 
 	const up = [
 		{
@@ -64,10 +67,15 @@ delta = {
         <b>continue</b>
     <b>if</b> gid != <i>0</i> <b>and</b> gid <b>not in</b> groups:
         groups.append(gid)`;
+
+	const start = `<b>cd</b> my-ros2-project
+<b>rosman</b> init --distro humble
+<b>rosman</b> topic list
+<b>rosman</b> colcon build`;
 </script>
 
 <ProjectHead
-	blob={{ shape: 'arch', tone: 'sky', big: ['ROS 2'], small: 'in Docker' }}
+	blob={badges.rosman}
 	title="rosman"
 	description="rosman runs any ROS 2 distro in Docker on Linux or Windows, and passes your commands through so it feels like it's installed."
 	links={[{ href: 'https://github.com/alec-jensen/rosman', label: 'Source on GitHub' }]}
@@ -99,9 +107,19 @@ delta = {
 	>
 	<p
 		>On Linux it also talks to the Docker socket directly and skips the YAML parser when the config
-		hasn’t changed, which brought <code>rosman topic list</code> down from about 1.25 seconds to 0.65.</p
+		hasn’t changed, which brought <code>rosman topic list</code> down from about 1.25 seconds to 0.65.
+		After that I left out most of its checks when nothing has changed, which is what the chart compares.</p
 	>
 	{#snippet figure()}
+		<Bars
+			unit="ms"
+			rows={[
+				{ name: 'rosman before', value: 768 },
+				{ name: 'rosman now', value: 600, mine: true },
+				{ name: 'docker exec without rosman', value: 510 }
+			]}
+			note="ros2 topic list in a ROS 2 Humble container that was already running, median of 15 runs. rosman’s own share went from 258 to 90 ms."
+		/>
 		<Code label="exec_env.py" html={capture} />
 	{/snippet}
 </Topic>
@@ -117,16 +135,20 @@ delta = {
 	{/snippet}
 </Topic>
 
-<Topic tone="sky" title="Networking">
+<Topic tone="sky" title="Networking" wide>
 	<p
 		>ROS 2 nodes discover each other over multicast, which Docker Desktop doesn’t handle well, so
 		rosman turns multicast off and generates a CycloneDDS peer list instead. Other computers can be
-		added to that list in <code>rosman.yml</code>.</p
+		added to that list in <code>rosman.yml</code>, so a laptop can talk to the robot on the same
+		network.</p
 	>
 	<p
 		>To check that it works, <code>rosman doctor --network-check</code> starts two containers and sends
 		a message between them.</p
 	>
+	{#snippet figure()}
+		<Machines />
+	{/snippet}
 </Topic>
 
 <Topic tone="lemon" title="Sharing images">
@@ -148,5 +170,20 @@ delta = {
 	>
 	{#snippet figure()}
 		<Code label="lifecycle.py" html={groups} />
+	{/snippet}
+</Topic>
+
+<Topic tone="amber" title="Installing it">
+	<p
+		>There are packages for apt, dnf, and pacman, so it updates along with the rest of your system.
+		On Windows it’s installed from source for now.</p
+	>
+	<p
+		>Docker Desktop needs to be installed there, and usually runs on WSL 2 by itself. You only have
+		to work with WSL directly for graphical apps like RViz and for USB devices. The
+		<a href="https://alec-jensen.github.io/rosman/">documentation</a> has the steps for each system.</p
+	>
+	{#snippet figure()}
+		<Code label="A new project" html={start} />
 	{/snippet}
 </Topic>

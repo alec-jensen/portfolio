@@ -4,7 +4,7 @@
 	import { page } from '$app/state';
 	import { afterNavigate, goto, onNavigate } from '$app/navigation';
 	import font from '$lib/fonts/google-sans-flex.woff2?url';
-	import { travel } from '$lib/pages';
+	import { stockUp, travel } from '$lib/pages';
 	import { arrive, still, unfold } from '$lib/motion';
 	import { onMount, tick } from 'svelte';
 	import Eggs from '$lib/eggs/Eggs.svelte';
@@ -39,9 +39,16 @@
 		settle = reveal();
 	});
 	onMount(() => {
+		// Counts visits, without cookies. It ignores localhost by itself.
+		import('swetrix').then(({ init, trackViews }) => {
+			init('fIgMo1EKZqCg', { apiURL: 'https://analytics.alecj.tk/backend/v1/log' });
+			trackViews();
+		});
 		const loose = snap();
 		where = place();
+		const enough = stockUp();
 		return () => {
+			enough();
 			loose();
 			where?.stop();
 			settle();
@@ -117,6 +124,8 @@
 	<link rel="canonical" href="https://alecj.com{page.url.pathname}" />
 	<meta property="og:site_name" content="Alec Jensen" />
 	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://alecj.com{page.url.pathname}" />
+	<meta property="og:image:alt" content="Alec Jensen" />
 	<meta property="og:image" content="https://alecj.com/og.png" />
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
@@ -335,6 +344,11 @@
 		color: var(--ink);
 		font: inherit;
 		font-size: 16px;
+	}
+
+	/* Easier to tap, without moving anything. */
+	li a {
+		padding-block: 0.4em;
 	}
 
 	.small a {

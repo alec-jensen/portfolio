@@ -5,31 +5,32 @@
 
 <svelte:head>
 	<title>Accessibility · Alec Jensen</title>
-	<meta name="description" content="Accessibility statement for Alec Jensen Development" />
+	<meta name="description" content="Accessibility statement for alecj.com" />
 </svelte:head>
 
 <Policy mark="Aa" shape="circle" tone="lemon" toy="size">
 	<div class="top">
 		<h1>Accessibility Statement</h1>
-		<p class="updated">Last updated: October 20, 2025</p>
+		<p class="updated">Last updated: December 22, 2026</p>
 	</div>
 
-	<Panel tone="red" id="our-commitment"
+	<Panel tone="red" id="my-commitment"
 		><div class="clause">
-			<h2>Our commitment</h2>
+			<h2>My commitment</h2>
 			<div>
 				<p>
-					We want everyone to be able to use this website. We aim to meet WCAG 2.2 Level AA across
+					I want everyone to be able to use this website, and I aim to meet WCAG 2.2 Level AA across
 					key pages and features.
 				</p>
 			</div>
 		</div></Panel
 	>
 
-	<Panel tone="sky" id="measures-we-take"
+	<Panel tone="sky" id="what-i-aim-for"
 		><div class="clause">
-			<h2>Measures we take</h2>
+			<h2>What I aim for</h2>
 			<div>
+				<p> These are what I design for. They are goals, and not the result of a formal audit. </p>
 				<ul>
 					<li>Semantic HTML, labels, and landmarks</li>
 					<li>Keyboard operability and visible focus states</li>
@@ -61,7 +62,7 @@
 				<p>
 					If you encounter an accessibility barrier, please email <a href="mailto:alec@alecj.com"
 						>alec@alecj.com</a
-					>. We aim to respond within 10 business days.
+					>. I aim to respond within 10 business days.
 				</p>
 			</div>
 		</div></Panel
@@ -72,7 +73,7 @@
 			<h2>Known issues</h2>
 			<div>
 				<p>
-					If any non‑compliant content is identified, we will document it here along with planned
+					If any non‑compliant content is identified, I will document it here along with planned
 					fixes and timelines.
 				</p>
 			</div>

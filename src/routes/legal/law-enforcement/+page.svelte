@@ -5,105 +5,57 @@
 
 <svelte:head>
 	<title>Law Enforcement Guidelines · Alec Jensen</title>
-	<meta name="description" content="Law enforcement guidelines for Alec Jensen Development" />
+	<meta name="description" content="Law enforcement guidelines for services run by Alec Jensen" />
 </svelte:head>
 
 <Policy mark="#" shape="square" tone="cream">
 	<div class="top">
 		<h1>Law Enforcement Guidelines</h1>
-		<p class="updated">Last updated: October 20, 2025</p>
+		<p class="updated">Last updated: December 22, 2026</p>
 	</div>
 
-	<Panel tone="dark" id="about-our-data"
+	<Panel tone="dark" id="about-the-data"
 		><div class="clause">
-			<h2>About our data</h2>
+			<h2>What there is</h2>
 			<div>
 				<p>
-					We maintain a minimal amount of data. Security telemetry may be processed by our network
-					edge and WAF. Feature data (e.g., custom kidney bot settings) may be stored in our
-					databases as described in our Privacy Policy.
+					I keep very little data. Security logs may be processed by hosting and security providers,
+					and kidney bot’s settings and moderation records are stored in a database. The
+					<a href="/privacy">Privacy Policy</a> lists all of it and how long it is kept.
 				</p>
 			</div>
 		</div></Panel
 	>
 
-	<Panel tone="lemon" id="legal-process-required"
+	<Panel tone="lemon" id="requests"
 		><div class="clause">
-			<h2>Legal process required</h2>
+			<h2>Requests</h2>
 			<div>
 				<p>
-					We require a valid and properly scoped legal process (such as a subpoena, court order, or
-					warrant) to disclose non‑public information. Requests must be issued under applicable law
-					and directed to the correct entity.
+					I require valid legal process, such as a subpoena, court order, or warrant, before I
+					disclose anything that isn’t public. I am based in the United States, so requests from
+					other countries generally have to come through a treaty process.
+				</p>
+				<p>
+					If someone is in immediate danger, explain the emergency, the data you need, and why there
+					isn’t time for the normal process. I will also consider properly served requests to
+					preserve existing records.
+				</p>
+				<p>
+					I notify the people affected unless the law forbids it or I believe in good faith that
+					telling them would put someone at risk.
 				</p>
 			</div>
 		</div></Panel
 	>
 
-	<Panel tone="wine" id="emergency-requests"
-		><div class="clause">
-			<h2>Emergency requests</h2>
-			<div>
-				<p>
-					If there is an imminent risk of serious harm or death, law enforcement may submit an
-					emergency disclosure request. Such requests must explain the nature of the emergency, the
-					specific data requested, and why normal process cannot be obtained in time.
-				</p>
-			</div>
-		</div></Panel
-	>
-
-	<Panel tone="amber" id="notice-to-users"
-		><div class="clause">
-			<h2>Notice to users</h2>
-			<div>
-				<p>
-					Our policy is to notify users of requests for their information unless legally prohibited
-					or where we, in good faith, believe that providing notice would create a risk of harm or
-					is otherwise inappropriate. We may delay notice when prohibited by law and provide notice
-					after the restriction lifts.
-				</p>
-			</div>
-		</div></Panel
-	>
-
-	<Panel tone="red" id="preservation-requests"
-		><div class="clause">
-			<h2>Preservation requests</h2>
-			<div>
-				<p>
-					We will consider properly served preservation requests consistent with applicable law.
-					Preservation does not create new data; we preserve existing records for a limited time
-					pending legal process.
-				</p>
-			</div>
-		</div></Panel
-	>
-
-	<Panel tone="sky" id="jurisdiction"
-		><div class="clause">
-			<h2>Jurisdiction</h2>
-			<div>
-				<p>
-					We are based in the United States. Non‑U.S. requests generally require a Mutual Legal
-					Assistance Treaty (MLAT) process or other applicable international mechanism.
-				</p>
-			</div>
-		</div></Panel
-	>
-
-	<Panel tone="dark" id="contact"
+	<Panel tone="wine" id="contact"
 		><div class="clause">
 			<h2>Contact</h2>
 			<div>
 				<p>
-					Law enforcement should contact: alec@alecj.com. Include official contact details, scope,
-					and relevant legal citations. We may request verification.
-				</p>
-
-				<p>
-					These guidelines are informational and not a commitment to produce any particular records.
-					Refer to our Privacy Policy for additional details on data categories and retention.
+					Email <a href="mailto:alec@alecj.com">alec@alecj.com</a> from an official address with the scope
+					and legal basis of the request. I may ask you to verify it.
 				</p>
 			</div>
 		</div></Panel

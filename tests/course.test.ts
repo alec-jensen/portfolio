@@ -66,6 +66,7 @@ test('every shuffled course can be finished', () => {
 	const home = { x: 2.2, y: 8 };
 	for (let seed = 1; seed <= 150; seed++) {
 		const course = makeCourse(home, random(seed));
+		expect(course.goals, `seed ${seed}`).toHaveLength(4);
 		const buoys = course.buoys.map((b, id) => ({ ...b, id }));
 		const boat = new Boat(home);
 		boat.go();

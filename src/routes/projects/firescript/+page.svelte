@@ -1,8 +1,12 @@
 <script lang="ts">
 	import ProjectHead from '$lib/components/ProjectHead.svelte';
+	import { badges } from '$lib/badges';
 	import Topic from '$lib/components/Topic.svelte';
 	import TopicPair from '$lib/components/TopicPair.svelte';
 	import Code from '$lib/components/Code.svelte';
+	import Stages from '$lib/components/Stages.svelte';
+	import { broken } from '$lib/demos/broken';
+	import Owner from '$lib/demos/Owner.svelte';
 
 	// Everything the compiler says here is what it really says.
 	// The whole program, as it was compiled and run.
@@ -38,15 +42,74 @@ found: Option&lt;<i>int32</i>> = search(primes, <i>13</i>);
     println(<i>"Not found"</i>);
 }`;
 
-	const convert = `apples: <i>int32</i> = <i>3</i>;
-println(<i>"Apples: "</i> + apples);`;
+	// Copied from what the compiler writes for this program at each step, and from the finished .exe.
+	const stages = [
+		{
+			name: 'Source',
+			file: 'lives.fire',
+			text: 'A function that takes away one life. Nothing in it says what should happen at zero.',
+			html: `<b>fn</b> loseLife(lives: <i>uint8</i>) -> <i>uint8</i> {
+    <b>return</b> lives - <i>1u8</i>;
+}`
+		},
+		{
+			name: 'FIR',
+			file: 'lives.fir',
+			text: 'The first form keeps every type and spells out each step, which is where the compiler checks who owns each value.',
+			html: `<b>function</b> @loseLife(lives: <i>uint8</i>) -> <i>uint8</i> {
+  L0:
+    %0 = loadvar.uint8 lives
+    %1 = const.uint8 <i>1</i>
+    %2 = binop <i>"-"</i>, %0, %1
+    <b>ret</b> %2
+}`
+		},
+		{
+			name: 'FLIR',
+			file: 'lives.flir',
+			text: 'The second form is closer to the processor, and this is where the overflow check appears. If it fails, the program jumps to L1 and stops with an error.',
+			html: `<b>func</b> @loseLife(lives: <i>u8</i>) -> <i>u8</i> {
+  L0:
+    %0 = slotload.u8 lives
+    %1 = const.u8 <i>1</i>
+    %2 = ovf_sub.u8 %0, %1
+    <b>br</b> %2, L1, L2
 
-	const converted = `<b>ERROR</b> Cannot implicitly convert
-  'int32' to 'string'; use
-  '(value as string)' for
-  explicit conversion
-> println("Apples: " + apples);
-                     ^`;
+  L1:
+    ...
+    <b>call</b>.void @impl_fs_rt_trap(%3, %4, %5, %6)
+    <b>unreachable</b>
+
+  L2:
+    %7 = sub.u8 %0, %1
+    <b>ret</b> %7
+}`
+		},
+		{
+			name: 'Assembly',
+			file: 'lives.s',
+			text: 'The check subtracts with more room than a uint8 has, then compares the result with its lowest byte. If they differ, the number didn’t fit.',
+			html: `<b>movzx</b> eax, byte ptr [rbp<i>-16</i>]
+<b>movzx</b> ecx, byte ptr [rbp<i>-24</i>]
+<b>sub</b> rax, rcx
+<b>mov</b> rdx, rax
+<b>movzx</b> eax, al
+<b>cmp</b> rax, rdx
+<b>setne</b> al`
+		},
+		{
+			name: 'Machine code',
+			file: 'lives.exe',
+			text: 'firescript’s own assembler turns those instructions into these bytes and writes them into the .exe.',
+			html: `0f b6 45 f0
+0f b6 4d e8
+48 29 c8
+48 89 c2
+0f b6 c0
+48 39 d0
+0f 95 c0`
+		}
+	];
 
 	const lives = `lives: <i>uint8</i> = <i>0u8</i>;
 lives--;`;
@@ -54,20 +117,10 @@ lives--;`;
 	const trapped = `firescript runtime error:
   IntegerOverflow:
   subtraction on uint8`;
-
-	const moved = `a: <i>string</i> = <i>"fire"</i>;
-b: <i>string</i> = <b>move</b> a;
-println(a);`;
-
-	const gone = `<b>ERROR</b> Use-after-move error:
-  variable 'a' was moved,
-  cannot use it here
-> println(a);
-          ^`;
 </script>
 
 <ProjectHead
-	blob={{ shape: 'leaf', tone: 'lemon', big: ['No', 'LLVM'], small: 'or linker' }}
+	blob={badges.firescript}
 	title="firescript"
 	description="Why Alec Jensen, who learned to code with Python, is building firescript, a stricter compiled language, and the decisions that follow from that."
 	links={[
@@ -158,6 +211,17 @@ println(a);`;
 	{/snippet}
 </Topic>
 
+<Topic tone="lemon" title="From source to .exe" wide>
+	<p
+		>The compiler doesn’t go straight to machine code, because some checks are easier while the
+		types are still there and others need to be close to the hardware. This follows one function
+		through every step.</p
+	>
+	{#snippet figure()}
+		<Stages {stages} label="Step of the compiler" />
+	{/snippet}
+</Topic>
+
 <Topic tone="red" title="Explicit over implicit">
 	<p
 		>When a language converts values for you, you can’t see everything a program does by reading it.
@@ -169,8 +233,7 @@ println(a);`;
 		ownership is only given away where the code says <code>move</code>.
 	</p>
 	{#snippet figure()}
-		<Code html={convert} />
-		<Code label="What the compiler says" html={converted} />
+		<Stages stages={broken} label="Programs that don’t compile" />
 	{/snippet}
 </Topic>
 
@@ -181,8 +244,9 @@ println(a);`;
 		gives you the largest number that fits, and the program carries on with it.</p
 	>
 	<p>
-		There is no undefined behavior anywhere in the language, and if you do want numbers to wrap
-		around, there are separate functions that say so by name.
+		The rules of the language say what every operation does, with no undefined behavior like C has.
+		That’s a promise about the language, and the compiler can still have bugs. If you do want
+		numbers to wrap around, there are separate functions that say so by name.
 	</p>
 	{#snippet figure()}
 		<Code html={lives} />
@@ -201,21 +265,26 @@ println(a);`;
 		class.
 	</p>
 	{#snippet figure()}
-		<Code html={moved} />
-		<Code label="What the compiler says" html={gone} />
+		<Owner />
 	{/snippet}
 </Topic>
 
 <TopicPair>
 	<Topic tone="amber" title="No outside tools">
 		<p
-			>I want firescript to work without installing anything else, so it has its own assembler and
+			>I want firescript to work without a C compiler or a linker, so it has its own assembler and
 			writes the .exe itself. Most new languages use LLVM or generate C instead, which means you
-			also need a C compiler or a linker.</p
+			also need those tools.</p
 		>
 		<p>
-			The runtime is already written in firescript, and the goal is for the compiler to be too,
-			which will leave the whole toolchain built with the language itself.
+			firescript is still in development, so the compiler is written in Python and only makes
+			programs for 64-bit Windows. The runtime is already written in firescript, and the goal is for
+			the compiler to be too. More than 600 small firescript programs test it, including many that
+			have to be rejected.
+		</p>
+		<p>
+			The binary search above compiles in about a quarter of a second on my computer, and the .exe
+			runs by itself, using nothing but the <code>kernel32.dll</code> that comes with Windows.
 		</p>
 	</Topic>
 

@@ -2,11 +2,13 @@
 	import { slug } from '$lib/slug';
 	import Panel from '$lib/components/Panel.svelte';
 	import Blob, { type BlobProps } from '$lib/components/Blob.svelte';
+	import { badges } from '$lib/badges';
 
 	const main: {
-		tone: 'red' | 'sky' | 'wine' | 'amber' | 'lemon';
+		tone: 'red' | 'sky' | 'wine' | 'amber' | 'lemon' | 'dark';
 		href: string;
 		name: string;
+		kind: string;
 		text: string;
 		blob: BlobProps;
 	}[] = [
@@ -14,50 +16,57 @@
 			tone: 'red',
 			href: '/projects/firescript',
 			name: 'firescript',
+			kind: 'Programming language',
 			text: 'A compiled language for people who like Python but wish it were stricter.',
-			blob: { shape: 'leaf', tone: 'lemon', big: ['No', 'LLVM'] }
+			blob: badges.firescript
 		},
 		{
 			tone: 'sky',
 			href: '/projects/roboboat',
 			name: 'RoboBoat',
+			kind: 'Robotics',
 			text: 'Buoy detection and mapping for an autonomous boat, with an interactive demo.',
-			blob: { shape: 'circle', tone: 'red', big: ['9th'], small: 'of 27' }
-		},
-		{
-			tone: 'wine',
-			href: '/projects/rosman',
-			name: 'rosman',
-			text: 'A tool that runs any ROS 2 release in Docker on Linux or Windows.',
-			blob: { shape: 'arch', tone: 'sky', big: ['ROS 2'] }
-		},
-		{
-			tone: 'amber',
-			href: '/projects/homelab',
-			name: 'Homelab',
-			text: 'A guide to the self-hosted apps I’d recommend and how to get started.',
-			blob: { shape: 'pill', tone: 'red', big: ['Self', 'hosted'] }
-		},
-		{
-			tone: 'red',
-			href: '/projects/kidney-bot',
-			name: 'kidney bot',
-			text: 'A Discord bot for moderation and music that can detect raids and scammers.',
-			blob: { shape: 'pill', tone: 'amber', big: ['Discord'] }
+			blob: badges.roboboat
 		},
 		{
 			tone: 'sky',
 			href: '/projects/sofar',
 			name: 'sofar',
+			kind: 'Web app',
 			text: 'A budgeting app that matches reimbursements to the original expense.',
-			blob: { shape: 'drop', tone: 'lemon', big: ['Paid', 'back'] }
+			blob: badges.sofar
+		},
+		{
+			tone: 'wine',
+			href: '/projects/rosman',
+			name: 'rosman',
+			kind: 'Developer tool',
+			text: 'A tool that runs any ROS 2 release in Docker on Linux or Windows.',
+			blob: badges.rosman
+		},
+		{
+			tone: 'dark',
+			href: '/projects/kidney-bot',
+			name: 'kidney bot',
+			kind: 'Discord bot',
+			text: 'A Discord bot for moderation and music that can detect raids and scammers.',
+			blob: badges['kidney-bot']
+		},
+		{
+			tone: 'amber',
+			href: '/projects/homelab',
+			name: 'Homelab',
+			kind: 'Self-hosting',
+			text: 'The self-hosted apps I use for my files, photos, and email.',
+			blob: badges.homelab
 		},
 		{
 			tone: 'lemon',
 			href: '/projects/hackathons',
 			name: 'Hackathons',
+			kind: 'Team projects',
 			text: 'Four team projects, including a Bluetooth mesh network for emergencies.',
-			blob: { shape: 'drop', tone: 'wine', big: ['1st'], small: 'HackMHS7' }
+			blob: badges.hackathons
 		}
 	];
 
@@ -99,9 +108,10 @@
 </div>
 
 <div class="pair main">
-	{#each main as { tone, href, name, text, blob } (name)}
+	{#each main as { tone, href, name, kind, text, blob } (name)}
 		<a {href} id={slug(name)}>
 			<Panel {tone}>
+				<p class="kind">{kind}</p>
 				<h2>{name}</h2>
 				<p>{text}</p>
 				<div class="fact"><Blob {...blob} /></div>
@@ -155,6 +165,13 @@
 		display: grid;
 		text-decoration: none;
 		min-width: 0;
+	}
+
+	.main .kind {
+		margin-bottom: 0.7em;
+		font-size: var(--small-text);
+		font-weight: 650;
+		opacity: 0.8;
 	}
 
 	.main a > :global(section) {

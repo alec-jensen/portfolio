@@ -10,6 +10,8 @@ const moves: Record<string, Move> = {
 	'main section:not(.hero)': [
 		[
 			{ opacity: 0, translate: '0 90px', scale: '0.94' },
+			// Easy to read well before it has stopped moving.
+			{ opacity: 1, offset: 0.3 },
 			{ opacity: 1, translate: '0 0', scale: '1' }
 		],
 		600,

@@ -5,17 +5,17 @@
 
 <svelte:head>
 	<title>Security Policy · Alec Jensen</title>
-	<meta name="description" content="Alec Jensen Development Security Policy" />
+	<meta name="description" content="Security policy for the services Alec Jensen runs" />
 </svelte:head>
 
 <Policy mark="***" shape="square" tone="amber" toy="decode">
 	<div class="top">
-		<h1>Alec Jensen Development Security Policy</h1>
+		<h1>Security Policy</h1>
 
 		<p>
-			Alec Jensen Development takes the security and integrity of its applications, networks, and
-			user data extremely seriously. This policy governs how we protect our Services and outlines
-			the requirements for security researchers engaging in good-faith testing.
+			I run these services on my own and take their security seriously. This policy covers what you
+			can test, how to report a problem, and the requirements for security researchers engaging in
+			good-faith testing.
 		</p>
 	</div>
 
@@ -25,17 +25,15 @@
 			<h2>Scope and Covered Assets</h2>
 			<div>
 				<p>
-					This policy applies to all public-facing services, applications, APIs, and network
-					infrastructure directly owned and operated by Alec Jensen Development. Assets are
-					considered <strong>In Scope</strong>
-					if they handle user data, facilitate user interaction, or process financial transactions. This
-					includes, but is not limited to, those hosted under the domains <em>alecj.com</em>,
-					<em>alecj.tk</em>, <em>3ln.me</em>, and <em>jensenphoto.net</em>.
+					<strong>In scope:</strong> websites and APIs that I run on <em>alecj.com</em>,
+					<em>alecj.tk</em>,
+					<em>3ln.me</em>, <em>jensenphoto.net</em>, and their subdomains, and the kidney bot
+					Discord bot.
 				</p>
 				<p>
-					Any assets not explicitly listed, or that are third-party services integrated but not
-					directly managed by Alec Jensen Development (e.g., social media pages, external payment
-					processors), are considered <strong>Out of Scope</strong> unless otherwise directed.
+					<strong>Out of scope:</strong> everything else, including IP addresses on their own, the networks
+					and hosting providers behind these sites, and services run by other companies, such as Discord,
+					social media, and payment processors. If you’re not sure, ask me first.
 				</p>
 			</div>
 		</div></Panel
@@ -47,8 +45,8 @@
 			<h2>Vulnerability Reporting Process</h2>
 			<div>
 				<p>
-					We appreciate the efforts of security researchers in improving the security of our
-					Services. Please follow these guidelines for responsible disclosure:
+					I appreciate the efforts of security researchers in improving the security of my Services.
+					Please follow these guidelines for responsible disclosure:
 				</p>
 				<ul>
 					<li>
@@ -70,9 +68,9 @@
 						</ul>
 					</li>
 					<li>
-						<strong>Non-Disclosure:</strong> Researchers must keep all details of the vulnerability confidential.
-						Please avoid sharing information publicly on blogs, forums, or social media until we have
-						confirmed the issue is resolved.
+						<strong>Non-Disclosure:</strong> Please keep the details private until the problem is fixed
+						or 90 days have passed since your report, whichever comes first. After that you’re free to
+						write about it.
 					</li>
 				</ul>
 			</div>
@@ -84,7 +82,7 @@
 		><div class="clause">
 			<h2>Response and Remediation Timelines</h2>
 			<div>
-				<p>We strive to respond promptly to all reports that comply with this policy:</p>
+				<p>Because I handle reports by myself, these are goals and not guarantees:</p>
 				<ul>
 					<li><strong>Acknowledgement:</strong> Within 5 business days of receipt.</li>
 					<li>
@@ -121,7 +119,7 @@
 					</li>
 					<li>
 						<em>Absolutely no social engineering, phishing, or physical security attacks</em> against
-						any personnel or infrastructure.
+						any person or infrastructure.
 					</li>
 					<li>Limit testing to the minimum necessary to prove the vulnerability's existence.</li>
 				</ul>
@@ -136,8 +134,9 @@
 			<div>
 				<p>
 					If you make a good faith effort to comply with this policy during your security research,
-					we agree not to pursue legal action against you or ask law enforcement to investigate you.
-					We consider activities conducted in accordance with this policy to be authorized.
+					I consider that research authorized, and I will not take legal action against you over it
+					or ask law enforcement to investigate it. I can only speak for myself: this doesn’t cover
+					other companies’ systems, and it can’t stop them or anyone else from acting on their own.
 				</p>
 			</div>
 		</div></Panel
@@ -183,13 +182,13 @@
 			<h2>Recognition</h2>
 			<div>
 				<p>
-					We are happy to credit researchers who responsibly report significant, valid, and
-					previously unknown vulnerabilities. Recognition will be provided on our <a
-						href="/acknowledgements">Acknowledgements</a
+					I am happy to credit researchers who responsibly report significant, valid, and previously
+					unknown vulnerabilities. Recognition will be provided on my <a href="/acknowledgements"
+						>Acknowledgements</a
 					> page, with the researcher's permission.
 				</p>
 
-				<p class="updated">Last updated: October 12, 2025</p>
+				<p class="updated">Last updated: December 22, 2026</p>
 			</div>
 		</div></Panel
 	>

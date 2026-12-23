@@ -77,3 +77,28 @@ test('a hidden word works, and is not taken for a page shortcut', async ({ page 
 	await expect(page.getByText('1 of 16 found')).toBeVisible();
 	await expect(page).toHaveURL(/\/$/);
 });
+
+test('a card opens into its page and back, and puts the headings back the way they were', async ({
+	page
+}) => {
+	await page.goto('/projects');
+	await expect(page.locator('[data-waiting]')).not.toHaveCount(0);
+	await page.locator('main a[href="/projects/firescript"]').click();
+	await expect(page.locator('h1')).toHaveText('firescript');
+	await page.goBack();
+	// Every letter has a box of its own while it flies.
+	await expect(page.locator('h1')).toHaveText('Projects');
+	await expect(page.locator('[style*="view-transition-name"]')).toHaveCount(0);
+	await expect(page.locator('#firescript h2')).toHaveText('firescript');
+	// They hang on the document, so anything left over would play again on the next change of page.
+	const left = () =>
+		page.evaluate(
+			() =>
+				document
+					.getAnimations()
+					.filter((a) =>
+						(a.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition')
+					).length
+		);
+	await expect.poll(left).toBe(0);
+});

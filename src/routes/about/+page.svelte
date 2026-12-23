@@ -59,32 +59,13 @@
 	<p> I’m a computer science student at UT Dallas, and I’ve been programming since 2018. </p>
 </div>
 
-<Panel tone="red" id="what-i-do">
-	<div class="split">
-		<h2>What I do</h2>
-		<div>
-			<p
-				>I’ve built <a href="/projects/firescript">a programming language</a>,
-				<a href="/projects/rosman">a tool for running ROS</a>,
-				<a href="/projects/sofar">a budgeting app</a>,
-				<a href="/projects/kidney-bot">a Discord bot</a>, and perception code for
-				<a href="/projects/roboboat">autonomous boats</a>.</p
-			>
-			<p
-				>I’m also interested in self-hosting, and I wrote <a href="/projects/homelab">a guide</a> to the
-				apps I’d recommend.</p
-			>
-		</div>
-	</div>
-</Panel>
-
 <div class="pair two">
 	<Panel tone="sky" id="school-and-work">
 		<h2>School and work</h2>
 		<p
 			>At UT Dallas I work on computer vision for <a href="https://github.com/RoboSub-UTD"
 				>Galaxsea</a
-			>, the university’s RoboBoat team.</p
+			>, the RoboBoat team in UTD RoboSub.</p
 		>
 		<p
 			>I also work part time at Point of Rental Software, where I build internal tools for the
@@ -101,11 +82,31 @@
 			and <a href="/projects/firescript">a compiler</a>.</p
 		>
 		<p
-			>In high school I led software for the <a href="https://github.com/MHSeals">MHS Seals</a> RoboBoat
-			team and was president of the computer science club, where I organized the school’s hackathon.</p
+			>In high school I led software for the <a href="https://mhsroboboat.com">MHS Seals</a> RoboBoat
+			team, the only high school team in the competition, and was president of the computer science club,
+			where I organized HackMHS8, the school’s 2026 hackathon.</p
 		>
 	</Panel>
 </div>
+
+<Panel tone="red" id="what-i-do">
+	<div class="split">
+		<h2>What I do</h2>
+		<div>
+			<p
+				>I’ve built <a href="/projects/firescript">a programming language</a>,
+				<a href="/projects/rosman">a tool for running ROS</a>,
+				<a href="/projects/sofar">a budgeting app</a>,
+				<a href="/projects/kidney-bot">a Discord bot</a>, and perception code for
+				<a href="/projects/roboboat">autonomous boats</a>.</p
+			>
+			<p
+				>I also self-host <a href="/projects/homelab">a lot of the apps I use</a>, including my
+				email and photos.</p
+			>
+		</div>
+	</div>
+</Panel>
 
 <Panel tone="wine" id="tools">
 	<div class="split">

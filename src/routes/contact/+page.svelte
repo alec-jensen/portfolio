@@ -20,9 +20,9 @@
 		['Email', 'alec@alecj.com', 'mailto:alec@alecj.com'],
 		['GitHub', 'alec-jensen', 'https://github.com/alec-jensen'],
 		['LinkedIn', 'alecjensen08', 'https://www.linkedin.com/in/alecjensen08/'],
+		['Devpost', 'alec-jensen', 'https://devpost.com/alec-jensen'],
 		['YouTube', '@alec.j', 'https://youtube.com/@alec.j'],
-		['Instagram', 'alec.j.is.a.nerd', 'https://www.instagram.com/alec.j.is.a.nerd/'],
-		['Devpost', 'alec-jensen', 'https://devpost.com/alec-jensen']
+		['Instagram', 'alec.j.is.a.nerd', 'https://www.instagram.com/alec.j.is.a.nerd/']
 	];
 </script>
 

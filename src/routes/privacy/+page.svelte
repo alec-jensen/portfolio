@@ -5,12 +5,12 @@
 
 <svelte:head>
 	<title>Privacy Policy · Alec Jensen</title>
-	<meta name="description" content="Privacy Policy for Alec Jensen Development" />
+	<meta name="description" content="Privacy policy for the services Alec Jensen runs" />
 </svelte:head>
 
 <Policy mark="•••" shape="pill" tone="sky" toy="redact">
 	<div class="top">
-		<h1>Alec Jensen Development Privacy Policy</h1>
+		<h1>Privacy Policy</h1>
 
 		<!-- Introduction and Scope -->
 		<p>
@@ -57,9 +57,9 @@
 					</li>
 					<li>
 						Where data lives: Services and self‑hosted analytics run on infrastructure located in
-						the United States. All traffic is routed through a web application firewall (WAF) on a
-						cloud VPS, where some security telemetry may be stored. Some application data is stored
-						in cloud databases (for example, kidney bot data is stored in a MongoDB database).
+						the United States. Traffic passes through security systems that filter attacks, where
+						some security data may be stored. Some application data is stored in databases (for
+						example, kidney bot data is stored in a MongoDB database).
 					</li>
 					<li>Why: keep the site secure and improve content/UX.</li>
 					<li>
@@ -86,11 +86,12 @@
 			<h2>What I Collect and Why</h2>
 			<div>
 				<p>
-					I specifically aim to collect zero Personally Identifiable Information (PII) for
-					operational and analytical purposes. The data collected falls into two categories:
+					I collect as little personal information as I can. Analytics are not used to identify you,
+					but security logs include IP addresses and kidney bot stores Discord IDs, and both can
+					count as personal information. The data collected falls into these categories:
 				</p>
 
-				<h3>1. Non-PII Usage Data (Analytics)</h3>
+				<h3>1. Usage Data (Analytics)</h3>
 				<ul>
 					<li>
 						To understand traffic patterns and improve the user experience across the Services, I
@@ -108,9 +109,10 @@
 					</li>
 					<li>
 						Crucially, this system is configured to avoid cross-site tracking and does not use
-						third-party trackers or advertising identifiers. It does not process IP addresses or
-						device IDs to personally identify you, it does not set analytics cookies, and it is not
-						used for profiling or marketing.
+						third-party trackers or advertising identifiers. To count a visit and work out its
+						country, it receives your IP address and browser type and turns them into a
+						random-looking code that is deleted within a day. The IP address itself is not stored.
+						It does not set analytics cookies, and it is not used for profiling or marketing.
 					</li>
 				</ul>
 
@@ -118,10 +120,9 @@
 				<ul>
 					<li>
 						To protect the integrity and security of the network and to prevent malicious activity
-						(like DoS attacks or unauthorized access), server logs and security systems (CrowdSec
-						WAF) temporarily process basic network information. All inbound traffic is routed
-						through a WAF running on a cloud VPS; certain security telemetry (for example, block
-						lists and counters) may be stored on that VPS.
+						(like DoS attacks or unauthorized access), server logs and security systems temporarily
+						process basic network information. Certain security data (for example, block lists and
+						counters) may be stored by those systems.
 					</li>
 					<li>
 						This data includes IP addresses, request headers, and timestamps. IP addresses are
@@ -142,35 +143,12 @@
 					</li>
 				</ul>
 
-				<h3>Traffic routing and security infrastructure</h3>
+				<h3>Hosting and security providers</h3>
 				<p>
-					To help protect the website, its content, and users, all incoming web traffic to the site
-					is routed through a secure Virtual Private Server (VPS) operated via Oracle Cloud which
-					functions as a Web Application Firewall (WAF). This means that HTTP/HTTPS requests pass
-					first through this server, where certain security checks (for example, known attack
-					patterns, bot traffic, and request anomalies) may be filtered before being forwarded to
-					the origin server.
-				</p>
-				<p>
-					For transport security and inspection, TLS may be terminated on this VPS — in other words,
-					requests are decrypted on this VPS and then securely routed to their respective origin
-					servers via a private VPN tunnel. End-to-end protections and least-privilege access
-					controls are maintained on the internal network.
-				</p>
-				<p>
-					This routing is done to improve the safety, availability, and integrity of the site and
-					service. It is not used to sell, disclose, or otherwise share identifiable user data
-					except as described elsewhere in this policy.
-				</p>
-				<p>
-					Because this process involves handling minimal connection metadata (for example, IP
-					address, request headers, and timestamps), such metadata may be temporarily processed by
-					the VPS/WAF infrastructure. This information is handled the same way as Security and
-					Server Log Data described above.
-				</p>
-				<p>
-					Role of provider: The VPS/WAF provider (Oracle Cloud) acts as my processor under my
-					instructions; I remain the data controller for this processing.
+					Requests may pass through hosting and security providers before they reach a Service.
+					These providers process your IP address, request headers, and timestamps to deliver the
+					site and to filter attacks and bot traffic. That information is handled the same way as
+					the Security and Server Log Data described above.
 				</p>
 
 				<h3>3. Contact Information</h3>
@@ -192,9 +170,10 @@
 						kidney bot (Discord): When enabled by a server admin, the bot may submit message text to
 						Google's Perspective API to score for potentially harmful content (e.g., toxicity). If a
 						score exceeds a configured threshold, the bot may delete the message and optionally
-						record an audit log. To operate moderation and audits, we may store Discord IDs (user,
+						record an audit log. To operate moderation and audits, I may store Discord IDs (user,
 						message, channel, server), timestamps, relevant category scores, and the moderation
-						decision. We strive to minimize retention.
+						decision. There is no fixed period for this: records are kept while the server uses the
+						bot or needs them for moderation, and the administrators can ask me to delete them.
 					</li>
 					<li>
 						This data is used only to provide the relevant feature and is not used for advertising
@@ -210,7 +189,11 @@
 			<h2>What I do not do</h2>
 			<div>
 				<ul>
-					<li>No selling or sharing of personal information.</li>
+					<li
+						>No selling of personal information, and no sharing of it except as described under <a
+							href="#data-sharing-and-disclosure">Data Sharing and Disclosure</a
+						>.</li
+					>
 					<li>No user profiling or behavioral advertising.</li>
 					<li>No session replay, heatmaps, or fingerprinting.</li>
 					<li>No third‑party analytics or cross‑site tracking.</li>
@@ -253,8 +236,7 @@
 			<div>
 				<ul>
 					<li>
-						To operate, maintain, and improve the functionality of the Services (using Non-PII Usage
-						Data).
+						To operate, maintain, and improve the functionality of the Services (using Usage Data).
 					</li>
 					<li>To respond to your inquiries and provide user support.</li>
 					<li>
@@ -279,16 +261,15 @@
 					subject to appropriate contractual safeguards:
 				</p>
 				<ul>
-					<li>Hosting and Infrastructure Providers: To keep the Services running.</li>
+					<li
+						>Hosting and security providers (for example, Cloudflare): They deliver and protect the
+						Services, and process connection data such as your IP address to do so.</li
+					>
 					<li>
-						Cloud infrastructure provider (Oracle Cloud): Provides the VPS/WAF used to route and
-						filter traffic; acts as my processor under instructions and may process minimal
-						connection metadata for security.
+						Threat‑intelligence lists: IP addresses identified as malicious may be reported to
+						public databases of abusive addresses.
 					</li>
-					<li>
-						Security Services (e.g., CrowdSec): To identify and mitigate security threats on my
-						network.
-					</li>
+
 					<li>
 						Analytics (self‑hosted): Analytics run on my own infrastructure. No analytics data is
 						shared with third parties, used for advertising, or combined with data from other
@@ -301,7 +282,9 @@
 					<li>
 						AI moderation provider (Google Perspective API): When a Discord server enables AI
 						filtering for kidney bot, message text may be sent to Perspective for scoring, subject
-						to Google's terms and privacy notices. Only what is necessary for scoring is sent.
+						to Google's terms and privacy notices. Google is shutting Perspective down after
+						December 31, 2026, and nothing is sent to it after that. Only what is necessary for
+						scoring is sent.
 					</li>
 				</ul>
 				<p>
@@ -323,10 +306,10 @@
 			<div>
 				<p>
 					I keep data only as long as necessary for the purposes outlined above or to comply with
-					legal obligations. Security and WAF telemetry are typically retained for up to 30–90 days
-					unless required longer to investigate suspected abuse. Analytics are aggregated and
-					retained for operational insights without personal identifiers. Contact messages are
-					retained as long as needed to respond and maintain reasonable records.
+					legal obligations. Security data is typically retained for up to 30–90 days unless
+					required longer to investigate suspected abuse. Analytics are aggregated and retained for
+					operational insights without personal identifiers. Contact messages are retained as long
+					as needed to respond and maintain reasonable records.
 				</p>
 			</div>
 		</div></Panel
@@ -350,8 +333,9 @@
 			<div>
 				<ul>
 					<li>
-						Since I do not collect PII for analytics or general site operation, there is no personal
-						data to access, correct, or delete in those systems.
+						Analytics are not meant to identify anyone, and I have no way to look up which visits
+						were yours. For security logs or kidney bot data, contact me with enough detail to find
+						your records.
 					</li>
 					<li>
 						If you have provided contact information (via email or form), you can contact me to
@@ -447,9 +431,9 @@
 			<h2>Global Privacy Control (GPC)</h2>
 			<div>
 				<p>
-					This site honors Global Privacy Control (GPC) signals as an opt‑out of selling or sharing
-					personal information. I do not sell or share personal information; therefore, GPC does not
-					change behavior, but it is recorded as your preference where applicable.
+					Global Privacy Control (GPC) is a signal that asks a site not to sell or share your
+					information. I do not sell personal information or share it for advertising; so there is
+					nothing for the signal to turn off, and I don’t record it.
 				</p>
 			</div>
 		</div></Panel
@@ -498,14 +482,14 @@
 			<h2>International transfers</h2>
 			<div>
 				<p>
-					My servers, VPS/WAF, and self‑hosted analytics are located in the United States. If you
-					access the Services from outside the U.S., your connection will route to U.S.
-					infrastructure to deliver and secure the site. Where I engage service providers to process
-					personal data from the EU/UK, I rely on appropriate safeguards such as Standard
-					Contractual Clauses, where applicable.
+					The Services and self‑hosted analytics are located in the United States. If you access the
+					Services from outside the U.S., your connection will route to U.S. infrastructure to
+					deliver and secure the site. Where I engage service providers to process personal data
+					from the EU/UK, I rely on appropriate safeguards such as Standard Contractual Clauses,
+					where applicable.
 				</p>
 
-				<p class="updated">Last updated: October 20, 2025</p>
+				<p class="updated">Last updated: December 22, 2026</p>
 			</div>
 		</div></Panel
 	>

@@ -228,34 +228,54 @@ export function jostle(buoys: Buoy[], held: Buoy, from: Vec): Buoy[] {
 
 type Random = () => number;
 
-/** The middle of each gate, in order, for a boat that starts on the left. */
+/** How fast it goes on a straight line, in metres a second. */
+export const CRUISE = 2.025;
+
+/** The middle of each gate, in order, for a boat that starts on the left. Each one is a goal. */
 const LAYOUTS: Vec[][] = [
-	// Slalom
+	// A steep zigzag
 	[
-		{ x: 7, y: 5.4 },
-		{ x: 12.6, y: 10.4 },
-		{ x: 18, y: 5.4 },
-		{ x: 23, y: 10.4 }
+		{ x: 10.6, y: 4.6 },
+		{ x: 14.8, y: 11.4 },
+		{ x: 18.9, y: 4.6 },
+		{ x: 22.8, y: 11 }
 	],
-	// Out along one side, back along the other
+	// A spiral that ends in the middle
 	[
-		{ x: 7.6, y: 4.2 },
-		{ x: 15, y: 3.8 },
-		{ x: 22.2, y: 8 },
-		{ x: 15, y: 12.2 },
-		{ x: 7.6, y: 12 }
+		{ x: 19.4, y: 3.6 },
+		{ x: 21.8, y: 11 },
+		{ x: 11.6, y: 12.4 },
+		{ x: 14.6, y: 7.9 }
 	],
-	// A winding channel
+	// A figure eight that crosses its own path
 	[
-		{ x: 6.6, y: 8 },
-		{ x: 11.6, y: 5.4 },
-		{ x: 17, y: 5.8 },
-		{ x: 21.4, y: 11 },
-		{ x: 14.6, y: 12.2 }
+		{ x: 13.4, y: 8 },
+		{ x: 19.6, y: 12 },
+		{ x: 21.6, y: 4.6 },
+		{ x: 8.6, y: 12 }
+	],
+	// All the way out, and back through the middle
+	[
+		{ x: 22, y: 11.4 },
+		{ x: 20.2, y: 4 },
+		{ x: 13.6, y: 7.6 },
+		{ x: 8, y: 3.8 }
+	],
+	// Back and forth between the ends
+	[
+		{ x: 21.6, y: 4.4 },
+		{ x: 14.8, y: 8.2 },
+		{ x: 8.4, y: 12 },
+		{ x: 21.4, y: 12 }
 	]
 ];
+/** Together with the gates. Any more and there is hardly any water left. */
+const CROWD = 17;
 
-/** Red and green gates to steer through one after the other, with something yellow in the way in between. */
+/**
+ * Red and green gates to steer through one after the other. Something yellow sits right in the way between them, and
+ * more of it is scattered over whatever water is left.
+ */
 export function makeCourse(home: Vec, random: Random = Math.random) {
 	for (let attempt = 0; ; attempt++) {
 		const flip = random() < 0.5;
@@ -273,19 +293,24 @@ export function makeCourse(home: Vec, random: Random = Math.random) {
 			buoys.push({ colour: 'red', x: g.x + side.x, y: g.y + side.y });
 			buoys.push({ colour: 'green', x: g.x - side.x, y: g.y - side.y });
 		});
-		gates.slice(1).forEach((g, i) => {
-			const a = gates[i];
+		gates.forEach((g, i) => {
+			const a = gates[i - 1] ?? home;
 			const along = 0.42 + random() * 0.16;
-			const off = (random() - 0.5) * 1.6;
+			const off = (random() - 0.5) * 0.8;
 			const long = dist(a, g);
 			const p = {
 				x: a.x + (g.x - a.x) * along - ((g.y - a.y) / long) * off,
 				y: a.y + (g.y - a.y) * along + ((g.x - a.x) / long) * off
 			};
-			if ([...buoys, ...gates].every((q) => dist(p, q) > 2.5))
+			if (dist(p, home) > 3.2 && [...buoys, ...gates].every((q) => dist(p, q) > 2.3))
 				buoys.push({ colour: 'yellow', ...p });
 		});
-		const goals = gates.slice(1);
+		for (let tries = 0; tries < 60 && buoys.length < CROWD; tries++) {
+			const p = { x: 1.6 + random() * (WORLD.w - 3.2), y: 1.6 + random() * (WORLD.h - 3.2) };
+			if (dist(p, home) > 3.2 && [...buoys, ...gates].every((q) => dist(p, q) > 2.5))
+				buoys.push({ colour: 'yellow', ...p });
+		}
+		const goals = gates;
 		const fine =
 			buoys.every(
 				(b, i) =>
@@ -482,7 +507,8 @@ export class Boat {
 		const turn = wrap(Math.atan2(ahead.y - this.y, ahead.x - this.x) - this.heading);
 		const rate = 2.6;
 		this.heading = wrap(this.heading + Math.max(-rate * dt, Math.min(rate * dt, turn * 6 * dt)));
-		const cruise = 2.7 * Math.max(0.15, Math.cos(turn)) * Math.min(1, 0.35 + dist(this, goal) / 3);
+		const cruise =
+			CRUISE * Math.max(0.15, Math.cos(turn)) * Math.min(1, 0.35 + dist(this, goal) / 3);
 		this.speed += (cruise - this.speed) * (1 - Math.exp(-dt * 2.4));
 		this.x += Math.cos(this.heading) * this.speed * dt;
 		this.y += Math.sin(this.heading) * this.speed * dt;

@@ -11,7 +11,7 @@
 <Policy mark="01" shape="leaf" tone="red" toy="decode">
 	<div class="top">
 		<h1>AI Transparency</h1>
-		<p class="updated">Last updated: October 20, 2025</p>
+		<p class="updated">Last updated: December 22, 2026</p>
 	</div>
 
 	<Panel tone="sky" id="what-is-kidney-bot"
@@ -34,8 +34,11 @@
 				<p>
 					kidney bot only operates in Discord servers where it has been invited and granted the
 					necessary permissions by the server administrators. The AI features must be explicitly
-					enabled by the server administrators. No data is transmitted to external servers without
-					consent.
+					enabled by the server administrators. While they are on, the text of messages in that
+					server may be sent to Google for scoring. This is the administrators’ choice for the whole
+					server, so I ask administrators to tell their members when it is on. If you’re not sure,
+					ask them. The <a href="/privacy#data-sharing-and-disclosure">Privacy Policy</a> covers what
+					is shared.
 				</p>
 			</div>
 		</div></Panel
@@ -45,6 +48,10 @@
 		><div class="clause">
 			<h2>How the AI filtering works</h2>
 			<div>
+				<p>
+					Google is shutting Perspective down after December 31, 2026. I am removing this feature
+					from kidney bot, and it does not work after that date.
+				</p>
 				<ul>
 					<li>
 						Model: Google’s Perspective API may be used to score message text for toxicity and
@@ -63,13 +70,13 @@
 		</div></Panel
 	>
 
-	<Panel tone="wine" id="what-we-store"
+	<Panel tone="wine" id="what-i-store"
 		><div class="clause">
-			<h2>What we store</h2>
+			<h2>What I store</h2>
 			<div>
 				<p>
 					As noted in the Privacy Policy, kidney bot stores data in MongoDB. To operate moderation
-					and provide audit logs, we may store minimal metadata such as:
+					and provide audit logs, I may store minimal metadata such as:
 				</p>
 				<ul>
 					<li>Discord IDs (user, message, channel, and server IDs), timestamps</li>
@@ -78,7 +85,7 @@
 					>
 					<li>Configuration settings for a server (e.g., enabled categories and thresholds)</li>
 				</ul>
-				<p>We strive to minimize retention and avoid storing unnecessary personal data.</p>
+				<p>I try to minimize retention and avoid storing unnecessary personal data.</p>
 			</div>
 		</div></Panel
 	>
@@ -94,7 +101,7 @@
 					</li>
 					<li>Data is not sold or used for advertising or behavioral profiles.</li>
 					<li>
-						Submitted text is used solely for moderation scoring; we do not use it to train our own
+						Submitted text is used solely for moderation scoring; I do not use it to train my own
 						models.
 					</li>
 				</ul>
@@ -125,8 +132,8 @@
 			<div>
 				<p>
 					When enabled, message text submitted for scoring is processed by Google’s Perspective API
-					and is subject to Google’s applicable terms and privacy notices. We send only what’s
-					needed for scoring.
+					and is subject to Google’s applicable terms and privacy notices. Only what’s needed for
+					scoring is sent.
 				</p>
 			</div>
 		</div></Panel
@@ -136,7 +143,11 @@
 		><div class="clause">
 			<h2>Contact</h2>
 			<div>
-				<p>Questions about kidney bot or AI filtering? Email ai@alecjensen.com.</p>
+				<p
+					>Questions about kidney bot or AI filtering? Email <a href="mailto:alec@alecj.com"
+						>alec@alecj.com</a
+					>.</p
+				>
 			</div>
 		</div></Panel
 	>

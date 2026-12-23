@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Change from '$lib/components/Change.svelte';
-	import { arrive, leave } from '$lib/motion';
+	import { settled } from '$lib/pages';
+	import { arrive, leave, still } from '$lib/motion';
 	import { onMount } from 'svelte';
 	import { arrowMove, clamp } from './drag';
 	import {
@@ -292,19 +293,23 @@
 		let visible = false;
 		let loading = false;
 
-		// The middle one of the latest frame times, so that a single hiccup doesn't count but a slow device shows
-		// within a second. The first few frames compile shaders and are left out.
-		let skip = 4;
+		// The middle one of the latest frame times, so that a rough start doesn't count but a slow device shows
+		// within a few seconds. The first frames compile shaders and are left out.
+		let skip = 10;
 		let recent: number[] = [];
 		const judge = (ms: number) => {
 			if (insisted || ms > 1500 || skip-- > 0) return;
 			recent.push(ms);
 			if (recent.length > 40) recent.shift();
 			const middle = (of: number[]) => of.toSorted((a, b) => a - b)[of.length >> 1];
-			const latest = recent.slice(-9);
+			const latest = recent.slice(-24);
 			// Phones that save power run at 30 a second on purpose, so that has to pass.
-			if (latest.length > 4 && middle(latest) > 42) asking = true;
-			else if (recent.length === 40 && middle(recent) > 24 && scene!.lighten()) {
+			if (latest.length === 24 && middle(latest) > 42) {
+				// Fewer pixels may be all it takes.
+				if (!scene!.lighten()) return void (asking = true);
+				recent = [];
+				skip = 10;
+			} else if (recent.length === 40 && middle(recent) > 24 && scene!.lighten()) {
 				recent = [];
 				skip = 4;
 			}
@@ -345,8 +350,17 @@
 			// No graphics card to speak of: ask before downloading anything.
 			const gl = (failIfMajorPerformanceCaveat: boolean) =>
 				document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat });
-			if (!insisted && !gl(true) && gl(false)) return void (asking = true);
+			/** Browsers only allow a few of these at a time, so it goes right back. */
+			const has = (caveat: boolean) => {
+				const context = gl(caveat);
+				context?.getExtension('WEBGL_lose_context')?.loseContext();
+				return !!context;
+			};
+			if (!insisted && !has(true) && has(false)) return void (asking = true);
 			loading = true;
+			// Building it stops everything else for a moment, so not while the page is still arriving.
+			await settled();
+			if (gone) return;
 			try {
 				const [{ CourseScene }, { MapView }] = await Promise.all([
 					import('./scene'),
@@ -365,6 +379,11 @@
 				shuffle();
 				wake();
 				lit = true;
+				// Off it goes, once somebody has had a look at the course.
+				if (!still())
+					setTimeout(() => {
+						if (!gone && !drag && boat.state === 'waiting' && goals.length) boat.go();
+					}, 1400);
 			} catch {
 				failed = true;
 			}
@@ -399,7 +418,8 @@
 			sight.disconnect();
 			size.disconnect();
 			document.removeEventListener('visibilitychange', wake);
-			scene?.destroy();
+			const last = scene;
+			settled().then(() => last?.destroy());
 			quiet();
 			window.removeEventListener('secret', secret);
 		};
@@ -706,9 +726,11 @@
 	}
 
 	.ask {
+		/* Centered without translate, which the way in and out needs. */
 		position: absolute;
-		top: 50%;
-		left: 50%;
+		inset: 0;
+		margin: auto;
+		height: fit-content;
 		z-index: 3;
 		display: grid;
 		justify-items: center;
@@ -719,7 +741,6 @@
 		background: var(--box);
 		color: var(--box-text);
 		text-align: center;
-		translate: -50% -50%;
 
 		h3 {
 			margin: 0;

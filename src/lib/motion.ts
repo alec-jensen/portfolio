@@ -81,6 +81,17 @@ export const develop: Attachment<HTMLImageElement> = (node) => {
 	node.addEventListener('error', show, { once: true });
 };
 
+/** A video that plays while it can be seen. Without motion it waits for a press of the button. */
+export const onView: Attachment<HTMLVideoElement> = (node) => {
+	if (still()) return;
+	const watch = new IntersectionObserver(
+		([e]) => (e.isIntersecting ? node.play().catch(() => {}) : node.pause()),
+		{ threshold: 0.4 }
+	);
+	watch.observe(node);
+	return () => watch.disconnect();
+};
+
 /** For lists: moves what stays to its new place. */
 export const shuffle = (distance: number) => (still() ? 0 : Math.min(500, 220 + distance * 0.6));
 

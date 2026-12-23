@@ -5,6 +5,9 @@
 	import { find } from '$lib/eggs/found.svelte';
 	import { quack } from '$lib/eggs/quack';
 	import RubberDuck from '$lib/eggs/RubberDuck.svelte';
+	import type { DuckView } from '$lib/eggs/duck';
+	import { still } from '$lib/motion';
+	import { settled } from '$lib/pages';
 
 	const LOOKS: Pick<BlobProps, 'shape' | 'tone'>[] = [
 		{ shape: 'drop', tone: 'amber' },
@@ -36,17 +39,44 @@
 	let left = $state(false);
 	let from = { x: 0, y: 0 };
 
+	let canvas = $state<HTMLCanvasElement>();
+	let view: DuckView | undefined;
+	/** The flat duck stays until the real one is there, and for good where there is no WebGL. */
+	let solid = $state(false);
+	$effect(() => {
+		if (!canvas) return;
+		let gone = false;
+		const on = canvas;
+		(async () => {
+			const { DuckView } = await import('$lib/eggs/duck');
+			await settled();
+			if (gone) return;
+			view = new DuckView(on, still());
+			solid = true;
+		})().catch(() => {});
+		return () => {
+			gone = true;
+			view?.destroy();
+			view = undefined;
+		};
+	});
+
 	function look(e: PointerEvent) {
 		if (!pond) return;
 		const r = pond.getBoundingClientRect();
 		const off = e.clientX - (r.left + r.width / 2);
 		if (Math.abs(off) > 30) left = off < 0;
+		view?.watch(
+			off / (innerWidth * 0.4),
+			(e.clientY - (r.top + r.height / 2)) / (innerHeight * 0.45)
+		);
 	}
 
 	function poke(e: MouseEvent) {
 		// Throwing the pond around is not the same as poking the duck.
 		if (Math.hypot(e.clientX - from.x, e.clientY - from.y) > 8 && e.detail) return;
 		hops++;
+		view?.poke();
 		quack();
 		find('lost');
 	}
@@ -105,7 +135,8 @@
 							onpointerdown={(e) => (from = { x: e.clientX, y: e.clientY })}
 							onclick={poke}
 						>
-							<span class={['turn', { left }]}>
+							<canvas bind:this={canvas} class={{ solid }}></canvas>
+							<span class={['turn', { left, solid }]}>
 								{#key hops}<span class={['duck', { hop: hops }]}><RubberDuck /></span>{/key}
 							</span>
 						</button>
@@ -125,6 +156,24 @@
 </section>
 
 <style>
+	canvas {
+		position: absolute;
+		left: -28%;
+		top: -62%;
+		width: 156%;
+		height: 172%;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	canvas.solid {
+		opacity: 1;
+	}
+
+	.turn.solid {
+		visibility: hidden;
+	}
+
 	section {
 		--size: min(29vw, 46svh);
 		min-height: calc(100svh - 90px);

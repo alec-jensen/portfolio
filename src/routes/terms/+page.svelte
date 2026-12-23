@@ -10,7 +10,7 @@
 
 <Policy mark="§" shape="arch" tone="lemon">
 	<div class="top">
-		<h1>Alec Jensen Development Terms of Service</h1>
+		<h1>Terms of Service</h1>
 	</div>
 
 	<!-- Section 1: Scope and Agreement -->
@@ -92,7 +92,7 @@
 							</li>
 							<li>
 								Engaging in social engineering, phishing, or similar attempts to manipulate or
-								deceive other users or Alec J. personnel.
+								deceive other users or me.
 							</li>
 							<li>
 								Using automated systems (e.g., bots, scripts) to extract data from the Services

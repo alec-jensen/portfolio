@@ -1257,5 +1257,7 @@ export class TownView {
 			for (const m of [mesh.material].flat() as Material[]) m?.dispose?.();
 		});
 		this.renderer.dispose();
+		// Browsers only allow a few of these at a time, and would otherwise keep this one until they feel like cleaning up.
+		this.renderer.forceContextLoss();
 	}
 }

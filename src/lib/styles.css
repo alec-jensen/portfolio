@@ -196,47 +196,41 @@ button {
 	box-shadow: inset 0 0 0 2px currentColor;
 }
 
-/* From page to page. See pages.ts. */
-@keyframes sink {
-	to {
-		opacity: 0;
-		translate: 0 -26px;
-		scale: 0.985;
-	}
+/*
+ * From page to page. pages.ts names the parts and moves them. This is only about what lies on top of what, and how a
+ * picture fits its box.
+ */
+
+/* The next click counts, even while things are still moving. */
+::view-transition {
+	pointer-events: none;
 }
 
-@keyframes rise {
-	from {
-		opacity: 0;
-		translate: 0 60px;
-	}
+::view-transition-old(*),
+::view-transition-new(*) {
+	mix-blend-mode: normal;
 }
 
-::view-transition-old(root) {
-	animation: sink 0.22s cubic-bezier(0.4, 0, 1, 1) both;
-}
-
-::view-transition-new(root) {
-	animation: rise 0.55s 0.08s cubic-bezier(0.2, 0.9, 0.25, 1) both;
-}
-
-::view-transition-group(title),
-::view-transition-group(shape),
-::view-transition-group(here) {
-	animation-duration: 0.6s;
-	animation-timing-function: cubic-bezier(0.3, 1.25, 0.4, 1);
-}
-
-::view-transition-group(title),
-::view-transition-group(shape) {
+/* Backwards, the page that is being left lies on top and fades away, just like it came. */
+:root[data-way='out']::view-transition-old(*),
+:root[data-way='left']::view-transition-old(*) {
 	z-index: 1;
 }
 
-/* Letters keep their proportions while the box around them changes. */
-::view-transition-old(title),
-::view-transition-new(title) {
-	width: auto;
+::view-transition-group(card) {
+	border-radius: var(--radius);
+	overflow: clip;
+}
+
+::view-transition-old(card),
+::view-transition-new(card) {
 	height: 100%;
+	object-fit: cover;
+	object-position: 0 0;
+}
+
+::view-transition-group(shape) {
+	z-index: 2;
 }
 
 ::view-transition-old(shape),
@@ -245,12 +239,30 @@ button {
 	object-fit: fill;
 }
 
-::view-transition-group(top) {
-	z-index: 2;
+/* Headings leave different amounts of room above and below, so a letter hangs in the middle of its box. */
+::view-transition-old(.letter),
+::view-transition-new(.letter) {
+	inset-block: 0;
+	height: auto;
+	margin-block: auto;
+}
+
+::view-transition-group(title),
+::view-transition-group(.letter) {
+	z-index: 3;
 }
 
 ::view-transition-group(here) {
-	z-index: 1;
+	z-index: 4;
+}
+
+::view-transition-group(top) {
+	z-index: 5;
+}
+
+/* The name in a button, while its letters are on their way. See pages.ts. */
+::highlight(gone) {
+	color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
